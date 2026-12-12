@@ -1,0 +1,56 @@
+{
+  "name": "Treaty Reinsurer",
+  "istable": true,
+  "fields": [
+    {
+      "fieldname": "reinsurer",
+      "label": "Reinsurer",
+      "fieldtype": "Link",
+      "options": "Insurance Party",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "layer_no",
+      "label": "Layer (0 = whole treaty)",
+      "fieldtype": "Int",
+      "default": 0,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "written_line",
+      "label": "Written Line %",
+      "fieldtype": "Float",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "signed_line",
+      "label": "Signed Line %",
+      "fieldtype": "Float",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "brokerage_rate",
+      "label": "Brokerage %",
+      "fieldtype": "Float",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": [
+        "Quoted",
+        "Firm Order",
+        "Signed",
+        "Declined"
+      ],
+      "default": "Quoted",
+      "required": true,
+      "in_list_view": true
+    }
+  ],
+  "module": "Broker"
+}

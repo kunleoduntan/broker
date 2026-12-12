@@ -1,0 +1,42 @@
+{
+ "name": "Complaints Ageing",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Broker Complaint",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor",
+  "Broker Sales Pipeline User",
+  "Broker Sales Pipeline Manager",
+  "Broker Complaints And Service User",
+  "Broker Complaints And Service Manager",
+  "Broker Viewer",
+  "Broker Administrator"
+ ],
+ "description": "Open complaints by how long they have been open and their severity, with how many are past their resolve date.",
+ "filters": [
+  {
+   "fieldname": "assigned_to",
+   "label": "Handled By",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "category",
+   "label": "Category",
+   "fieldtype": "Select",
+   "options": [
+    "",
+    "Claims handling",
+    "Premium or billing",
+    "Service delay",
+    "Policy documents",
+    "Staff conduct",
+    "Insurer conduct",
+    "Mis-selling",
+    "Other"
+   ]
+  }
+ ]
+}

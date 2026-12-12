@@ -1,0 +1,37 @@
+{
+ "name": "Premium Receipt Line",
+ "istable": true,
+ "module": "Broker",
+ "fields": [
+  {
+   "fieldname": "debit_note",
+   "label": "Debit Note",
+   "fieldtype": "Link",
+   "options": "Debit Note",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "due_date",
+   "label": "Due",
+   "fieldtype": "Date",
+   "fetch_from": "debit_note.due_date",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "outstanding",
+   "label": "Still Owed",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "amount",
+   "label": "Paid Now",
+   "fieldtype": "Currency",
+   "required": true,
+   "in_list_view": true
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Premium Control",
+  "module": "Broker",
+  "type": "script",
+  "ref_doctype": "Debit Note",
+  "roles": [
+    "System Manager",
+    "Finance Manager",
+    "Accountant",
+    "Auditor"
+  ],
+  "description": "Premium held and amounts owed to each insurer and co-broker, from the ledger.",
+  "filters": [
+    {
+      "fieldname": "as_of",
+      "label": "As Of",
+      "fieldtype": "Date",
+      "default": "Today"
+    }
+  ]
+}

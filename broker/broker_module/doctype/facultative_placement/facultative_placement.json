@@ -1,0 +1,300 @@
+{
+ "name": "Facultative Placement",
+ "autoname": "series:FAC-.######",
+ "track_changes": true,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "delete": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Reinsurance Placements User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Reinsurance Placements Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Reinsurance Placement User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Reinsurance Placement Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Reinsurance Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Reinsurance Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ],
+ "description": "A facultative reinsurance slip: one risk ceded to a panel of reinsurers, with each line, price and net.",
+ "fields": [
+  {
+   "fieldname": "cedant",
+   "label": "Cedant",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "policy",
+   "label": "Policy (If From The Broker's Own Book)",
+   "fieldtype": "Link",
+   "options": "Policy"
+  },
+  {
+   "fieldname": "insured_name",
+   "label": "Original Insured",
+   "fieldtype": "Data",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "risk_description",
+   "label": "Risk Description",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "class_code",
+   "label": "Class Of Business",
+   "fieldtype": "Link",
+   "options": "Insurance Class"
+  },
+  {
+   "fieldname": "slip_reference",
+   "label": "Slip Reference",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "c1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": [
+    "Open",
+    "Quoting",
+    "Bound",
+    "Declined",
+    "Cancelled",
+    "Lapsed"
+   ],
+   "default": "Open",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "period_start",
+   "label": "Cover From",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "period_end",
+   "label": "Cover To",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "required": true
+  },
+  {
+   "fieldname": "s_terms",
+   "label": "Terms",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "sum_insured",
+   "label": "Original Sum Insured (100%)",
+   "fieldtype": "Currency",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "premium",
+   "label": "Original Premium (100%)",
+   "fieldtype": "Currency",
+   "required": true
+  },
+  {
+   "fieldname": "ceded_percent",
+   "label": "Share Ceded %",
+   "fieldtype": "Float",
+   "required": true
+  },
+  {
+   "fieldname": "c2",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ceding_commission_rate",
+   "label": "Ceding Commission %",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "brokerage_rate",
+   "label": "Brokerage % (Default For New Lines)",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "allow_part_placement",
+   "label": "Allow Binding Before Fully Placed",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "s_panel",
+   "label": "Reinsurers",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "reinsurers",
+   "label": "Reinsurer Panel",
+   "fieldtype": "Table",
+   "options": "Fac Placement Reinsurer"
+  },
+  {
+   "fieldname": "s_totals",
+   "label": "Result",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "placed_percent",
+   "label": "Placed %",
+   "fieldtype": "Float",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "unplaced_percent",
+   "label": "Still To Place %",
+   "fieldtype": "Float",
+   "read_only": true
+  },
+  {
+   "fieldname": "ceded_sum_insured",
+   "label": "Ceded Sum Insured",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "ceded_premium",
+   "label": "Ceded Premium",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "c3",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ceding_commission",
+   "label": "Ceding Commission",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "brokerage_total",
+   "label": "Brokerage",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "net_due_from_cedant",
+   "label": "Net Due From Cedant",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "security_warning",
+   "label": "Security Warning",
+   "fieldtype": "Data",
+   "read_only": true
+  }
+ ],
+ "module": "Broker"
+}

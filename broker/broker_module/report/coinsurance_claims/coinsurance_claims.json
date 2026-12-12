@@ -1,0 +1,35 @@
+{
+ "name": "Co-insurance Claims",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Claim",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Every claim split by insurer: each insurer's share, what it allowed, paid and still owes.",
+ "filters": [
+  {
+   "fieldname": "show",
+   "label": "Show",
+   "fieldtype": "Select",
+   "options": [
+    "Open claims",
+    "All claims"
+   ],
+   "default": "Open claims"
+  },
+  {
+   "fieldname": "scope",
+   "label": "Claims",
+   "fieldtype": "Select",
+   "options": [
+    "Co-insured only",
+    "All claims"
+   ],
+   "default": "Co-insured only"
+  }
+ ]
+}

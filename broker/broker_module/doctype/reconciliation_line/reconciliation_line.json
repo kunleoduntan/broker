@@ -1,0 +1,89 @@
+{
+ "name": "Reconciliation Line",
+ "istable": true,
+ "module": "Broker",
+ "fields": [
+  {
+   "fieldname": "line_date",
+   "label": "Date",
+   "fieldtype": "Date",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "reference",
+   "label": "Insurer's Reference",
+   "fieldtype": "Data",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "description",
+   "label": "Description",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "kind",
+   "label": "Kind",
+   "fieldtype": "Select",
+   "options": [
+    "Premium",
+    "Commission"
+   ],
+   "default": "Premium",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "amount",
+   "label": "Amount on Statement",
+   "fieldtype": "Currency",
+   "in_list_view": true,
+   "description": "Positive when the insurer says it is owed to the insurer."
+  },
+  {
+   "fieldname": "result",
+   "label": "Result",
+   "fieldtype": "Select",
+   "options": [
+    "Matched",
+    "Amount differs",
+    "Suggested",
+    "Not in our books",
+    "Confirmed",
+    "Disputed"
+   ],
+   "in_list_view": true,
+   "description": "Set to Confirmed or Disputed to settle a line yourself."
+  },
+  {
+   "fieldname": "document",
+   "label": "Our Document",
+   "fieldtype": "Data",
+   "in_list_view": true,
+   "description": "For Confirmed, enter the Credit Note or Debit Note it refers to."
+  },
+  {
+   "fieldname": "our_amount",
+   "label": "Our Amount",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "difference",
+   "label": "Difference",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "note",
+   "label": "What the Rules Found",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "comment",
+   "label": "Your Note",
+   "fieldtype": "Data"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Treaty Layer",
+  "istable": true,
+  "fields": [
+    {
+      "fieldname": "layer_no",
+      "label": "Layer",
+      "fieldtype": "Int",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "excess",
+      "label": "Excess (Attachment)",
+      "fieldtype": "Currency",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "limit",
+      "label": "Limit",
+      "fieldtype": "Currency",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "rate_on_line",
+      "label": "Rate On Line %",
+      "fieldtype": "Float",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "premium",
+      "label": "Layer Premium",
+      "fieldtype": "Currency",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "reinstatements",
+      "label": "Reinstatement Rates %",
+      "fieldtype": "Data",
+      "description": "One rate per reinstatement, separated by commas, e.g. 100,100. Blank for none."
+    }
+  ],
+  "module": "Broker"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Debit Note Co-Broker",
+  "istable": true,
+  "fields": [
+    {
+      "fieldname": "co_broker",
+      "label": "Co-Broker",
+      "fieldtype": "Link",
+      "options": "Insurance Party",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "proportion",
+      "label": "Share %",
+      "fieldtype": "Float",
+      "required": true,
+      "in_list_view": true
+    }
+  ],
+  "module": "Broker"
+}

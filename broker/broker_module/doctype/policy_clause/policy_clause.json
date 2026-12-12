@@ -1,0 +1,33 @@
+{
+ "name": "Policy Clause",
+ "istable": true,
+ "module": "Broker",
+ "fields": [
+  {
+   "fieldname": "clause_title",
+   "label": "Clause",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "wording",
+   "label": "Wording",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "applies",
+   "label": "Applies",
+   "fieldtype": "Select",
+   "options": [
+    "Condition",
+    "Exclusion",
+    "Warranty",
+    "Extension",
+    "Endorsement Wording"
+   ],
+   "default": "Condition",
+   "in_list_view": true
+  }
+ ]
+}

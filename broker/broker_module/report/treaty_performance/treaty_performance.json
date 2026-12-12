@@ -1,0 +1,20 @@
+{
+ "name": "Treaty Performance",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Reinsurance Treaty",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Premium ceded, claims recovered and the loss ratio of each treaty, with the commission the terms indicate.",
+ "filters": [
+  {
+   "fieldname": "underwriting_year",
+   "label": "Underwriting Year",
+   "fieldtype": "Int"
+  }
+ ]
+}

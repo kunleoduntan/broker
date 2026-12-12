@@ -1,0 +1,310 @@
+{
+ "name": "Broker Opportunity",
+ "autoname": "series:BOPP-.#####",
+ "track_changes": true,
+ "module": "Broker",
+ "title_field": "prospect_label",
+ "description": "A prospective piece of business followed from first contact to a won policy or a recorded loss.",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "delete": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Sales Pipeline User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Sales Pipeline Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "who_sec",
+   "label": "Prospect",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "prospect",
+   "label": "Insurance Party (If Already on File)",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "prospect_name",
+   "label": "Prospect Name",
+   "fieldtype": "Data",
+   "description": "Use this when the prospect is not yet on file as an insurance party."
+  },
+  {
+   "fieldname": "prospect_label",
+   "label": "Prospect",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "contact_person",
+   "label": "Contact Person",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "contact_phone",
+   "label": "Contact Phone",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "contact_email",
+   "label": "Contact Email",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "class_code",
+   "label": "Class of Business",
+   "fieldtype": "Link",
+   "options": "Insurance Class",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "source",
+   "label": "Source",
+   "fieldtype": "Select",
+   "options": [
+    "Referral",
+    "Existing Client",
+    "Direct Approach",
+    "Tender",
+    "Marketing",
+    "Producer",
+    "Website",
+    "Other"
+   ],
+   "in_list_view": true,
+   "default": "Referral"
+  },
+  {
+   "fieldname": "producer",
+   "label": "Producer or Referrer",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "description": "The sub-agent or party who brought this business, if any."
+  },
+  {
+   "fieldname": "owner_user",
+   "label": "Owner",
+   "fieldtype": "Data",
+   "description": "The sign-in email of the person who owns this business.",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "deal_sec",
+   "label": "Value and stage",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "stage",
+   "label": "Stage",
+   "fieldtype": "Select",
+   "options": [
+    "Lead",
+    "Contacted",
+    "Needs Analysed",
+    "Quoting",
+    "Proposal Sent",
+    "Negotiation",
+    "Won",
+    "Lost"
+   ],
+   "required": true,
+   "in_list_view": true,
+   "default": "Lead"
+  },
+  {
+   "fieldname": "probability",
+   "label": "Probability (%)",
+   "fieldtype": "Float",
+   "description": "Leave blank to use the usual figure for the stage. Won is always 100 and Lost always 0."
+  },
+  {
+   "fieldname": "expected_premium",
+   "label": "Expected Premium",
+   "fieldtype": "Currency",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "cb2",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expected_commission_rate",
+   "label": "Expected Commission Rate (%)",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "expected_commission",
+   "label": "Expected Commission",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "weighted_premium",
+   "label": "Weighted Premium",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "weighted_commission",
+   "label": "Weighted Commission",
+   "fieldtype": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dates_sec",
+   "label": "Dates",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "opened_on",
+   "label": "Opened On",
+   "fieldtype": "Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "expected_close",
+   "label": "Expected Close",
+   "fieldtype": "Date",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "next_step",
+   "label": "Next Step",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "next_step_date",
+   "label": "Next Step Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "cb3",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "won_on",
+   "label": "Won On",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "policy",
+   "label": "Policy Won",
+   "fieldtype": "Link",
+   "options": "Policy"
+  },
+  {
+   "fieldname": "risk_submission",
+   "label": "Risk Submission",
+   "fieldtype": "Link",
+   "options": "Risk Submission"
+  },
+  {
+   "fieldname": "lost_sec",
+   "label": "If lost",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "lost_reason",
+   "label": "Reason Lost",
+   "fieldtype": "Select",
+   "options": [
+    "",
+    "Price",
+    "Another broker",
+    "Insurer declined",
+    "Client kept existing broker",
+    "Client cancelled the need",
+    "No response",
+    "Other"
+   ]
+  },
+  {
+   "fieldname": "lost_note",
+   "label": "What Happened",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Text"
+  }
+ ]
+}

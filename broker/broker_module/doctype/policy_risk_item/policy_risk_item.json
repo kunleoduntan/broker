@@ -1,0 +1,115 @@
+{
+ "name": "Policy Risk Item",
+ "istable": true,
+ "module": "Broker",
+ "fields": [
+  {
+   "fieldname": "item_type",
+   "label": "Type",
+   "fieldtype": "Select",
+   "options": [
+    "Vehicle",
+    "Property",
+    "Marine Cargo",
+    "Person",
+    "Equipment",
+    "Other"
+   ],
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "description",
+   "label": "Description",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "reference_no",
+   "label": "Registration / Serial No.",
+   "fieldtype": "Data",
+   "in_list_view": true,
+   "description": "Vehicle registration, serial number or similar"
+  },
+  {
+   "fieldname": "make_model",
+   "label": "Make and Model",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.item_type=='Vehicle'||doc.item_type=='Equipment'"
+  },
+  {
+   "fieldname": "year",
+   "label": "Year",
+   "fieldtype": "Int",
+   "depends_on": "eval:doc.item_type=='Vehicle'||doc.item_type=='Equipment'"
+  },
+  {
+   "fieldname": "chassis_no",
+   "label": "Chassis No.",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.item_type=='Vehicle'"
+  },
+  {
+   "fieldname": "engine_no",
+   "label": "Engine No.",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.item_type=='Vehicle'"
+  },
+  {
+   "fieldname": "usage",
+   "label": "Use",
+   "fieldtype": "Select",
+   "options": [
+    "",
+    "Private",
+    "Commercial",
+    "Hire",
+    "Haulage"
+   ],
+   "depends_on": "eval:doc.item_type=='Vehicle'"
+  },
+  {
+   "fieldname": "location",
+   "label": "Location",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.item_type=='Property'||doc.item_type=='Equipment'"
+  },
+  {
+   "fieldname": "construction",
+   "label": "Construction",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.item_type=='Property'"
+  },
+  {
+   "fieldname": "voyage",
+   "label": "Voyage / Route",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.item_type=='Marine Cargo'"
+  },
+  {
+   "fieldname": "insured_person",
+   "label": "Person Insured",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.item_type=='Person'"
+  },
+  {
+   "fieldname": "sum_insured",
+   "label": "Sum Insured",
+   "fieldtype": "Currency",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "premium",
+   "label": "Premium",
+   "fieldtype": "Currency",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "details",
+   "label": "Other Details (JSON)",
+   "fieldtype": "JSON",
+   "description": "Anything else the class needs, as name and value pairs"
+  }
+ ]
+}

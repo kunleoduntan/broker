@@ -1,0 +1,125 @@
+{
+ "name": "Commission Release",
+ "autoname": "series:CR-.########",
+ "track_changes": true,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "delete": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Commission And Producers User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Commission And Producers Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ],
+ "description": "Releases deferred commission or admin fee into income over the cover period. Created by the Debit Note; posted by the daily job.",
+ "fields": [
+  {
+   "fieldname": "debit_note",
+   "label": "Debit Note",
+   "fieldtype": "Link",
+   "options": "Debit Note",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "opening_balance",
+   "label": "Opening Commission Balance",
+   "fieldtype": "Link",
+   "options": "Opening Commission Balance",
+   "read_only": true
+  },
+  {
+   "fieldname": "from_role",
+   "label": "From",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "to_role",
+   "label": "To",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "required": true
+  },
+  {
+   "fieldname": "total",
+   "label": "Total",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "lines",
+   "label": "Release Lines",
+   "fieldtype": "Table",
+   "options": "Commission Release Line"
+  }
+ ],
+ "module": "Broker"
+}

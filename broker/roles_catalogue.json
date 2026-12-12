@@ -1,0 +1,146 @@
+[
+ {
+  "name": "Broker Clients And Kyc User",
+  "description": "Can work with clients and kyc in Broker"
+ },
+ {
+  "name": "Broker Clients And Kyc Manager",
+  "description": "Can manage and approve clients and kyc in Broker"
+ },
+ {
+  "name": "Broker Placement And Policies User",
+  "description": "Can work with placement and policies in Broker"
+ },
+ {
+  "name": "Broker Placement And Policies Manager",
+  "description": "Can manage and approve placement and policies in Broker"
+ },
+ {
+  "name": "Broker Debit Notes Credit Notes And Returns User",
+  "description": "Can work with debit notes, credit notes and returns in Broker"
+ },
+ {
+  "name": "Broker Debit Notes Credit Notes And Returns Manager",
+  "description": "Can manage and approve debit notes, credit notes and returns in Broker"
+ },
+ {
+  "name": "Broker Receipts And Premium Control User",
+  "description": "Can work with receipts and premium control in Broker"
+ },
+ {
+  "name": "Broker Receipts And Premium Control Manager",
+  "description": "Can manage and approve receipts and premium control in Broker"
+ },
+ {
+  "name": "Broker Commission And Producers User",
+  "description": "Can work with commission and producers in Broker"
+ },
+ {
+  "name": "Broker Commission And Producers Manager",
+  "description": "Can manage and approve commission and producers in Broker"
+ },
+ {
+  "name": "Broker Reconciliation And Accounts User",
+  "description": "Can work with reconciliation and accounts in Broker"
+ },
+ {
+  "name": "Broker Reconciliation And Accounts Manager",
+  "description": "Can manage and approve reconciliation and accounts in Broker"
+ },
+ {
+  "name": "Broker Claims User",
+  "description": "Can work with claims in Broker"
+ },
+ {
+  "name": "Broker Claims Manager",
+  "description": "Can manage and approve claims in Broker"
+ },
+ {
+  "name": "Broker Reinsurance Treaties User",
+  "description": "Can work with reinsurance treaties in Broker"
+ },
+ {
+  "name": "Broker Reinsurance Treaties Manager",
+  "description": "Can manage and approve reinsurance treaties in Broker"
+ },
+ {
+  "name": "Broker Reinsurance Placements User",
+  "description": "Can work with reinsurance placements in Broker"
+ },
+ {
+  "name": "Broker Reinsurance Placements Manager",
+  "description": "Can manage and approve reinsurance placements in Broker"
+ },
+ {
+  "name": "Broker Reinsurance Recoveries And Security User",
+  "description": "Can work with reinsurance recoveries and security in Broker"
+ },
+ {
+  "name": "Broker Reinsurance Recoveries And Security Manager",
+  "description": "Can manage and approve reinsurance recoveries and security in Broker"
+ },
+ {
+  "name": "Broker Setup User",
+  "description": "Can work with setup in Broker"
+ },
+ {
+  "name": "Broker Setup Manager",
+  "description": "Can manage and approve setup in Broker"
+ },
+ {
+  "name": "Broker Viewer",
+  "description": "Read-only access to everything in Broker"
+ },
+ {
+  "name": "Broker Administrator",
+  "description": "Full access to everything in Broker"
+ },
+ {
+  "name": "Reinsurance Placement User",
+  "description": "Can work with placement in Reinsurance"
+ },
+ {
+  "name": "Reinsurance Placement Manager",
+  "description": "Can manage and approve placement in Reinsurance"
+ },
+ {
+  "name": "Reinsurance Business User",
+  "description": "Can work with business in Reinsurance"
+ },
+ {
+  "name": "Reinsurance Business Manager",
+  "description": "Can manage and approve business in Reinsurance"
+ },
+ {
+  "name": "Reinsurance Exposure And Security User",
+  "description": "Can work with exposure and security in Reinsurance"
+ },
+ {
+  "name": "Reinsurance Exposure And Security Manager",
+  "description": "Can manage and approve exposure and security in Reinsurance"
+ },
+ {
+  "name": "Reinsurance Viewer",
+  "description": "Read-only access to everything in Reinsurance"
+ },
+ {
+  "name": "Reinsurance Administrator",
+  "description": "Full access to everything in Reinsurance"
+ },
+ {
+  "name": "Broker Sales Pipeline User",
+  "description": "Can work with sales pipeline in Broker"
+ },
+ {
+  "name": "Broker Sales Pipeline Manager",
+  "description": "Can manage and approve sales pipeline in Broker"
+ },
+ {
+  "name": "Broker Complaints And Service User",
+  "description": "Can work with complaints and service in Broker"
+ },
+ {
+  "name": "Broker Complaints And Service Manager",
+  "description": "Can manage and approve complaints and service in Broker"
+ }
+]

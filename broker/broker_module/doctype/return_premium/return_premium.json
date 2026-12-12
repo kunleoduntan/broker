@@ -1,0 +1,221 @@
+{
+ "name": "Return Premium",
+ "module": "Broker",
+ "autoname": "series:RP-.########",
+ "is_submittable": true,
+ "track_changes": true,
+ "description": "Premium returned to the insured after a cancellation or reduction. Submitting it posts the refund and creates a Credit Note for each insurer and co-broker to recover.",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Debit Notes Credit Notes And Returns User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Debit Notes Credit Notes And Returns Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "debit_note",
+   "label": "Debit Note",
+   "fieldtype": "Link",
+   "options": "Debit Note",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "posting_date",
+   "label": "Posting Date",
+   "fieldtype": "Date",
+   "required": true,
+   "default": "Today",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "return_mode",
+   "label": "Return Basis",
+   "fieldtype": "Select",
+   "options": [
+    "Pro-rata from date",
+    "Fixed amount"
+   ],
+   "default": "Pro-rata from date",
+   "required": true
+  },
+  {
+   "fieldname": "effective_date",
+   "label": "Cover Ends On (first uncovered day)",
+   "fieldtype": "Date",
+   "description": "Used for pro-rata returns"
+  },
+  {
+   "fieldname": "fixed_amount",
+   "label": "Return Amount",
+   "fieldtype": "Currency",
+   "description": "Used when the basis is a fixed amount"
+  },
+  {
+   "fieldname": "commission_clawback",
+   "label": "Commission On Returned Premium",
+   "fieldtype": "Select",
+   "options": [
+    "",
+    "none",
+    "full"
+   ],
+   "required": false,
+   "description": "Blank takes the Policy's choice, else Broker Settings. none: only the unexpired net premium goes back and the commission stays with the broker. full: the Debit Note is reversed for the unexpired premium, with its share of the commission."
+  },
+  {
+   "fieldname": "reason",
+   "label": "Reason",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "return_gross",
+   "label": "Premium Returned",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "commission_returned",
+   "label": "Commission Returned",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "tax_returned",
+   "label": "VAT Returned",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "refund_total",
+   "label": "Refund to Insured",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "approval_status",
+   "label": "Approval Status",
+   "fieldtype": "Select",
+   "options": [
+    "Pending",
+    "Approved",
+    "Rejected"
+   ],
+   "default": "Pending",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "approved_by",
+   "label": "Approved By",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "approved_on",
+   "label": "Approved On",
+   "fieldtype": "Datetime",
+   "read_only": true
+  },
+  {
+   "fieldname": "rejected_by",
+   "label": "Rejected By",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "rejected_on",
+   "label": "Rejected On",
+   "fieldtype": "Datetime",
+   "read_only": true
+  },
+  {
+   "fieldname": "posting_batch",
+   "label": "Financial Posting Batch",
+   "fieldtype": "Link",
+   "options": "Financial Posting Batch",
+   "read_only": true,
+   "hidden": true
+  },
+  {
+   "fieldname": "producer_statement",
+   "label": "Paid to Producer On",
+   "fieldtype": "Link",
+   "options": "Producer Statement",
+   "read_only": true
+  }
+ ]
+}

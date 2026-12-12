@@ -1,0 +1,50 @@
+{
+ "name": "Policy Insurer",
+ "istable": true,
+ "module": "Broker",
+ "fields": [
+  {
+   "fieldname": "insurer",
+   "label": "Insurer",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "insurer_name",
+   "label": "Insurer Name",
+   "fieldtype": "Data",
+   "read_only": true,
+   "fetch_from": "insurer.party_name"
+  },
+  {
+   "fieldname": "proportion",
+   "label": "Share %",
+   "fieldtype": "Float",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "commission_rate",
+   "label": "Commission %",
+   "fieldtype": "Float",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "is_lead",
+   "label": "Lead Insurer",
+   "fieldtype": "Check",
+   "in_list_view": true,
+   "description": "Exactly one insurer leads a co-insured policy. It is the one the claim is negotiated with. A sole insurer is the lead automatically."
+  },
+  {
+   "fieldname": "insurer_policy_no",
+   "label": "Insurer Policy No.",
+   "fieldtype": "Data",
+   "in_list_view": true,
+   "description": "The number this insurer gave its share of the policy."
+  }
+ ]
+}

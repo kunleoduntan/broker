@@ -1,0 +1,27 @@
+{
+ "name": "Reinsurance Brokerage Income",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Reinsurance Account",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Brokerage earned on reinsurance accounts and facultative slips. A slip that is also settled through an account would appear in both, so read the two sources separately.",
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "label": "From",
+   "fieldtype": "Date",
+   "default": "Year Start"
+  },
+  {
+   "fieldname": "to_date",
+   "label": "To",
+   "fieldtype": "Date",
+   "default": "Today"
+  }
+ ]
+}

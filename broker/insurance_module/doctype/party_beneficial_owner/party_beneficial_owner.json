@@ -1,0 +1,50 @@
+{
+ "name": "Party Beneficial Owner",
+ "istable": true,
+ "module": "Insurance Core",
+ "fields": [
+  {
+   "fieldname": "owner_name",
+   "label": "Name",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "relationship",
+   "label": "Relationship",
+   "fieldtype": "Select",
+   "options": [
+    "Director",
+    "Shareholder",
+    "Beneficial Owner",
+    "Trustee",
+    "Signatory"
+   ],
+   "in_list_view": true
+  },
+  {
+   "fieldname": "ownership_pct",
+   "label": "Ownership %",
+   "fieldtype": "Float",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "nationality",
+   "label": "Nationality",
+   "fieldtype": "Data",
+   "length": 2
+  },
+  {
+   "fieldname": "id_number",
+   "label": "ID Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "is_pep",
+   "label": "Politically Exposed",
+   "fieldtype": "Check",
+   "default": 0
+  }
+ ]
+}

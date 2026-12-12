@@ -1,0 +1,11 @@
+{
+ "name": "Broker Setup Check",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Broker Settings",
+ "roles": ["System Manager"],
+ "description": "What is in place and what is still missing before this company can start issuing Debit Notes, with how to fix each item.",
+ "filters": [
+  {"fieldname": "show", "label": "Show", "fieldtype": "Select", "options": ["Everything", "Problems only"], "default": "Everything"}
+ ]
+}

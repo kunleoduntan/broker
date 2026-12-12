@@ -1,0 +1,21 @@
+{
+ "name": "Regulatory Compliance Status",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Broker Settings",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "One page of what the regulator expects and where the firm stands: licence, membership, indemnity cover, audited accounts, premium remittance, commission caps, KYC.",
+ "filters": [
+  {
+   "fieldname": "as_of",
+   "label": "As Of",
+   "fieldtype": "Date",
+   "default": "Today"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Broker Receipt Account",
+  "istable": true,
+  "module": "Broker",
+  "fields": [
+    {
+      "fieldname": "method",
+      "label": "Method",
+      "fieldtype": "Select",
+      "options": [
+        "Bank Transfer",
+        "Cheque",
+        "Card",
+        "Cash",
+        "Mobile Money",
+        "Other"
+      ],
+      "required": true,
+      "in_list_view": true,
+      "description": "Money received by this method goes into this account."
+    },
+    {
+      "fieldname": "account",
+      "label": "Bank Or Cash Account",
+      "fieldtype": "Link",
+      "options": "Account",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "is_default",
+      "label": "Default",
+      "fieldtype": "Check",
+      "in_list_view": true,
+      "description": "Used when a method has no account of its own."
+    }
+  ]
+}

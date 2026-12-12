@@ -1,0 +1,27 @@
+{
+ "name": "Claims Outstanding By Insurer",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Claim",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "What each insurer still owes on open claims, by how long the claims have been open.",
+ "filters": [
+  {
+   "fieldname": "older_than",
+   "label": "Open For",
+   "fieldtype": "Select",
+   "options": [
+    "Any time",
+    "Over 30 days",
+    "Over 60 days",
+    "Over 90 days"
+   ],
+   "default": "Any time"
+  }
+ ]
+}

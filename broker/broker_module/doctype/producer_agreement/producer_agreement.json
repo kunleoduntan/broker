@@ -1,0 +1,153 @@
+{
+ "name": "Producer Agreement",
+ "autoname": "series:PA-.#####",
+ "track_changes": true,
+ "module": "Broker",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Clients And Kyc User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Clients And Kyc Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ],
+ "description": "The commission a producer (sub-agent) earns on the business they bring, by class and period.",
+ "fields": [
+  {
+   "fieldname": "producer",
+   "label": "Producer",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": true,
+   "in_list_view": true,
+   "description": "A party marked as an agent."
+  },
+  {
+   "fieldname": "class_code",
+   "label": "Class of Business",
+   "fieldtype": "Link",
+   "options": "Insurance Class",
+   "description": "Leave empty for all classes. An agreement for one class beats the general one."
+  },
+  {
+   "fieldname": "basis",
+   "label": "Rate Applies To",
+   "fieldtype": "Select",
+   "options": [
+    "Broker commission",
+    "Gross premium"
+   ],
+   "default": "Broker commission",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "rate",
+   "label": "Rate %",
+   "fieldtype": "Float",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "withholding_pct",
+   "label": "Tax Withheld %",
+   "fieldtype": "Float",
+   "default": 0,
+   "description": "Tax the broker withholds from this producer's commission. Set as your tax adviser directs."
+  },
+  {
+   "fieldname": "valid_from",
+   "label": "Valid From",
+   "fieldtype": "Date",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "valid_to",
+   "label": "Valid To",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "default": 1
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Text"
+  }
+ ]
+}

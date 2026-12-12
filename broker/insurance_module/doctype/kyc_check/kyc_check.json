@@ -1,0 +1,52 @@
+{
+ "name": "KYC Check",
+ "istable": true,
+ "module": "Insurance Core",
+ "fields": [
+  {
+   "fieldname": "check_type",
+   "label": "Check",
+   "fieldtype": "Select",
+   "options": [
+    "Identity",
+    "Address",
+    "Sanctions",
+    "PEP",
+    "Adverse Media",
+    "Source of Funds",
+    "Beneficial Ownership"
+   ],
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "result",
+   "label": "Result",
+   "fieldtype": "Select",
+   "options": [
+    "Clear",
+    "Match",
+    "Not Done"
+   ],
+   "default": "Not Done",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "checked_on",
+   "label": "Checked On",
+   "fieldtype": "Date",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "source",
+   "label": "Source / Tool",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Data"
+  }
+ ]
+}

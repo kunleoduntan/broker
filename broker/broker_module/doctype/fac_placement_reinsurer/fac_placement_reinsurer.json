@@ -1,0 +1,80 @@
+{
+  "name": "Fac Placement Reinsurer",
+  "istable": true,
+  "fields": [
+    {
+      "fieldname": "reinsurer",
+      "label": "Reinsurer",
+      "fieldtype": "Link",
+      "options": "Insurance Party",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "written_line",
+      "label": "Written Line %",
+      "fieldtype": "Float",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "signed_line",
+      "label": "Signed Line %",
+      "fieldtype": "Float",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "brokerage_rate",
+      "label": "Brokerage %",
+      "fieldtype": "Float",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": [
+        "Quoted",
+        "Firm Order",
+        "Signed",
+        "Declined"
+      ],
+      "default": "Quoted",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "sum_reinsured",
+      "label": "Sum Reinsured",
+      "fieldtype": "Currency",
+      "read_only": true
+    },
+    {
+      "fieldname": "premium",
+      "label": "Premium",
+      "fieldtype": "Currency",
+      "read_only": true
+    },
+    {
+      "fieldname": "ceding_commission",
+      "label": "Ceding Commission",
+      "fieldtype": "Currency",
+      "read_only": true
+    },
+    {
+      "fieldname": "brokerage",
+      "label": "Brokerage",
+      "fieldtype": "Currency",
+      "read_only": true
+    },
+    {
+      "fieldname": "net",
+      "label": "Net To Reinsurer",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    }
+  ],
+  "module": "Broker"
+}

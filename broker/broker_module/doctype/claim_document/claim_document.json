@@ -1,0 +1,27 @@
+{
+ "name": "Claim Document",
+ "istable": true,
+ "module": "Broker",
+ "fields": [
+  {
+   "fieldname": "document_name",
+   "label": "Document",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "received",
+   "label": "Received",
+   "fieldtype": "Check",
+   "default": 0,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "received_on",
+   "label": "Received On",
+   "fieldtype": "Date",
+   "in_list_view": true
+  }
+ ]
+}

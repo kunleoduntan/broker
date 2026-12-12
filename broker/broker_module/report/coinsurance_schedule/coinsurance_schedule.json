@@ -1,0 +1,31 @@
+{
+ "name": "Co-insurance Schedule",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Policy",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Each policy's insurers: lead, share, their own policy number, and the premium, commission and net premium on each share.",
+ "filters": [
+  {
+   "fieldname": "scope",
+   "label": "Policies",
+   "fieldtype": "Select",
+   "options": [
+    "Co-insured only",
+    "All policies"
+   ],
+   "default": "Co-insured only"
+  },
+  {
+   "fieldname": "lead_only",
+   "label": "Lead Insurers Only",
+   "fieldtype": "Check",
+   "default": 0
+  }
+ ]
+}

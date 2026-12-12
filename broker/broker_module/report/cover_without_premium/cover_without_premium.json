@@ -1,0 +1,21 @@
+{
+ "name": "Cover Without Premium",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Policy",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Cover in force whose premium is overdue, and active policies never billed. Advance payment is a condition of cover (NIIRA 2025 s.60).",
+ "filters": [
+  {
+   "fieldname": "as_of",
+   "label": "As Of",
+   "fieldtype": "Date",
+   "default": "Today"
+  }
+ ]
+}

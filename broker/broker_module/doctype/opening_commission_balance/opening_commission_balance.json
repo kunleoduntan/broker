@@ -1,0 +1,229 @@
+{
+ "name": "Opening Commission Balance",
+ "autoname": "series:OCB-.#####",
+ "is_submittable": true,
+ "track_changes": true,
+ "module": "Broker",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Setup User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Setup Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  }
+ ],
+ "description": "Commission and admin fees received under the previous system but not yet earned at cut-over. Releases them to income over each policy's unexpired life.",
+ "fields": [
+  {
+   "fieldname": "cutover_date",
+   "label": "Cut-over Date",
+   "fieldtype": "Date",
+   "required": true,
+   "in_list_view": true,
+   "description": "The date the old balances are as at. Releases start the next day."
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "required": true
+  },
+  {
+   "fieldname": "mode",
+   "label": "How the Balance Gets Into the Books",
+   "fieldtype": "Select",
+   "options": [
+    "Post the opening balance",
+    "Already in the opening balances"
+   ],
+   "default": "Post the opening balance",
+   "required": true,
+   "description": "Choose the second only if the old trial balance already brought the deferred commission into the ledger."
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "control_total",
+   "label": "Total per Old System",
+   "fieldtype": "Currency",
+   "description": "Optional but advised. Submission is refused if the lines do not add up to it."
+  },
+  {
+   "fieldname": "status_note",
+   "label": "Status",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "s1",
+   "label": "Paste the List",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "import_text",
+   "label": "Pasted Rows",
+   "fieldtype": "Text",
+   "description": "Header row, then one row per policy: policy_ref, insured, insurer, kind, start_date, expiry_date, original_amount, unearned_amount. Only policy_ref, expiry_date and unearned_amount are needed. Dates day first or 2026-12-31."
+  },
+  {
+   "fieldname": "load_lines",
+   "label": "Load Rows Into Lines",
+   "fieldtype": "Check",
+   "default": 0,
+   "description": "Tick and save. This replaces the lines below."
+  },
+  {
+   "fieldname": "s2",
+   "label": "Lines",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "lines",
+   "label": "Lines",
+   "fieldtype": "Table",
+   "options": "Opening Commission Line"
+  },
+  {
+   "fieldname": "total_commission",
+   "label": "Unearned Commission",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "total_admin_fee",
+   "label": "Unearned Admin Fee",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "check_notes",
+   "label": "Please Check",
+   "fieldtype": "Text",
+   "read_only": true
+  },
+  {
+   "fieldname": "s3",
+   "label": "Approval",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "approval_status",
+   "label": "Approval Status",
+   "fieldtype": "Select",
+   "options": [
+    "Pending",
+    "Approved",
+    "Rejected"
+   ],
+   "default": "Pending",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "approved_by",
+   "label": "Approved By",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "approved_on",
+   "label": "Approved On",
+   "fieldtype": "Datetime",
+   "read_only": true
+  },
+  {
+   "fieldname": "rejected_by",
+   "label": "Rejected By",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "rejected_on",
+   "label": "Rejected On",
+   "fieldtype": "Datetime",
+   "read_only": true
+  },
+  {
+   "fieldname": "posting_batch",
+   "label": "Financial Posting Batch",
+   "fieldtype": "Link",
+   "options": "Financial Posting Batch",
+   "read_only": true,
+   "hidden": true
+  }
+ ]
+}

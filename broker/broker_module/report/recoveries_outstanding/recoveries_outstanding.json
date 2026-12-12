@@ -1,0 +1,21 @@
+{
+ "name": "Recoveries Outstanding",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Reinsurance Recovery",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Reinsurer shares of recoveries and how much has been collected so far.",
+ "filters": [
+  {
+   "fieldname": "reinsurer",
+   "label": "Reinsurer",
+   "fieldtype": "Link",
+   "options": "Insurance Party"
+  }
+ ]
+}

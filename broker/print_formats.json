@@ -1,0 +1,86 @@
+[
+ {
+  "name": "Premium Receipt - Branded",
+  "doctype": "Premium Receipt",
+  "file": "branded_formats/premium_receipt.html",
+  "default": true
+ },
+ {
+  "name": "Return Premium - Branded",
+  "doctype": "Return Premium",
+  "file": "branded_formats/return_premium.html",
+  "default": true
+ },
+ {
+  "name": "Commission Release - Branded",
+  "doctype": "Commission Release",
+  "file": "branded_formats/commission_release.html",
+  "default": true
+ },
+ {
+  "name": "Claim Settlement Note - Branded",
+  "doctype": "Claim Settlement Note",
+  "file": "branded_formats/claim_settlement_note.html",
+  "default": true
+ },
+ {
+  "name": "Endorsement - Branded",
+  "doctype": "Endorsement",
+  "file": "branded_formats/endorsement.html",
+  "default": true
+ },
+ {
+  "name": "Risk Submission - Branded",
+  "doctype": "Risk Submission",
+  "file": "branded_formats/risk_submission.html",
+  "default": true
+ },
+ {
+  "name": "Reinsurance Treaty - Branded",
+  "doctype": "Reinsurance Treaty",
+  "file": "branded_formats/reinsurance_treaty.html",
+  "default": true
+ },
+ {
+  "name": "Facultative Placement - Branded",
+  "doctype": "Facultative Placement",
+  "file": "branded_formats/facultative_placement.html",
+  "default": true
+ },
+ {
+  "name": "Treaty Bordereau - Branded",
+  "doctype": "Treaty Bordereau",
+  "file": "branded_formats/treaty_bordereau.html",
+  "default": true
+ },
+ {
+  "name": "Reinsurance Recovery - Branded",
+  "doctype": "Reinsurance Recovery",
+  "file": "branded_formats/reinsurance_recovery.html",
+  "default": true
+ },
+ {
+  "name": "Reinsurance Account - Branded",
+  "doctype": "Reinsurance Account",
+  "file": "branded_formats/reinsurance_account.html",
+  "default": true
+ },
+ {
+  "name": "KYC Review - Branded",
+  "doctype": "KYC Review",
+  "file": "branded_formats/kyc_review.html",
+  "default": true
+ },
+ {
+  "name": "Insurance Party - Branded",
+  "doctype": "Insurance Party",
+  "file": "branded_formats/insurance_party.html",
+  "default": true
+ },
+ {
+  "name": "Broker Complaint - Branded",
+  "doctype": "Broker Complaint",
+  "file": "branded_formats/broker_complaint.html",
+  "default": true
+ }
+]

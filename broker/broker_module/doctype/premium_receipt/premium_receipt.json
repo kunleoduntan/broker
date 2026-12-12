@@ -1,0 +1,221 @@
+{
+ "name": "Premium Receipt",
+ "autoname": "series:PR-.########",
+ "is_submittable": true,
+ "track_changes": true,
+ "module": "Broker",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Receipts And Premium Control User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Receipts And Premium Control Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  }
+ ],
+ "description": "Money received from an insured, shared across their Debit Notes. Posts to the bank account and reduces what they owe.",
+ "fields": [
+  {
+   "fieldname": "insured",
+   "label": "Insured",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "insured_name",
+   "label": "Insured Name",
+   "fieldtype": "Data",
+   "fetch_from": "insured.party_name",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "posting_date",
+   "label": "Date Received",
+   "fieldtype": "Date",
+   "required": true,
+   "default": "Today",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "required": true,
+   "default": "NGN"
+  },
+  {
+   "fieldname": "amount",
+   "label": "Amount Received",
+   "fieldtype": "Currency",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "s1",
+   "label": "Where the money went",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "bank_account",
+   "label": "Received Into",
+   "fieldtype": "Link",
+   "options": "Account",
+   "required": false,
+   "description": "Leave blank to use the account set for the method in Broker Settings. Only accounts listed there can be used."
+  },
+  {
+   "fieldname": "payment_method",
+   "label": "Method",
+   "fieldtype": "Select",
+   "options": [
+    "Bank Transfer",
+    "Cheque",
+    "Card",
+    "Cash",
+    "Mobile Money",
+    "Other"
+   ],
+   "default": "Bank Transfer"
+  },
+  {
+   "fieldname": "cb2",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reference",
+   "label": "Reference",
+   "fieldtype": "Data",
+   "description": "Transfer or cheque number, as on the bank statement. Used to catch the same receipt entered twice."
+  },
+  {
+   "fieldname": "narration",
+   "label": "Narration",
+   "fieldtype": "Text",
+   "description": "The bank narration. Debit Note numbers written in it are matched first."
+  },
+  {
+   "fieldname": "s2",
+   "label": "Allocation",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "suggest_allocation",
+   "label": "Suggest Allocation",
+   "fieldtype": "Check",
+   "description": "Tick and save to fill the lines: Debit Notes named in the narration first, then the oldest due. Edit the lines freely afterwards."
+  },
+  {
+   "fieldname": "lines",
+   "label": "Debit Notes Paid",
+   "fieldtype": "Table",
+   "options": "Premium Receipt Line"
+  },
+  {
+   "fieldname": "allocated_total",
+   "label": "Allocated",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "on_account",
+   "label": "Not Yet Allocated",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "description": "Stays as credit on the insured's account until you allocate it."
+  },
+  {
+   "fieldname": "check_notes",
+   "label": "Notes",
+   "fieldtype": "Text",
+   "read_only": true
+  },
+  {
+   "fieldname": "posting_batch",
+   "label": "Posting Batch",
+   "fieldtype": "Link",
+   "options": "Financial Posting Batch",
+   "read_only": true,
+   "no_copy": true
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "name": "Unremitted Premium",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Premium Receipt",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Premium collected from insureds that belongs to insurers and has not yet been paid over, with the deadline for each (NIIRA 2025 s.60 and s.61).",
+ "filters": [
+  {
+   "fieldname": "as_of",
+   "label": "As Of",
+   "fieldtype": "Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "insurer",
+   "label": "Insurer",
+   "fieldtype": "Link",
+   "options": "Insurance Party"
+  },
+  {
+   "fieldname": "detail",
+   "label": "Show Each Debit Note",
+   "fieldtype": "Check"
+  }
+ ]
+}

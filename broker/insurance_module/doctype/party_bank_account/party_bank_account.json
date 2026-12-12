@@ -1,0 +1,40 @@
+{
+ "name": "Party Bank Account",
+ "istable": true,
+ "module": "Insurance Core",
+ "fields": [
+  {
+   "fieldname": "bank_name",
+   "label": "Bank",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "account_name",
+   "label": "Account Name",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "account_number",
+   "label": "Account Number",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "is_default",
+   "label": "Default",
+   "fieldtype": "Check",
+   "default": 0
+  }
+ ]
+}

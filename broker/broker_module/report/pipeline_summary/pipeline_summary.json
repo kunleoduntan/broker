@@ -1,0 +1,32 @@
+{
+ "name": "Pipeline Summary",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Broker Opportunity",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor",
+  "Broker Sales Pipeline User",
+  "Broker Sales Pipeline Manager",
+  "Broker Complaints And Service User",
+  "Broker Complaints And Service Manager",
+  "Broker Viewer",
+  "Broker Administrator"
+ ],
+ "description": "Open business by stage: count, expected premium, probability-weighted premium and commission.",
+ "filters": [
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "owner_user",
+   "label": "Owner",
+   "fieldtype": "Data"
+  }
+ ]
+}

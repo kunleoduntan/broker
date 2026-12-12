@@ -1,0 +1,52 @@
+{
+ "name": "Debit Note Entry",
+ "istable": true,
+ "fields": [
+  {
+   "fieldname": "entry_type",
+   "label": "Entry",
+   "fieldtype": "Data",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "account",
+   "label": "Account",
+   "fieldtype": "Data",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "party",
+   "label": "Party",
+   "fieldtype": "Data",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "effect",
+   "label": "Debit / Credit",
+   "fieldtype": "Select",
+   "options": [
+    "Debit",
+    "Credit"
+   ],
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "amount",
+   "label": "Amount",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "remark",
+   "label": "Remark",
+   "fieldtype": "Data",
+   "read_only": true
+  }
+ ],
+ "module": "Broker"
+}

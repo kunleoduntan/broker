@@ -1,0 +1,12 @@
+{
+  "name": "Outstanding Premium",
+  "module": "Broker",
+  "type": "script",
+  "ref_doctype": "Debit Note",
+  "roles": ["System Manager", "Finance Manager", "Accountant", "Auditor"],
+  "description": "Premium billed to insureds and not yet received, by how late it is.",
+  "filters": [
+    {"fieldname": "as_of", "label": "As Of", "fieldtype": "Date", "default": "Today"},
+    {"fieldname": "insured", "label": "Insured", "fieldtype": "Link", "options": "Insurance Party"}
+  ]
+}

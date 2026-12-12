@@ -1,0 +1,42 @@
+{
+ "name": "Reconciliation Item",
+ "istable": true,
+ "module": "Broker",
+ "fields": [
+  {
+   "fieldname": "document",
+   "label": "Document",
+   "fieldtype": "Data",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "doc_type",
+   "label": "Type",
+   "fieldtype": "Data",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "kind",
+   "label": "Kind",
+   "fieldtype": "Data",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "item_date",
+   "label": "Date",
+   "fieldtype": "Date",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "amount",
+   "label": "Amount",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "in_list_view": true
+  }
+ ]
+}

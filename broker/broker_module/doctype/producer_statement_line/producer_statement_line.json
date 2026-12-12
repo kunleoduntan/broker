@@ -1,0 +1,61 @@
+{
+ "name": "Producer Statement Line",
+ "istable": true,
+ "module": "Broker",
+ "fields": [
+  {
+   "fieldname": "doc_type",
+   "label": "Document Type",
+   "fieldtype": "Data",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "document",
+   "label": "Document",
+   "fieldtype": "Data",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "policy",
+   "label": "Policy",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "posting_date",
+   "label": "Date",
+   "fieldtype": "Date",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "basis",
+   "label": "Basis",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "basis_amount",
+   "label": "Basis Amount",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "rate",
+   "label": "Rate %",
+   "fieldtype": "Float",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "commission",
+   "label": "Commission",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "in_list_view": true
+  }
+ ]
+}

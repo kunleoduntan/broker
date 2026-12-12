@@ -1,0 +1,32 @@
+{
+ "name": "Follow-ups Due",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Broker Follow-up",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor",
+  "Broker Sales Pipeline User",
+  "Broker Sales Pipeline Manager",
+  "Broker Complaints And Service User",
+  "Broker Complaints And Service Manager",
+  "Broker Viewer",
+  "Broker Administrator"
+ ],
+ "description": "Open tasks by due date: overdue first, then today, then what is coming.",
+ "filters": [
+  {
+   "fieldname": "assigned_to",
+   "label": "Assigned To",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "within_days",
+   "label": "Show the Next (Days)",
+   "fieldtype": "Int",
+   "default": 14
+  }
+ ]
+}

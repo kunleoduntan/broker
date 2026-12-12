@@ -1,0 +1,183 @@
+{
+ "name": "Broker Follow-up",
+ "autoname": "series:BFUP-.#####",
+ "track_changes": true,
+ "module": "Broker",
+ "title_field": "subject",
+ "description": "A task with a due date and an owner, optionally tied to a policy, claim, renewal, complaint or opportunity.",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "delete": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Complaints And Service User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Complaints And Service Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "what_sec",
+   "label": "Task",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "subject",
+   "label": "What Needs Doing",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "priority",
+   "label": "Priority",
+   "fieldtype": "Select",
+   "options": [
+    "Low",
+    "Normal",
+    "High",
+    "Urgent"
+   ],
+   "in_list_view": true,
+   "default": "Normal"
+  },
+  {
+   "fieldname": "due_date",
+   "label": "Due Date",
+   "fieldtype": "Date",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "assigned_to",
+   "label": "Assigned To",
+   "fieldtype": "Data",
+   "description": "The sign-in email of the person who must do it.",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": [
+    "Open",
+    "Done",
+    "Cancelled"
+   ],
+   "required": true,
+   "in_list_view": true,
+   "default": "Open"
+  },
+  {
+   "fieldname": "related_to",
+   "label": "Relates To",
+   "fieldtype": "Select",
+   "options": [
+    "",
+    "Policy",
+    "Claim",
+    "Renewal",
+    "Broker Complaint",
+    "Broker Opportunity",
+    "Insurance Party",
+    "Debit Note"
+   ]
+  },
+  {
+   "fieldname": "related_name",
+   "label": "Record Number",
+   "fieldtype": "Data",
+   "description": "The number of the record chosen on the left, for example POL-00012."
+  },
+  {
+   "fieldname": "state",
+   "label": "State",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "done_sec",
+   "label": "Outcome",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "completed_on",
+   "label": "Completed On",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "outcome",
+   "label": "What Happened",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "details",
+   "label": "Details",
+   "fieldtype": "Text"
+  }
+ ]
+}

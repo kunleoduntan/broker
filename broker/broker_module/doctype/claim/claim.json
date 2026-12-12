@@ -1,0 +1,351 @@
+{
+ "name": "Claim",
+ "autoname": "series:CLM-.########",
+ "track_changes": true,
+ "module": "Broker",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Claims User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Claims Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ],
+ "description": "A loss reported under a Policy, followed from notification to settlement.",
+ "fields": [
+  {
+   "fieldname": "policy",
+   "label": "Policy",
+   "fieldtype": "Link",
+   "options": "Policy",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "insured_name",
+   "label": "Insured Name",
+   "fieldtype": "Data",
+   "read_only": true,
+   "fetch_from": "policy.insured_name"
+  },
+  {
+   "fieldname": "insurer",
+   "label": "Insurer",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": false,
+   "in_list_view": true,
+   "description": "The lead insurer. Set from the policy; the share of risk below lists every insurer on the claim."
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": [
+    "Notified",
+    "Documents Pending",
+    "With Insurer",
+    "Assessed",
+    "Part Settled",
+    "Settled",
+    "Repudiated",
+    "Closed"
+   ],
+   "default": "Notified",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "loss_date",
+   "label": "Date of Loss",
+   "fieldtype": "Date",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "notified_date",
+   "label": "Date Notified",
+   "fieldtype": "Date",
+   "required": true,
+   "default": "Today"
+  },
+  {
+   "fieldname": "insurer_claim_no",
+   "label": "Insurer Claim No.",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "legacy_ref",
+   "label": "Previous System Reference",
+   "fieldtype": "Data",
+   "description": "The reference this record had in the previous system. Set by data import; used to stop the same record being loaded twice.",
+   "in_standard_filter": 0
+  },
+  {
+   "fieldname": "s1",
+   "label": "Amounts",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "claimed_amount",
+   "label": "Claimed",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "reserve",
+   "label": "Reserve",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "assessed_amount",
+   "label": "Assessed",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "cb2",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "settled_amount",
+   "label": "Settled",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "adjuster",
+   "label": "Loss Adjuster",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "s_loss",
+   "label": "Loss Details",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "cause_of_loss",
+   "label": "Cause of Loss",
+   "fieldtype": "Select",
+   "options": [
+    "",
+    "Accident",
+    "Theft",
+    "Fire",
+    "Flood",
+    "Windstorm",
+    "Burglary",
+    "Illness",
+    "Death",
+    "Liability",
+    "Other"
+   ]
+  },
+  {
+   "fieldname": "loss_location",
+   "label": "Where It Happened",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "claimant",
+   "label": "Claimant",
+   "fieldtype": "Data",
+   "description": "Leave blank when the insured is the claimant"
+  },
+  {
+   "fieldname": "third_party_involved",
+   "label": "Third Party Involved",
+   "fieldtype": "Check",
+   "default": 0
+  },
+  {
+   "fieldname": "third_party_details",
+   "label": "Third Party Details",
+   "fieldtype": "Text",
+   "depends_on": "third_party_involved"
+  },
+  {
+   "fieldname": "injuries",
+   "label": "Injuries or Fatalities",
+   "fieldtype": "Check",
+   "default": 0
+  },
+  {
+   "fieldname": "police_report_no",
+   "label": "Police Report No.",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "cb_loss",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "risk_item_ref",
+   "label": "Item Affected (registration / serial)",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "estimate_source",
+   "label": "Estimate Source",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "adjuster_contact",
+   "label": "Adjuster Contact",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "subrogation",
+   "label": "Recovery from a Third Party Possible",
+   "fieldtype": "Check",
+   "default": 0
+  },
+  {
+   "fieldname": "salvage_value",
+   "label": "Salvage Value",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "s2",
+   "label": "Detail",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "label": "What Happened",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "repudiation_reason",
+   "label": "Reason Repudiated",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "s_review",
+   "label": "Review Aids",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "check_notes",
+   "label": "Things to Check",
+   "fieldtype": "Text",
+   "read_only": true,
+   "description": "Worked out from the claim and policy by simple rules"
+  },
+  {
+   "fieldname": "request_ai_review",
+   "label": "Ask AI for a Summary",
+   "fieldtype": "Check",
+   "default": 0,
+   "description": "Tick and save. The summary appears below; it is a suggestion only."
+  },
+  {
+   "fieldname": "ai_summary",
+   "label": "AI Summary",
+   "fieldtype": "Text",
+   "read_only": true
+  },
+  {
+   "fieldname": "documents",
+   "label": "Documents",
+   "fieldtype": "Table",
+   "options": "Claim Document"
+  },
+  {
+   "fieldname": "s_risk",
+   "label": "Share of Risk",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "insurer_shares",
+   "label": "Insurers On This Claim",
+   "fieldtype": "Table",
+   "options": "Claim Insurer Share",
+   "description": "Each insurer on the policy takes its share of the claim and assesses and settles for itself."
+  },
+  {
+   "fieldname": "outstanding_amount",
+   "label": "Outstanding",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "description": "What the insurers together still owe on the claim, after any share an insurer has repudiated."
+  },
+  {
+   "fieldname": "create_settlements",
+   "label": "Create A Settlement Note For Each Insurer",
+   "fieldtype": "Check",
+   "description": "Tick and save: one draft Claim Settlement Note is created for each insurer that still owes something."
+  }
+ ]
+}

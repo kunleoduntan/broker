@@ -1,0 +1,28 @@
+{
+  "name": "VAT Schedule",
+  "module": "Broker",
+  "type": "script",
+  "ref_doctype": "Debit Note",
+  "roles": [
+    "System Manager",
+    "Finance Manager",
+    "Accountant",
+    "Auditor"
+  ],
+  "description": "Output VAT on commission and admin fee by month, from submitted documents.",
+  "filters": [
+    {
+      "fieldname": "from_date",
+      "label": "From Date",
+      "fieldtype": "Date",
+      "required": true
+    },
+    {
+      "fieldname": "to_date",
+      "label": "To Date",
+      "fieldtype": "Date",
+      "default": "Today",
+      "required": true
+    }
+  ]
+}

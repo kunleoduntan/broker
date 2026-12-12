@@ -1,0 +1,10 @@
+{
+  "opening_date": "2026-01-01",
+  "reference": "BROKER-MIGRATION-2026",
+  "customer_group": "Insureds",
+  "supplier_group": "Insurers and Brokers",
+  "accounts": {"customer_control": "1100", "supplier_control": "2100"},
+  "insurer_groups": ["Insurers"],
+  "co_broker_groups": ["Co-Brokers"],
+  "account_map": {"Debtors - ABC": "1100", "Creditors - ABC": "2100", "Opening Equity - ABC": "3100"}
+}

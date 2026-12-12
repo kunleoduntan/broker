@@ -1,0 +1,321 @@
+{
+ "name": "Broker Settings",
+ "autoname": "field:settings_name",
+ "title_field": "settings_name",
+ "fields": [
+  {
+   "fieldname": "settings_name",
+   "label": "Settings Profile",
+   "fieldtype": "Data",
+   "required": true,
+   "unique": true,
+   "default": "Primary Broker Settings",
+   "read_only": true
+  },
+  {
+   "fieldname": "jurisdiction",
+   "label": "Jurisdiction",
+   "fieldtype": "Data",
+   "default": "NG",
+   "required": true,
+   "length": 2
+  },
+  {
+   "fieldname": "commission_recognition",
+   "label": "Commission Recognition",
+   "fieldtype": "Select",
+   "options": [
+    "deferred",
+    "at_placement"
+   ],
+   "default": "deferred"
+  },
+  {
+   "fieldname": "admin_fee_recognition",
+   "label": "Admin Fee Recognition",
+   "fieldtype": "Select",
+   "options": [
+    "deferred",
+    "at_placement"
+   ],
+   "default": "deferred"
+  },
+  {
+   "fieldname": "reinsurance_settlement_basis",
+   "label": "Reinsurance Settlement Basis",
+   "fieldtype": "Select",
+   "options": [
+    "quarterly_account",
+    "per_placement_statement"
+   ],
+   "default": "quarterly_account",
+   "description": "Quarterly technical account, or a statement per placement"
+  },
+  {
+   "fieldname": "release_method",
+   "label": "Commission Release Method",
+   "fieldtype": "Select",
+   "options": [
+    "daily",
+    "equal_months"
+   ],
+   "default": "daily",
+   "description": "daily: by days of cover in each month; equal_months: the same amount each month"
+  },
+  {
+   "fieldname": "release_in_advance",
+   "label": "Raise All Release Entries On Submit",
+   "fieldtype": "Check",
+   "description": "Off (recommended): each month's release posts on its own date. On: every release entry is raised when the Debit Note is submitted, each dated on its release date."
+  },
+  {
+   "fieldname": "vat_treatment",
+   "label": "VAT Treatment",
+   "fieldtype": "Select",
+   "options": [
+    "retained_from_premium",
+    "none"
+   ],
+   "default": "retained_from_premium"
+  },
+  {
+   "fieldname": "commission_on_returns",
+   "label": "Commission On Returned Premium",
+   "fieldtype": "Select",
+   "options": [
+    "Do not return commission",
+    "Return unexpired commission"
+   ],
+   "default": "Do not return commission",
+   "description": "Do not return commission: a return gives back the unexpired net premium only, and the broker keeps all its commission. Return unexpired commission: the Debit Note is reversed for the unexpired premium, including its share of the deferred commission. A Policy or a single Return Premium can override this."
+  },
+  {
+   "fieldname": "kyc_sec",
+   "label": "Know Your Customer",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "kyc_enforcement",
+   "label": "When KYC Is Not Approved",
+   "fieldtype": "Select",
+   "options": [
+    "Off",
+    "Warn",
+    "Block"
+   ],
+   "default": "Warn",
+   "description": "Off: ignore. Warn: flag it on the Debit Note. Block: a Debit Note cannot be submitted until the insured's KYC is approved."
+  },
+  {
+   "fieldname": "reinsurer_security_enforcement",
+   "label": "When A Reinsurer Is Not On The Security List",
+   "fieldtype": "Select",
+   "options": [
+    "Off",
+    "Warn",
+    "Block"
+   ],
+   "default": "Warn"
+  },
+  {
+   "fieldname": "high_risk_countries",
+   "label": "High-Risk Countries",
+   "fieldtype": "Data",
+   "description": "Comma-separated 2-letter codes; they raise a party's risk rating."
+  },
+  {
+   "fieldname": "ai_sec",
+   "label": "AI Assistance",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "ai_enabled",
+   "label": "Use AI Suggestions",
+   "fieldtype": "Check",
+   "default": 0,
+   "description": "AI only suggests; a person reviews everything. The model connection and key are set up by an administrator in the AI settings."
+  },
+  {
+   "fieldname": "ai_mask_identifiers",
+   "label": "Hide Identifiers from AI",
+   "fieldtype": "Check",
+   "default": 1,
+   "description": "Replace emails, phone, account and ID numbers by placeholders before text is sent"
+  },
+  {
+   "fieldname": "broker_name",
+   "label": "Name on Notices",
+   "fieldtype": "Data",
+   "description": "Signs the renewal notices"
+  },
+  {
+   "fieldname": "accept_public_requests",
+   "label": "Turn Website Requests Into Intakes",
+   "fieldtype": "Check",
+   "default": 0,
+   "description": "Quote and claim requests sent from your website are turned into AI Intakes for your team to review. Off by default, because anyone can send a request."
+  },
+  {
+   "fieldname": "reg_sec",
+   "label": "Regulatory Details (NAICOM)",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "licence_number",
+   "label": "Licence Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "licence_expiry",
+   "label": "Licence Expiry",
+   "fieldtype": "Date",
+   "description": "Licences run five years. Renewal is due within six months of expiry."
+  },
+  {
+   "fieldname": "ncrib_membership_expiry",
+   "label": "Professional Body Membership Expiry",
+   "fieldtype": "Date",
+   "description": "Evidence of current membership of the brokers' council is kept with the records."
+  },
+  {
+   "fieldname": "reg_cb",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pi_policy_expiry",
+   "label": "Professional Indemnity Expiry",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "pi_cover_amount",
+   "label": "Professional Indemnity Cover",
+   "fieldtype": "Currency",
+   "description": "Must be at least N100 million or half of last year's brokerage income, whichever is higher."
+  },
+  {
+   "fieldname": "remittance_days",
+   "label": "Days to Pay Insurers",
+   "fieldtype": "Int",
+   "default": 30,
+   "description": "Calendar days after the later of receipt, cover start and due date. The law also speaks of 20 working days; change this to match the advice you follow."
+  },
+  {
+   "fieldname": "warn_days",
+   "label": "Warn This Many Days Before",
+   "fieldtype": "Int",
+   "default": 60
+  },
+  {
+   "fieldname": "service_sec",
+   "label": "Complaints and Service Targets",
+   "fieldtype": "Section Break",
+   "description": "The firm's own targets, counted in calendar days from the day a complaint is received. Set them to match your complaints procedure and the regulator's current requirements."
+  },
+  {
+   "fieldname": "complaint_acknowledge_days",
+   "label": "Acknowledge a Complaint Within (Days)",
+   "fieldtype": "Int",
+   "default": 2
+  },
+  {
+   "fieldname": "complaint_resolve_days",
+   "label": "Resolve a Complaint Within (Days)",
+   "fieldtype": "Int",
+   "default": 10
+  },
+  {
+   "fieldname": "accounts_sec",
+   "label": "Accounts",
+   "fieldtype": "Section Break",
+   "description": "Load the Broker chart pack first (Migration Centre, Chart packs). Then tick the box below and save: the standard accounts are found or created and mapped to the posting roles. Nothing is changed or deleted, and anything already mapped is left alone."
+  },
+  {
+   "fieldname": "apply_starter_accounts",
+   "label": "Set Up and Map the Standard Accounts When I Save",
+   "fieldtype": "Check",
+   "default": 0,
+   "description": "Reuses an account with the same name or an existing control account; creates only what is missing. The box clears itself after saving."
+  },
+  {
+   "fieldname": "starter_include_optional",
+   "label": "Include Optional Accounts",
+   "fieldtype": "Check",
+   "default": 1,
+   "description": "Producer commission, withholding tax, admin fee, opening balance equity."
+  },
+  {
+   "fieldname": "account_setup_note",
+   "label": "What the Last Account Setup Did",
+   "fieldtype": "Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "role_accounts",
+   "label": "Role to Account Mapping",
+   "fieldtype": "Table",
+   "options": "Broker Role Account"
+  },
+  {
+   "fieldname": "receipt_accounts",
+   "label": "Where Receipts Are Banked",
+   "fieldtype": "Table",
+   "options": "Broker Receipt Account",
+   "description": "The bank and cash accounts a Premium Receipt can be received into. A receipt picks from here and cannot use another account."
+  }
+ ],
+ "module": "Broker",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "delete": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Setup User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Setup Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ]
+}

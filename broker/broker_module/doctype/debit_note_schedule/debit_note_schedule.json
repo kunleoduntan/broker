@@ -1,0 +1,40 @@
+{
+ "name": "Debit Note Schedule",
+ "istable": true,
+ "fields": [
+  {
+   "fieldname": "release_date",
+   "label": "Date",
+   "fieldtype": "Date",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "commission",
+   "label": "Commission Earned",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "admin_fee",
+   "label": "Admin Fee Earned",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "debit_account",
+   "label": "Debit",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "credit_account",
+   "label": "Credit",
+   "fieldtype": "Data",
+   "read_only": true
+  }
+ ],
+ "module": "Broker"
+}

@@ -1,0 +1,26 @@
+{
+ "name": "Placement Status",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Facultative Placement",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Treaties and facultative slips still being placed: what is signed, what is missing, and how soon cover starts.",
+ "filters": [
+  {
+   "fieldname": "kind",
+   "label": "Kind",
+   "fieldtype": "Select",
+   "options": [
+    "All",
+    "Treaty",
+    "Facultative"
+   ],
+   "default": "All"
+  }
+ ]
+}

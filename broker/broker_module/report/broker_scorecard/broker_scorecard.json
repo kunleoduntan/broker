@@ -1,0 +1,33 @@
+{
+ "name": "Broker Scorecard",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Debit Note",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Management view of a period against the one before it: production, income, collection, remittance, renewals, claims and client concentration.",
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "label": "From Date",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "to_date",
+   "label": "To Date",
+   "fieldtype": "Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "name": "Commission Cap Check",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Debit Note",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Commission rate on each Debit Note against the cap for its class, with the excess and the most it could cost (NIIRA 2025 s.62).",
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "label": "From Date",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "to_date",
+   "label": "To Date",
+   "fieldtype": "Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "only_breaches",
+   "label": "Only Show Breaches",
+   "fieldtype": "Check",
+   "default": 1
+  }
+ ]
+}

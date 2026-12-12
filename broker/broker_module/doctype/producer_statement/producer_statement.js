@@ -1,0 +1,3 @@
+// Native field preview; server validation is authoritative.
+(function(){const c=velora.calc;function compute(frm){if(!c.draft(frm,"Producer Statement"))return;const rs=c.rows(frm,"lines");if(rs.some(r=>!c.numeric(r.commission))||!c.numeric(frm.doc.withholding_pct||0)){c.set(frm,{gross_commission:null,withholding_amount:null,net_payable:null});return;}const g=c.round(c.sum(rs,"commission"),2);const w=c.round(g*c.n(frm.doc.withholding_pct||0)/100,2);c.set(frm,{gross_commission:g,withholding_amount:w,net_payable:c.round(g-w,2)});}
+velora.ui.form.on("Producer Statement",{withholding_pct:compute,lines:compute,table_updated:compute});})();

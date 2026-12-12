@@ -1,0 +1,27 @@
+{
+ "name": "KYC Register",
+ "module": "Insurance Core",
+ "type": "script",
+ "ref_doctype": "Insurance Party",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Every party's KYC status, risk rating and next review, with identification that has expired or is about to.",
+ "filters": [
+  {
+   "fieldname": "only_attention",
+   "label": "Only Parties Needing Attention",
+   "fieldtype": "Check",
+   "default": 0
+  },
+  {
+   "fieldname": "within_days",
+   "label": "Expiry Warning (days)",
+   "fieldtype": "Int",
+   "default": 60
+  }
+ ]
+}

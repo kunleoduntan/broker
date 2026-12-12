@@ -1,0 +1,89 @@
+{
+ "name": "Claim Insurer Share",
+ "istable": true,
+ "module": "Broker",
+ "description": "One insurer's share of a claim: what it is asked to pay, what it allowed, what it has paid and what it still owes.",
+ "fields": [
+  {
+   "fieldname": "insurer",
+   "label": "Insurer",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "share_pct",
+   "label": "Share %",
+   "fieldtype": "Float",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "is_lead",
+   "label": "Lead",
+   "fieldtype": "Check",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "insurer_claim_no",
+   "label": "Insurer Claim No.",
+   "fieldtype": "Data",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "claimed_share",
+   "label": "Claimed Share",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "own_assessment",
+   "label": "Own Assessment",
+   "fieldtype": "Check",
+   "description": "Tick when this insurer allows a different amount from its share of the assessed claim."
+  },
+  {
+   "fieldname": "assessed_amount",
+   "label": "Assessed",
+   "fieldtype": "Currency",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "repudiated",
+   "label": "Repudiated",
+   "fieldtype": "Check",
+   "description": "This insurer has declined its share. The others still pay theirs."
+  },
+  {
+   "fieldname": "settled_amount",
+   "label": "Settled",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "outstanding",
+   "label": "Outstanding",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "share_status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": [
+    "Not Assessed",
+    "Assessed",
+    "Part Settled",
+    "Settled",
+    "Repudiated"
+   ],
+   "read_only": true,
+   "in_list_view": true
+  }
+ ]
+}

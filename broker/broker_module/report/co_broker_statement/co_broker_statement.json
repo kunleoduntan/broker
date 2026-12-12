@@ -1,0 +1,42 @@
+{
+ "name": "Co-broker Statement",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Insurance Party",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Every co-broker's account: credit notes, returns and payments with the balance owed. Choose a co-broker for its full statement.",
+ "filters": [
+  {
+   "fieldname": "co_broker",
+   "label": "Co-broker",
+   "fieldtype": "Link",
+   "options": "Insurance Party"
+  },
+  {
+   "fieldname": "from_date",
+   "label": "From",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "to_date",
+   "label": "To",
+   "fieldtype": "Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "show",
+   "label": "Show",
+   "fieldtype": "Select",
+   "options": [
+    "All co-brokers",
+    "With a balance"
+   ],
+   "default": "All co-brokers"
+  }
+ ]
+}

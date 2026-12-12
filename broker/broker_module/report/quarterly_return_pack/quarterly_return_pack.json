@@ -1,0 +1,39 @@
+{
+ "name": "Quarterly Return Pack",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Debit Note",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Production by insurer and class, premium position by insurer and the clients account for a quarter, as figures to copy into the regulator's return. Not the official template.",
+ "filters": [
+  {
+   "fieldname": "year",
+   "label": "Year",
+   "fieldtype": "Int",
+   "required": true
+  },
+  {
+   "fieldname": "quarter",
+   "label": "Quarter",
+   "fieldtype": "Select",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "required": true
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  }
+ ]
+}

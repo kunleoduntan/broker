@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "broker"
+version = "0.30.0"
+description = "Broker: insurance and reinsurance brokerage app for Velora"
+requires-python = ">=3.10"
+dependencies = ["velora>=1.19.0,<1.21.0", "velora-erp>=2.95", "openpyxl>=3.1"]
+
+[tool.setuptools.packages.find]
+include = ["broker*"]
+
+[tool.setuptools.package-data]
+broker = ["**/*.json", "**/*.md", "**/*.js", "**/*.html", "**/*.css"]

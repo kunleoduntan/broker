@@ -1,0 +1,45 @@
+{
+ "name": "Complaints Register",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Broker Complaint",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor",
+  "Broker Sales Pipeline User",
+  "Broker Sales Pipeline Manager",
+  "Broker Complaints And Service User",
+  "Broker Complaints And Service Manager",
+  "Broker Viewer",
+  "Broker Administrator"
+ ],
+ "description": "Every complaint with its clock: when it had to be acknowledged and resolved, and whether it was.",
+ "filters": [
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": [
+    "",
+    "Open",
+    "Acknowledged",
+    "Investigating",
+    "Escalated",
+    "Resolved",
+    "Closed"
+   ]
+  },
+  {
+   "fieldname": "from_date",
+   "label": "Received From",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "to_date",
+   "label": "Received To",
+   "fieldtype": "Date"
+  }
+ ]
+}

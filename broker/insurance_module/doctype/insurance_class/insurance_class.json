@@ -1,0 +1,143 @@
+{
+ "name": "Insurance Class",
+ "autoname": "field:class_code",
+ "title_field": "class_name",
+ "description": "Class of business: motor, marine, fire, group life. Carries the rules that apply to it.",
+ "fields": [
+  {
+   "fieldname": "class_code",
+   "label": "Class Code",
+   "fieldtype": "Data",
+   "required": true,
+   "unique": true,
+   "in_list_view": true,
+   "description": "Short stable code, for example motor"
+  },
+  {
+   "fieldname": "class_name",
+   "label": "Class Name",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "parent_class",
+   "label": "Parent Class",
+   "fieldtype": "Link",
+   "options": "Insurance Class",
+   "description": "For sub-classes such as motor private under motor"
+  },
+  {
+   "fieldname": "business_type",
+   "label": "Business Type",
+   "fieldtype": "Select",
+   "options": [
+    "General",
+    "Life",
+    "Health",
+    "Reinsurance"
+   ],
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "tail",
+   "label": "Claims Tail",
+   "fieldtype": "Select",
+   "options": [
+    "Short",
+    "Long"
+   ],
+   "default": "Short",
+   "description": "Used by insurer reserving"
+  },
+  {
+   "fieldname": "default_commission_rate",
+   "label": "Default Commission %",
+   "fieldtype": "Float",
+   "default": 0
+  },
+  {
+   "fieldname": "regulatory_return_code",
+   "label": "Regulatory Return Code",
+   "fieldtype": "Data",
+   "description": "Maps the class to the line on the regulator's return"
+  },
+  {
+   "fieldname": "disabled",
+   "label": "Disabled",
+   "fieldtype": "Check",
+   "default": 0
+  }
+ ],
+ "module": "Insurance Core",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "delete": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Setup User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Setup Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "name": "Claims Performance",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Claim",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Claims notified in a period: how many are open, settled or repudiated, how long settlement takes, how old the open ones are, and claims against premium.",
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "label": "Notified From",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "to_date",
+   "label": "Notified To",
+   "fieldtype": "Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "group_by",
+   "label": "Group By",
+   "fieldtype": "Select",
+   "options": [
+    "Insurer",
+    "Class",
+    "Month"
+   ],
+   "default": "Insurer"
+  }
+ ]
+}

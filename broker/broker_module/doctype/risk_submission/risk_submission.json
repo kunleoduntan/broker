@@ -1,0 +1,238 @@
+{
+ "name": "Risk Submission",
+ "autoname": "series:RS-.########",
+ "track_changes": true,
+ "module": "Broker",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Placement And Policies User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Placement And Policies Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ],
+ "description": "A risk taken to the market: who was asked, what each insurer quoted, which quotes the client accepted, and the Policy that results.",
+ "fields": [
+  {
+   "fieldname": "insured",
+   "label": "Insured",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "insured_name",
+   "label": "Insured Name",
+   "fieldtype": "Data",
+   "read_only": true,
+   "fetch_from": "insured.party_name"
+  },
+  {
+   "fieldname": "class_code",
+   "label": "Class of Business",
+   "fieldtype": "Link",
+   "options": "Insurance Class",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "class_name",
+   "label": "Class Name",
+   "fieldtype": "Data",
+   "read_only": true,
+   "fetch_from": "class_code.class_name"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": [
+    "Draft",
+    "Sent to Markets",
+    "Quotes Received",
+    "Placed",
+    "Lost",
+    "Withdrawn"
+   ],
+   "default": "Draft",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_date",
+   "label": "Cover Start",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "tenure_days",
+   "label": "Number of Days",
+   "fieldtype": "Int",
+   "description": "Cover days. With the start date this gives the end date."
+  },
+  {
+   "fieldname": "end_date",
+   "label": "Cover End",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "required": true
+  },
+  {
+   "fieldname": "sum_insured",
+   "label": "Sum Insured",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "s1",
+   "label": "The Risk",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "label": "Description of the Risk",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "risk_items",
+   "label": "Risk Items",
+   "fieldtype": "Table",
+   "options": "Policy Risk Item"
+  },
+  {
+   "fieldname": "s2",
+   "label": "Quotes",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "quotes",
+   "label": "Quotes",
+   "fieldtype": "Table",
+   "options": "Market Quote"
+  },
+  {
+   "fieldname": "s3",
+   "label": "Comparison",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "comparison",
+   "label": "Comparison Notes",
+   "fieldtype": "Text",
+   "read_only": true
+  },
+  {
+   "fieldname": "request_ai_comparison",
+   "label": "Ask AI to Summarise the Quotes",
+   "fieldtype": "Check",
+   "default": 0,
+   "description": "Tick and save. A suggestion only; it never chooses an insurer."
+  },
+  {
+   "fieldname": "ai_comparison",
+   "label": "AI Summary",
+   "fieldtype": "Text",
+   "read_only": true
+  },
+  {
+   "fieldname": "s4",
+   "label": "Outcome",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "lost_reason",
+   "label": "Reason Lost",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.status=='Lost'"
+  },
+  {
+   "fieldname": "slip",
+   "label": "Placement Slip",
+   "fieldtype": "Text",
+   "read_only": true
+  },
+  {
+   "fieldname": "policy",
+   "label": "Policy",
+   "fieldtype": "Link",
+   "options": "Policy",
+   "read_only": true
+  }
+ ]
+}

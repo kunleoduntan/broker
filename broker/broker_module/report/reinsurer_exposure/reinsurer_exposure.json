@@ -1,0 +1,26 @@
+{
+ "name": "Reinsurer Exposure",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Reinsurer Security",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "What each reinsurer carries on bound placements, with its security status.",
+ "filters": [
+  {
+   "fieldname": "security",
+   "label": "Security",
+   "fieldtype": "Select",
+   "options": [
+    "All",
+    "Approved only",
+    "Not approved"
+   ],
+   "default": "All"
+  }
+ ]
+}

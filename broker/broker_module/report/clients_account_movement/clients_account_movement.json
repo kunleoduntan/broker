@@ -1,0 +1,33 @@
+{
+ "name": "Clients Account Movement",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Premium Receipt",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Month by month: premium received, the part that belongs to insurers, what was paid to them, and what is still held for them (NIIRA 2025 s.47).",
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "label": "From Date",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "to_date",
+   "label": "To Date",
+   "fieldtype": "Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  }
+ ]
+}

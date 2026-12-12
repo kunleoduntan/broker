@@ -1,0 +1,39 @@
+{
+ "name": "Renewal Retention",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Renewal",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Of the renewals that fell due, how many were kept and how many were lost, by count and by premium.",
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "label": "Due From",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "to_date",
+   "label": "Due To",
+   "fieldtype": "Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "group_by",
+   "label": "Group By",
+   "fieldtype": "Select",
+   "options": [
+    "Class",
+    "Month",
+    "Handler",
+    "Insured"
+   ],
+   "default": "Class"
+  }
+ ]
+}

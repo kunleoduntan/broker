@@ -1,0 +1,189 @@
+{
+ "name": "Claim Settlement Note",
+ "autoname": "series:CS-.########",
+ "is_submittable": true,
+ "track_changes": true,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Claims User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Claims Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  }
+ ],
+ "description": "A claim the insurer has agreed to pay. Records the amount due from the insurer and payable to the insured; the payments settle it.",
+ "fields": [
+  {
+   "fieldname": "claim",
+   "label": "Claim",
+   "fieldtype": "Link",
+   "options": "Claim"
+  },
+  {
+   "fieldname": "insured",
+   "label": "Insured",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": false,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "insurer",
+   "label": "Insurer",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": false,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "claim_reference",
+   "label": "Claim Reference",
+   "fieldtype": "Data",
+   "required": false,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "debit_note",
+   "label": "Policy Debit Note",
+   "fieldtype": "Link",
+   "options": "Debit Note"
+  },
+  {
+   "fieldname": "posting_date",
+   "label": "Posting Date",
+   "fieldtype": "Date",
+   "required": true,
+   "default": "Today"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "required": false
+  },
+  {
+   "fieldname": "amount",
+   "label": "Agreed Claim Amount",
+   "fieldtype": "Currency",
+   "required": false,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "approval_status",
+   "label": "Approval Status",
+   "fieldtype": "Select",
+   "options": [
+    "Pending",
+    "Approved",
+    "Rejected"
+   ],
+   "default": "Pending",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "approved_by",
+   "label": "Approved By",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "approved_on",
+   "label": "Approved On",
+   "fieldtype": "Datetime",
+   "read_only": true
+  },
+  {
+   "fieldname": "rejected_by",
+   "label": "Rejected By",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "rejected_on",
+   "label": "Rejected On",
+   "fieldtype": "Datetime",
+   "read_only": true
+  },
+  {
+   "fieldname": "posting_batch",
+   "label": "Financial Posting Batch",
+   "fieldtype": "Link",
+   "options": "Financial Posting Batch",
+   "read_only": true,
+   "hidden": true
+  }
+ ],
+ "module": "Broker"
+}

@@ -1,0 +1,101 @@
+{
+ "name": "Market Quote",
+ "istable": true,
+ "module": "Broker",
+ "fields": [
+  {
+   "fieldname": "insurer",
+   "label": "Insurer",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "insurer_name",
+   "label": "Insurer Name",
+   "fieldtype": "Data",
+   "read_only": true,
+   "fetch_from": "insurer.party_name"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": [
+    "Requested",
+    "Quoted",
+    "Declined",
+    "Expired",
+    "Accepted"
+   ],
+   "default": "Requested",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "premium",
+   "label": "Premium (100%)",
+   "fieldtype": "Currency",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "commission_rate",
+   "label": "Commission %",
+   "fieldtype": "Float",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "excess",
+   "label": "Excess",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "valid_until",
+   "label": "Valid Until",
+   "fieldtype": "Date",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "share_pct",
+   "label": "Share %",
+   "fieldtype": "Float",
+   "depends_on": "eval:doc.status=='Accepted'",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "rank",
+   "label": "Price Rank",
+   "fieldtype": "Int",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "quote_ref",
+   "label": "Insurer's Reference",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "requested_on",
+   "label": "Requested On",
+   "fieldtype": "Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "quoted_on",
+   "label": "Quoted On",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "decline_reason",
+   "label": "Reason Declined",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.status=='Declined'"
+  },
+  {
+   "fieldname": "terms",
+   "label": "Terms and Conditions",
+   "fieldtype": "Text"
+  }
+ ]
+}

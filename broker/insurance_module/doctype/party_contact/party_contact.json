@@ -1,0 +1,38 @@
+{
+ "name": "Party Contact",
+ "istable": true,
+ "module": "Insurance Core",
+ "fields": [
+  {
+   "fieldname": "contact_name",
+   "label": "Name",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "role",
+   "label": "Role",
+   "fieldtype": "Data",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "email",
+   "label": "Email",
+   "fieldtype": "Data",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "phone",
+   "label": "Phone",
+   "fieldtype": "Data",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "is_primary",
+   "label": "Primary",
+   "fieldtype": "Check",
+   "default": 0
+  }
+ ]
+}

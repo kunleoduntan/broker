@@ -1,0 +1,180 @@
+{
+ "name": "KYC Review",
+ "autoname": "series:KYC-.########",
+ "track_changes": true,
+ "module": "Insurance Core",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "delete": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Clients And Kyc User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Clients And Kyc Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ],
+ "description": "A KYC decision on one party: the checks done, the risk rating and the outcome. Saving an outcome updates the party's KYC status and next review date.",
+ "fields": [
+  {
+   "fieldname": "party",
+   "label": "Party",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "review_type",
+   "label": "Review Type",
+   "fieldtype": "Select",
+   "options": [
+    "Onboarding",
+    "Periodic",
+    "Trigger Event"
+   ],
+   "default": "Onboarding",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "review_date",
+   "label": "Review Date",
+   "fieldtype": "Date",
+   "default": "Today",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "reviewer",
+   "label": "Reviewer",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "outcome",
+   "label": "Outcome",
+   "fieldtype": "Select",
+   "options": [
+    "",
+    "Approved",
+    "Approved with Conditions",
+    "Rejected"
+   ],
+   "in_list_view": true
+  },
+  {
+   "fieldname": "risk_rating",
+   "label": "Risk Rating",
+   "fieldtype": "Select",
+   "options": [
+    "Low",
+    "Medium",
+    "High"
+   ],
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "next_review",
+   "label": "Next Review",
+   "fieldtype": "Date",
+   "read_only": true
+  },
+  {
+   "fieldname": "sec1",
+   "label": "Checks",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "checks",
+   "label": "Checks",
+   "fieldtype": "Table",
+   "options": "KYC Check"
+  },
+  {
+   "fieldname": "sec2",
+   "label": "Result",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "risk_reasons",
+   "label": "Why This Rating",
+   "fieldtype": "Text",
+   "read_only": true
+  },
+  {
+   "fieldname": "missing",
+   "label": "Still Needed",
+   "fieldtype": "Text",
+   "read_only": true
+  },
+  {
+   "fieldname": "conditions",
+   "label": "Conditions / Notes",
+   "fieldtype": "Text"
+  }
+ ]
+}

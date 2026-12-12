@@ -1,0 +1,314 @@
+{
+ "name": "Broker Complaint",
+ "autoname": "series:BCMP-.#####",
+ "track_changes": true,
+ "module": "Broker",
+ "title_field": "subject",
+ "description": "A complaint from a client or other party, with the firm's acknowledgement and resolution targets and what was learned.",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "delete": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Complaints And Service User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Complaints And Service Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "who_sec",
+   "label": "Complaint",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "subject",
+   "label": "Subject",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "complainant",
+   "label": "Complainant",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "complainant_name",
+   "label": "Complainant Name",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "fetch_from": "complainant.party_name"
+  },
+  {
+   "fieldname": "policy",
+   "label": "Policy",
+   "fieldtype": "Link",
+   "options": "Policy"
+  },
+  {
+   "fieldname": "claim",
+   "label": "Claim",
+   "fieldtype": "Link",
+   "options": "Claim"
+  },
+  {
+   "fieldname": "against_party",
+   "label": "Complaint Against (Insurer or Other Party)",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "description": "Leave blank when the complaint is about the firm itself."
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "received_on",
+   "label": "Received On",
+   "fieldtype": "Date",
+   "required": true,
+   "default": "Today",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "channel",
+   "label": "Channel",
+   "fieldtype": "Select",
+   "options": [
+    "Phone",
+    "Email",
+    "Walk-in",
+    "Letter",
+    "Website",
+    "Social Media",
+    "Regulator",
+    "Other"
+   ],
+   "default": "Email"
+  },
+  {
+   "fieldname": "category",
+   "label": "Category",
+   "fieldtype": "Select",
+   "options": [
+    "Claims handling",
+    "Premium or billing",
+    "Service delay",
+    "Policy documents",
+    "Staff conduct",
+    "Insurer conduct",
+    "Mis-selling",
+    "Other"
+   ],
+   "in_list_view": true,
+   "default": "Service delay"
+  },
+  {
+   "fieldname": "severity",
+   "label": "Severity",
+   "fieldtype": "Select",
+   "options": [
+    "Low",
+    "Medium",
+    "High"
+   ],
+   "required": true,
+   "in_list_view": true,
+   "default": "Medium"
+  },
+  {
+   "fieldname": "description",
+   "label": "What the Complainant Says",
+   "fieldtype": "Text",
+   "required": true
+  },
+  {
+   "fieldname": "work_sec",
+   "label": "Handling",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": [
+    "Open",
+    "Acknowledged",
+    "Investigating",
+    "Escalated",
+    "Resolved",
+    "Closed"
+   ],
+   "required": true,
+   "in_list_view": true,
+   "default": "Open"
+  },
+  {
+   "fieldname": "assigned_to",
+   "label": "Handled By",
+   "fieldtype": "Data",
+   "description": "The sign-in email of the person handling it.",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "acknowledged_on",
+   "label": "Acknowledged On",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "cb2",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "acknowledge_due",
+   "label": "Acknowledge By",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolve_due",
+   "label": "Resolve By",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "days_open",
+   "label": "Days Open",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "overdue",
+   "label": "Past Its Resolve Date",
+   "fieldtype": "Check",
+   "read_only": 1,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "res_sec",
+   "label": "Resolution",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "resolution",
+   "label": "How It Was Resolved",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "root_cause",
+   "label": "Root Cause",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "corrective_action",
+   "label": "What Will Change",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "cb3",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "resolved_on",
+   "label": "Resolved On",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "complainant_satisfied",
+   "label": "Complainant Satisfied",
+   "fieldtype": "Select",
+   "options": [
+    "Not Asked",
+    "Yes",
+    "No"
+   ],
+   "default": "Not Asked"
+  },
+  {
+   "fieldname": "compensation",
+   "label": "Compensation Paid",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "reg_sec",
+   "label": "Regulator",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "escalated_to_regulator",
+   "label": "Gone to the Regulator",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "regulator_reference",
+   "label": "Regulator Reference",
+   "fieldtype": "Data"
+  }
+ ]
+}

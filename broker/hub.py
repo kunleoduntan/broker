@@ -1,0 +1,78 @@
+"""The Broker's page in Velora's Visualisation centre: what it holds and the figures shown at the top.
+
+Counts and totals come from the framework's permission-aware queries; nothing here adds up money across currencies
+(the reports do that, one currency at a time)."""
+
+OPEN_CLAIMS = ["Notified", "Documents Pending", "With Insurer", "Assessed", "Part Settled"]
+
+HUBS = [{
+    "id": "broker", "title": "Broker", "icon": "chart", "color": "#1d4e89", "new_tab": True,
+    "blurb": "Placement, billing, claims and the regulator's expectations, with the figures that matter first",
+    "groups": [
+        {"name": "Clients and KYC", "doctypes": ["Insurance Party", "KYC Review", "AI Intake", "Producer Agreement"], "reports": ["KYC Register", "Insured Statement", "Insurer Statement"]},
+        {"name": "Placement and policies", "doctypes": ["Risk Submission", "Policy", "Endorsement", "Renewal"], "reports": ["Quote Comparison", "Renewal Diary", "Renewal Retention"]},
+        {"name": "Billing and commission", "doctypes": ["Debit Note", "Credit Note", "Return Premium", "Premium Receipt", "Commission Release", "Producer Statement", "Insurer Reconciliation", "Reinsurance Account"],
+         "reports": ["Premium Register", "Outstanding Premium", "Premium Control", "Commission Statement", "VAT Schedule", "Production and Income", "Cover Without Premium"]},
+        {"name": "Sales pipeline", "doctypes": ["Broker Opportunity"], "reports": ["Pipeline Summary", "Win and Loss Analysis", "Stale Opportunities"]},
+        {"name": "Claims", "doctypes": ["Claim", "Claim Settlement Note"], "reports": ["Claims Register", "Claims Performance", "Claims Outstanding By Insurer"]},
+        {"name": "Co-insurance and co-brokers", "doctypes": [], "reports": ["Co-insurance Schedule", "Co-insurance Claims", "Co-broker Statement"]},
+        {"name": "Reinsurance", "doctypes": ["Reinsurance Treaty", "Facultative Placement", "Treaty Bordereau", "Reinsurance Recovery", "Reinsurer Security"],
+         "reports": ["Treaty Register", "Placement Status", "Reinsurer Exposure", "Recoveries Outstanding", "Treaty Performance"]},
+        {"name": "Complaints and service", "doctypes": ["Broker Complaint", "Broker Follow-up"], "reports": ["Complaints Register", "Complaints Ageing", "Complaints Root Causes", "Follow-ups Due"]},
+        {"name": "Regulatory", "doctypes": [], "reports": ["Unremitted Premium", "Clients Account Movement", "Commission Cap Check", "Regulatory Compliance Status", "Quarterly Return Pack", "Broker Scorecard"]},
+        {"name": "Setup", "doctypes": ["Broker Settings", "Insurance Class", "Opening Commission Balance"], "reports": ["Broker Setup Check"]},
+    ],
+    "overview": [
+        {"id": "policies-by-status", "kind": "status", "target": "Policy", "label": "Policies by status"},
+        {"id": "claims-by-status", "kind": "status", "target": "Claim", "label": "Claims by status"},
+        {"id": "submissions-by-status", "kind": "status", "target": "Risk Submission", "label": "Risk submissions by status"},
+        {"id": "receipts-30d", "kind": "metric", "target": "Premium Receipt", "label": "Premium receipts", "operation": "count", "unit": "receipts",
+         "description": "Submitted Premium Receipts dated in the last 30 days.", "date_field": "posting_date", "submitted_only": True},
+        {"id": "open-claims", "kind": "metric", "target": "Claim", "label": "Open claims", "operation": "count", "unit": "claims",
+         "description": "Notified, waiting for documents, with the insurer, assessed or part settled.", "filters": [["status", "in", OPEN_CLAIMS]]},
+        {"id": "unpaid-debit-notes", "kind": "metric", "target": "Debit Note", "label": "Debit Notes not fully paid", "operation": "count", "unit": "debit notes",
+         "description": "Submitted Debit Notes that are unpaid or part paid, whatever their date.", "submitted_only": True, "filters": [["payment_status", "in", ["Unpaid", "Part Paid"]]]},
+        {"id": "kyc-open", "kind": "metric", "target": "Insurance Party", "label": "Parties with KYC outstanding", "operation": "count", "unit": "parties",
+         "description": "KYC pending or in review.", "filters": [["kyc_status", "in", ["Pending", "In Review"]]]},
+        {"id": "renewals-upcoming", "kind": "metric", "target": "Renewal", "label": "Renewals to chase", "operation": "count", "unit": "renewals",
+         "description": "Renewals still at the Upcoming stage.", "filters": [["stage", "=", "Upcoming"]]},
+        {"id": "open-opportunities", "kind": "metric", "target": "Broker Opportunity", "label": "Open opportunities", "operation": "count", "unit": "opportunities",
+         "description": "Leads and quotes still being worked.", "filters": [["stage", "in", ["Lead", "Contacted", "Needs Analysed", "Quoting", "Proposal Sent", "Negotiation"]]]},
+        {"id": "open-complaints", "kind": "metric", "target": "Broker Complaint", "label": "Open complaints", "operation": "count", "unit": "complaints",
+         "description": "Complaints not yet resolved.", "filters": [["status", "in", ["Open", "Acknowledged", "Investigating", "Escalated"]]]},
+        {"id": "followups-open", "kind": "metric", "target": "Broker Follow-up", "label": "Open follow-ups", "operation": "count", "unit": "tasks",
+         "description": "Tasks still to do.", "filters": [["status", "=", "Open"]]},
+        {"id": "outstanding-premium", "kind": "report", "target": "Outstanding Premium", "label": "Outstanding Premium"},
+        {"id": "unremitted-premium", "kind": "report", "target": "Unremitted Premium", "label": "Unremitted Premium"},
+        {"id": "production-income", "kind": "report", "target": "Production and Income", "label": "Production and Income"},
+        {"id": "claims-performance", "kind": "report", "target": "Claims Performance", "label": "Claims Performance"},
+    ],
+}, {
+    "id": "reinsurance", "title": "Reinsurance", "icon": "chart", "color": "#5b3a8c", "new_tab": True,
+    "blurb": "Treaties, slips, recoveries and reinsurer security, with what is still to place first",
+    "groups": [
+        {"name": "Placement", "doctypes": ["Reinsurance Treaty", "Facultative Placement"], "reports": ["Treaty Register", "Placement Status", "Treaty Renewal Diary"]},
+        {"name": "Business", "doctypes": ["Treaty Bordereau", "Reinsurance Recovery", "Reinsurance Account"], "reports": ["Reinsurance Premium Register", "Reinsurance Brokerage Income", "Treaty Performance"]},
+        {"name": "Exposure and security", "doctypes": ["Reinsurer Security"], "reports": ["Reinsurer Exposure", "Layer Capacity", "Reinsurer Account Balances", "Recoveries Outstanding", "Reinsurer Security Expiry"]},
+    ],
+    "overview": [
+        {"id": "treaty-status", "kind": "status", "target": "Reinsurance Treaty", "label": "Treaties by status"},
+        {"id": "fac-status", "kind": "status", "target": "Facultative Placement", "label": "Slips by status"},
+        {"id": "bordereau-status", "kind": "status", "target": "Treaty Bordereau", "label": "Bordereaux by status"},
+        {"id": "security-count", "kind": "count", "target": "Reinsurer Security", "label": "Reinsurers on the security list"},
+        {"id": "recovery-count", "kind": "count", "target": "Reinsurance Recovery", "label": "Recoveries recorded"},
+        {"id": "recoveries-30d", "kind": "metric", "target": "Reinsurance Recovery", "label": "Recoveries", "operation": "count", "unit": "recoveries",
+         "description": "Submitted recoveries dated in the last 30 days.", "date_field": "posting_date", "submitted_only": True},
+        {"id": "treaties-placing", "kind": "metric", "target": "Reinsurance Treaty", "label": "Treaties being placed", "operation": "count", "unit": "treaties",
+         "description": "Draft or placing treaties, whatever their date.", "filters": [["status", "in", ["Draft", "Placing"]]]},
+        {"id": "slips-open", "kind": "metric", "target": "Facultative Placement", "label": "Slips still open", "operation": "count", "unit": "slips",
+         "description": "Open or quoting slips.", "filters": [["status", "in", ["Open", "Quoting"]]]},
+        {"id": "security-not-approved", "kind": "metric", "target": "Reinsurer Security", "label": "Reinsurers not approved", "operation": "count", "unit": "reinsurers",
+         "description": "Under review, suspended or rejected.", "filters": [["status", "in", ["Under Review", "Suspended", "Rejected"]]]},
+        {"id": "placement-status", "kind": "report", "target": "Placement Status", "label": "Placement Status"},
+        {"id": "layer-capacity", "kind": "report", "target": "Layer Capacity", "label": "Layer Capacity"},
+        {"id": "recoveries-outstanding", "kind": "report", "target": "Recoveries Outstanding", "label": "Recoveries Outstanding"},
+        {"id": "reinsurer-exposure", "kind": "report", "target": "Reinsurer Exposure", "label": "Reinsurer Exposure"},
+        {"id": "treaty-performance", "kind": "report", "target": "Treaty Performance", "label": "Treaty Performance"},
+    ],
+}]

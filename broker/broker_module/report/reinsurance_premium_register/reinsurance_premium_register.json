@@ -1,0 +1,33 @@
+{
+ "name": "Reinsurance Premium Register",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Treaty Bordereau",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Premium ceded in the period: treaty bordereaux (final) and facultative slips (bound), by cedant and currency.",
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "label": "From",
+   "fieldtype": "Date",
+   "default": "Year Start"
+  },
+  {
+   "fieldname": "to_date",
+   "label": "To",
+   "fieldtype": "Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "cedant",
+   "label": "Cedant",
+   "fieldtype": "Link",
+   "options": "Insurance Party"
+  }
+ ]
+}

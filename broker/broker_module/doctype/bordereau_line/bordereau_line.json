@@ -1,0 +1,76 @@
+{
+  "name": "Bordereau Line",
+  "istable": true,
+  "fields": [
+    {
+      "fieldname": "reference",
+      "label": "Policy Or Claim Reference",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "insured",
+      "label": "Insured",
+      "fieldtype": "Data",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "risk_date",
+      "label": "Risk Start / Date Of Loss",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "sum_insured",
+      "label": "Sum Insured",
+      "fieldtype": "Currency"
+    },
+    {
+      "fieldname": "premium",
+      "label": "Premium (100%)",
+      "fieldtype": "Currency",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "return_premium",
+      "label": "Return Premium (100%)",
+      "fieldtype": "Currency"
+    },
+    {
+      "fieldname": "paid",
+      "label": "Claims Paid (100%)",
+      "fieldtype": "Currency",
+      "in_list_view": true
+    },
+    {
+      "fieldname": "outstanding",
+      "label": "Claims Outstanding (100%)",
+      "fieldtype": "Currency"
+    },
+    {
+      "fieldname": "cession_percent",
+      "label": "Cession %",
+      "fieldtype": "Float",
+      "read_only": true
+    },
+    {
+      "fieldname": "ceded_premium",
+      "label": "Ceded Premium",
+      "fieldtype": "Currency",
+      "read_only": true
+    },
+    {
+      "fieldname": "ceded_return",
+      "label": "Ceded Return",
+      "fieldtype": "Currency",
+      "read_only": true
+    },
+    {
+      "fieldname": "ceded_paid",
+      "label": "Ceded Claims Paid",
+      "fieldtype": "Currency",
+      "read_only": true
+    }
+  ],
+  "module": "Broker"
+}

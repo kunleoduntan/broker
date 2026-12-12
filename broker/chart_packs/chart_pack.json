@@ -1,0 +1,207 @@
+{
+ "id": "broker",
+ "title": "Broker - Insurance and Reinsurance Brokers",
+ "description": "Brokerage commission and admin-fee income, premium clearing, deferred commission, VAT and NAICOM levy accounts for an insurance broker. Broker Settings can map these to its posting roles.",
+ "accounts": [
+  {
+   "code": "72401",
+   "name": "Brokerage income",
+   "parent": "7000",
+   "group": "REVENUE",
+   "type": "REVENUE",
+   "is_group": 1
+  },
+  {
+   "code": "72402",
+   "name": "Brokerage commission income",
+   "parent": "72401",
+   "group": "REVENUE",
+   "type": "REVENUE",
+   "is_group": 0
+  },
+  {
+   "code": "72403",
+   "name": "Admin fee income",
+   "parent": "72401",
+   "group": "REVENUE",
+   "type": "REVENUE",
+   "is_group": 0
+  },
+  {
+   "code": "72404",
+   "name": "Reinsurance brokerage income",
+   "parent": "72401",
+   "group": "REVENUE",
+   "type": "REVENUE",
+   "is_group": 0
+  },
+  {
+   "code": "22401",
+   "name": "Insurance receivables",
+   "parent": "2200",
+   "group": "TRADE & OTHER RECEIVABLES",
+   "type": "RECEIVABLE",
+   "is_group": 1
+  },
+  {
+   "code": "22402",
+   "name": "Claims due from insurers",
+   "parent": "22401",
+   "group": "TRADE & OTHER RECEIVABLES",
+   "type": "RECEIVABLE",
+   "is_group": 0
+  },
+  {
+   "code": "22403",
+   "name": "Premium receipt banks",
+   "parent": "2600",
+   "group": "CASH AND CASH EQUIVALENT",
+   "type": "BANK",
+   "is_group": 1
+  },
+  {
+   "code": "22404",
+   "name": "Bank - premium receipts",
+   "parent": "22403",
+   "group": "CASH AND CASH EQUIVALENT",
+   "type": "BANK",
+   "is_group": 0
+  },
+  {
+   "code": "42401",
+   "name": "Premium and claims payable",
+   "parent": "4020",
+   "group": "OTHER ACCRUED EXPENSES",
+   "type": "PAYABLE",
+   "is_group": 1
+  },
+  {
+   "code": "42402",
+   "name": "Premium clearing (insurers)",
+   "parent": "42401",
+   "group": "OTHER ACCRUED EXPENSES",
+   "type": "PAYABLE",
+   "is_group": 0
+  },
+  {
+   "code": "42403",
+   "name": "Due to co-brokers",
+   "parent": "42401",
+   "group": "OTHER ACCRUED EXPENSES",
+   "type": "PAYABLE",
+   "is_group": 0
+  },
+  {
+   "code": "42404",
+   "name": "Claims payable to insureds",
+   "parent": "42401",
+   "group": "OTHER ACCRUED EXPENSES",
+   "type": "PAYABLE",
+   "is_group": 0
+  },
+  {
+   "code": "42405",
+   "name": "Deferred brokerage",
+   "parent": "4020",
+   "group": "OTHER ACCRUED EXPENSES",
+   "type": "DEFERRED_INCOME",
+   "is_group": 1
+  },
+  {
+   "code": "42406",
+   "name": "Deferred commission",
+   "parent": "42405",
+   "group": "OTHER ACCRUED EXPENSES",
+   "type": "DEFERRED_INCOME",
+   "is_group": 0
+  },
+  {
+   "code": "42407",
+   "name": "Deferred admin fee",
+   "parent": "42405",
+   "group": "OTHER ACCRUED EXPENSES",
+   "type": "DEFERRED_INCOME",
+   "is_group": 0
+  },
+  {
+   "code": "42408",
+   "name": "Taxes and levies payable",
+   "parent": "4020",
+   "group": "OTHER ACCRUED EXPENSES",
+   "type": "TAX_PAYABLE",
+   "is_group": 1
+  },
+  {
+   "code": "42409",
+   "name": "VAT on commission",
+   "parent": "42408",
+   "group": "OTHER ACCRUED EXPENSES",
+   "type": "TAX_PAYABLE",
+   "is_group": 0
+  },
+  {
+   "code": "42410",
+   "name": "VAT on admin fee",
+   "parent": "42408",
+   "group": "OTHER ACCRUED EXPENSES",
+   "type": "TAX_PAYABLE",
+   "is_group": 0
+  },
+  {
+   "code": "42411",
+   "name": "Tax withheld from producers",
+   "parent": "42408",
+   "group": "OTHER ACCRUED EXPENSES",
+   "type": "TAX_PAYABLE",
+   "is_group": 0
+  },
+  {
+   "code": "42412",
+   "name": "NAICOM levy payable",
+   "parent": "42408",
+   "group": "OTHER ACCRUED EXPENSES",
+   "type": "TAX_PAYABLE",
+   "is_group": 0
+  },
+  {
+   "code": "82401",
+   "name": "Brokerage costs",
+   "parent": "8000",
+   "group": "ADMINISTRATIVE EXPENSES",
+   "type": "OPERATING_EXPENSE",
+   "is_group": 1
+  },
+  {
+   "code": "82402",
+   "name": "NAICOM levy expense",
+   "parent": "82401",
+   "group": "ADMINISTRATIVE EXPENSES",
+   "type": "OPERATING_EXPENSE",
+   "is_group": 0
+  },
+  {
+   "code": "82403",
+   "name": "Producer commission",
+   "parent": "82401",
+   "group": "ADMINISTRATIVE EXPENSES",
+   "type": "OPERATING_EXPENSE",
+   "is_group": 0
+  },
+  {
+   "code": "32401",
+   "name": "Opening balances",
+   "parent": "3000",
+   "group": "RETAINED EARNINGS",
+   "type": "EQUITY",
+   "is_group": 1
+  },
+  {
+   "code": "32402",
+   "name": "Opening balance equity",
+   "parent": "32401",
+   "group": "RETAINED EARNINGS",
+   "type": "EQUITY",
+   "is_group": 0
+  }
+ ]
+}

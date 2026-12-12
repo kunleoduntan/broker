@@ -1,0 +1,69 @@
+{
+ "name": "Opening Commission Line",
+ "istable": true,
+ "module": "Broker",
+ "fields": [
+  {
+   "fieldname": "policy_ref",
+   "label": "Policy Number (old system)",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "insured",
+   "label": "Insured",
+   "fieldtype": "Data",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "insurer",
+   "label": "Insurer",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "kind",
+   "label": "Kind",
+   "fieldtype": "Select",
+   "options": [
+    "Commission",
+    "Admin fee"
+   ],
+   "default": "Commission",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "start_date",
+   "label": "Cover Start",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "expiry_date",
+   "label": "Cover Expires",
+   "fieldtype": "Date",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "original_amount",
+   "label": "Original Amount",
+   "fieldtype": "Currency",
+   "description": "Optional. Lets the form check the unearned amount against straight-line."
+  },
+  {
+   "fieldname": "unearned_amount",
+   "label": "Unearned Amount",
+   "fieldtype": "Currency",
+   "required": true,
+   "in_list_view": true,
+   "description": "What was still unearned at the cut-over date."
+  },
+  {
+   "fieldname": "expected",
+   "label": "Straight-line Gives",
+   "fieldtype": "Currency",
+   "read_only": true
+  }
+ ]
+}

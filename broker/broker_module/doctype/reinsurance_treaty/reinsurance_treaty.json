@@ -1,0 +1,384 @@
+{
+ "name": "Reinsurance Treaty",
+ "autoname": "series:TRT-.######",
+ "track_changes": true,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "delete": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Reinsurance Treaties User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Reinsurance Treaties Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Reinsurance Placement User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Reinsurance Placement Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Reinsurance Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Reinsurance Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ],
+ "description": "A treaty the broker places for a cedant: quota share, surplus, excess of loss or stop loss, with its panel of reinsurers.",
+ "fields": [
+  {
+   "fieldname": "treaty_name",
+   "label": "Treaty Name",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "cedant",
+   "label": "Cedant",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "treaty_type",
+   "label": "Treaty Type",
+   "fieldtype": "Select",
+   "options": [
+    "Quota Share",
+    "Surplus",
+    "Excess of Loss",
+    "Stop Loss"
+   ],
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "basis",
+   "label": "Basis",
+   "fieldtype": "Select",
+   "options": [
+    "Risks Attaching",
+    "Losses Occurring"
+   ],
+   "default": "Risks Attaching"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": [
+    "Draft",
+    "Placing",
+    "Bound",
+    "Expired",
+    "Cancelled"
+   ],
+   "default": "Draft",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "c1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "underwriting_year",
+   "label": "Underwriting Year",
+   "fieldtype": "Int",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "period_start",
+   "label": "Period Start",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "period_end",
+   "label": "Period End",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "required": true
+  },
+  {
+   "fieldname": "class_code",
+   "label": "Class Of Business",
+   "fieldtype": "Link",
+   "options": "Insurance Class"
+  },
+  {
+   "fieldname": "territory",
+   "label": "Territory",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "s_prop",
+   "label": "Proportional Terms",
+   "fieldtype": "Section Break",
+   "depends_on": "eval:doc.treaty_type=='Quota Share'||doc.treaty_type=='Surplus'"
+  },
+  {
+   "fieldname": "cession_percent",
+   "label": "Cession % (Quota Share)",
+   "fieldtype": "Float",
+   "depends_on": "eval:doc.treaty_type=='Quota Share'"
+  },
+  {
+   "fieldname": "retention",
+   "label": "Retention Per Risk (Surplus)",
+   "fieldtype": "Currency",
+   "depends_on": "eval:doc.treaty_type=='Surplus'"
+  },
+  {
+   "fieldname": "surplus_lines",
+   "label": "Number Of Lines (Surplus)",
+   "fieldtype": "Float",
+   "depends_on": "eval:doc.treaty_type=='Surplus'"
+  },
+  {
+   "fieldname": "c2",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ceding_commission_rate",
+   "label": "Ceding Commission %",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "use_sliding_scale",
+   "label": "Sliding Scale Commission",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "provisional_loss_ratio",
+   "label": "Provisional Loss Ratio %",
+   "fieldtype": "Float",
+   "depends_on": "eval:doc.use_sliding_scale"
+  },
+  {
+   "fieldname": "slide",
+   "label": "Slide (points per point)",
+   "fieldtype": "Float",
+   "default": 1,
+   "depends_on": "eval:doc.use_sliding_scale"
+  },
+  {
+   "fieldname": "min_commission",
+   "label": "Minimum Commission %",
+   "fieldtype": "Float",
+   "depends_on": "eval:doc.use_sliding_scale"
+  },
+  {
+   "fieldname": "max_commission",
+   "label": "Maximum Commission %",
+   "fieldtype": "Float",
+   "depends_on": "eval:doc.use_sliding_scale"
+  },
+  {
+   "fieldname": "c3",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "profit_commission_rate",
+   "label": "Profit Commission %",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "management_expense_rate",
+   "label": "Management Expense % (For Profit Commission)",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "s_np",
+   "label": "Non-Proportional Terms",
+   "fieldtype": "Section Break",
+   "depends_on": "eval:doc.treaty_type=='Excess of Loss'||doc.treaty_type=='Stop Loss'"
+  },
+  {
+   "fieldname": "estimated_subject_premium",
+   "label": "Estimated Subject Premium Income",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "rate_percent",
+   "label": "Rate % Of Subject Premium",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "deposit_premium",
+   "label": "Deposit Premium",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "minimum_premium",
+   "label": "Minimum Premium",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "adjusted_premium",
+   "label": "Adjusted Premium",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "c4",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stop_loss_attachment",
+   "label": "Stop Loss Attaches At Loss Ratio %",
+   "fieldtype": "Float",
+   "depends_on": "eval:doc.treaty_type=='Stop Loss'"
+  },
+  {
+   "fieldname": "stop_loss_limit",
+   "label": "Stop Loss Limit (% Of Subject Premium)",
+   "fieldtype": "Float",
+   "depends_on": "eval:doc.treaty_type=='Stop Loss'"
+  },
+  {
+   "fieldname": "layers",
+   "label": "Layers",
+   "fieldtype": "Table",
+   "options": "Treaty Layer",
+   "depends_on": "eval:doc.treaty_type=='Excess of Loss'"
+  },
+  {
+   "fieldname": "s_panel",
+   "label": "Reinsurers",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "brokerage_rate",
+   "label": "Brokerage % (Default For New Lines)",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "allow_part_placement",
+   "label": "Allow Binding Before Fully Placed",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "reinsurers",
+   "label": "Reinsurer Panel",
+   "fieldtype": "Table",
+   "options": "Treaty Reinsurer"
+  },
+  {
+   "fieldname": "placed_percent",
+   "label": "Placed %",
+   "fieldtype": "Float",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "unplaced_percent",
+   "label": "Still To Place %",
+   "fieldtype": "Float",
+   "read_only": true
+  },
+  {
+   "fieldname": "security_warning",
+   "label": "Security Warning",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Text"
+  }
+ ],
+ "module": "Broker"
+}

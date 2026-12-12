@@ -1,0 +1,390 @@
+{
+ "name": "Debit Note",
+ "autoname": "series:DN-.########",
+ "is_submittable": true,
+ "track_changes": true,
+ "description": "Invoice to the insured. Submitting it posts the accounting entries and creates the Credit Notes.",
+ "fields": [
+  {
+   "fieldname": "insured",
+   "label": "Insured",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "insured_name",
+   "label": "Insured Name",
+   "fieldtype": "Data",
+   "read_only": true,
+   "fetch_from": "insured.party_name"
+  },
+  {
+   "fieldname": "policy",
+   "label": "Policy",
+   "fieldtype": "Link",
+   "options": "Policy"
+  },
+  {
+   "fieldname": "posting_date",
+   "label": "Posting Date",
+   "fieldtype": "Date",
+   "required": true,
+   "default": "Today",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "policy_start",
+   "label": "Policy Start",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "tenure_days",
+   "label": "Number of Days",
+   "fieldtype": "Int",
+   "description": "Cover days. With the start date this gives the end date, or enter the end date and the days follow."
+  },
+  {
+   "fieldname": "policy_end",
+   "label": "Policy End",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "jurisdiction",
+   "label": "Jurisdiction",
+   "fieldtype": "Data",
+   "required": true,
+   "length": 2,
+   "default": "NG"
+  },
+  {
+   "fieldname": "class_code",
+   "label": "Class of Business",
+   "fieldtype": "Link",
+   "required": true,
+   "options": "Insurance Class"
+  },
+  {
+   "fieldname": "class_name",
+   "label": "Class Name",
+   "fieldtype": "Data",
+   "read_only": true,
+   "fetch_from": "class_code.class_name"
+  },
+  {
+   "fieldname": "is_co_insured",
+   "label": "Co-insured",
+   "fieldtype": "Check",
+   "description": "Tick only when several insurers share this risk. Otherwise choose the one insurer above."
+  },
+  {
+   "fieldname": "insurer",
+   "label": "Insurer",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "depends_on": "eval:!doc.is_co_insured",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "insurer_name",
+   "label": "Insurer Name",
+   "fieldtype": "Data",
+   "read_only": true,
+   "fetch_from": "insurer.party_name"
+  },
+  {
+   "fieldname": "commission_rate",
+   "label": "Commission Rate %",
+   "fieldtype": "Float",
+   "depends_on": "eval:!doc.is_co_insured"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "required": true
+  },
+  {
+   "fieldname": "gross_premium",
+   "label": "Gross Premium",
+   "fieldtype": "Currency",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "lead_share_pct",
+   "label": "Lead Share %",
+   "fieldtype": "Float",
+   "default": 100
+  },
+  {
+   "fieldname": "admin_fee_rate",
+   "label": "Admin Fee %",
+   "fieldtype": "Float",
+   "default": 0
+  },
+  {
+   "fieldname": "deduct_admin_fee",
+   "label": "Deduct Admin Fee from Co-Broker Share",
+   "fieldtype": "Check",
+   "default": 0
+  },
+  {
+   "fieldname": "insurers",
+   "label": "Insurers",
+   "fieldtype": "Table",
+   "options": "Debit Note Insurer",
+   "depends_on": "eval:doc.is_co_insured"
+  },
+  {
+   "fieldname": "co_brokers",
+   "label": "Co-Brokers",
+   "fieldtype": "Table",
+   "options": "Debit Note Co-Broker"
+  },
+  {
+   "fieldname": "commission_total",
+   "label": "Commission",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "tax_on_commission",
+   "label": "VAT on Commission",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "net_premium",
+   "label": "Net Premium",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "admin_fee_total",
+   "label": "Admin Fee",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "tax_on_admin_fee",
+   "label": "VAT on Admin Fee",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "levy_total",
+   "label": "Levies",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "receivable_total",
+   "label": "Total Receivable",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "sec_entries",
+   "label": "Accounting Entries",
+   "fieldtype": "Section Break",
+   "description": "What this Debit Note posts to the ledger when it is submitted. Worked out for you; you cannot edit it."
+  },
+  {
+   "fieldname": "accounting_entries",
+   "label": "Entries",
+   "fieldtype": "Table",
+   "options": "Debit Note Entry",
+   "read_only": true
+  },
+  {
+   "fieldname": "sec_schedule",
+   "label": "Revenue Release Schedule",
+   "fieldtype": "Section Break",
+   "description": "When the deferred commission and admin fee become income."
+  },
+  {
+   "fieldname": "release_schedule",
+   "label": "Schedule",
+   "fieldtype": "Table",
+   "options": "Debit Note Schedule",
+   "read_only": true
+  },
+  {
+   "fieldname": "kyc_warning",
+   "label": "KYC Warning",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "rate_warning",
+   "label": "Rate Warning",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "due_date",
+   "label": "Payment Due",
+   "fieldtype": "Date",
+   "read_only": true,
+   "in_list_view": false,
+   "no_copy": true
+  },
+  {
+   "fieldname": "amount_received",
+   "label": "Received So Far",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "no_copy": true
+  },
+  {
+   "fieldname": "payment_status",
+   "label": "Payment",
+   "fieldtype": "Select",
+   "options": [
+    "Unpaid",
+    "Part Paid",
+    "Paid"
+   ],
+   "default": "Unpaid",
+   "read_only": true,
+   "no_copy": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "approval_status",
+   "label": "Approval Status",
+   "fieldtype": "Select",
+   "options": [
+    "Pending",
+    "Approved",
+    "Rejected"
+   ],
+   "default": "Pending",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "approved_by",
+   "label": "Approved By",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "approved_on",
+   "label": "Approved On",
+   "fieldtype": "Datetime",
+   "read_only": true
+  },
+  {
+   "fieldname": "rejected_by",
+   "label": "Rejected By",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "rejected_on",
+   "label": "Rejected On",
+   "fieldtype": "Datetime",
+   "read_only": true
+  },
+  {
+   "fieldname": "posting_batch",
+   "label": "Financial Posting Batch",
+   "fieldtype": "Link",
+   "options": "Financial Posting Batch",
+   "read_only": true,
+   "hidden": true
+  },
+  {
+   "fieldname": "producer_statement",
+   "label": "Paid to Producer On",
+   "fieldtype": "Link",
+   "options": "Producer Statement",
+   "read_only": true
+  }
+ ],
+ "module": "Broker",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Debit Notes Credit Notes And Returns User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Debit Notes Credit Notes And Returns Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "name": "Stale Opportunities",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Broker Opportunity",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor",
+  "Broker Sales Pipeline User",
+  "Broker Sales Pipeline Manager",
+  "Broker Complaints And Service User",
+  "Broker Complaints And Service Manager",
+  "Broker Viewer",
+  "Broker Administrator"
+ ],
+ "description": "Open opportunities whose next step is overdue or that nobody has touched for a while.",
+ "filters": [
+  {
+   "fieldname": "quiet_days",
+   "label": "Quiet For (Days)",
+   "fieldtype": "Int",
+   "default": 14
+  }
+ ]
+}

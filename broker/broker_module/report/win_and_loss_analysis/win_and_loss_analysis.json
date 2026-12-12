@@ -1,0 +1,33 @@
+{
+ "name": "Win and Loss Analysis",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Broker Opportunity",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor",
+  "Broker Sales Pipeline User",
+  "Broker Sales Pipeline Manager",
+  "Broker Complaints And Service User",
+  "Broker Complaints And Service Manager",
+  "Broker Viewer",
+  "Broker Administrator"
+ ],
+ "description": "Business won and lost by source, producer or class, with the win rate and the reasons for loss.",
+ "filters": [
+  {
+   "fieldname": "group_by",
+   "label": "Group By",
+   "fieldtype": "Select",
+   "options": [
+    "source",
+    "class_code",
+    "producer",
+    "lost_reason"
+   ],
+   "default": "source"
+  }
+ ]
+}

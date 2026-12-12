@@ -1,0 +1,175 @@
+{
+ "name": "Renewal",
+ "autoname": "series:REN-.########",
+ "track_changes": true,
+ "module": "Broker",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Placement And Policies User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Placement And Policies Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ],
+ "description": "One renewal being chased. Opened automatically 90 days before expiry; set the stage to Renewed to create the next-term Policy.",
+ "fields": [
+  {
+   "fieldname": "policy",
+   "label": "Policy",
+   "fieldtype": "Link",
+   "options": "Policy",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "insured_name",
+   "label": "Insured Name",
+   "fieldtype": "Data",
+   "read_only": true,
+   "fetch_from": "policy.insured_name"
+  },
+  {
+   "fieldname": "stage",
+   "label": "Stage",
+   "fieldtype": "Select",
+   "options": [
+    "Upcoming",
+    "Notice Sent",
+    "Quoted",
+    "Awaiting Client",
+    "Renewed",
+    "Lost",
+    "Lapsed"
+   ],
+   "default": "Upcoming",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "due_date",
+   "label": "Expiry Date",
+   "fieldtype": "Date",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "assigned_to",
+   "label": "Assigned To",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "expected_premium",
+   "label": "Expected Premium",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "s1",
+   "label": "Outcome",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "new_policy",
+   "label": "Next-Term Policy",
+   "fieldtype": "Link",
+   "options": "Policy"
+  },
+  {
+   "fieldname": "lost_reason",
+   "label": "Reason Lost",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "s_notice",
+   "label": "Renewal Notice",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "draft_notice",
+   "label": "Draft the Notice",
+   "fieldtype": "Check",
+   "default": 0,
+   "description": "Tick and save to write a notice. It is a draft for you to read and send."
+  },
+  {
+   "fieldname": "notice_text",
+   "label": "Notice",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Text"
+  }
+ ]
+}

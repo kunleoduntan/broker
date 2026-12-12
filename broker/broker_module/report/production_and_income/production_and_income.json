@@ -1,0 +1,47 @@
+{
+ "name": "Production and Income",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Debit Note",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Premium written, returns, commission, fees and brokerage income, grouped the way you need to see them, with each group's share of the book.",
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "label": "From Date",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "to_date",
+   "label": "To Date",
+   "fieldtype": "Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "group_by",
+   "label": "Group By",
+   "fieldtype": "Select",
+   "options": [
+    "Class",
+    "Insurer",
+    "Producer",
+    "Insured",
+    "Month",
+    "Business Source"
+   ],
+   "default": "Class"
+  }
+ ]
+}

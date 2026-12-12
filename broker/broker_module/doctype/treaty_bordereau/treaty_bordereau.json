@@ -1,0 +1,223 @@
+{
+ "name": "Treaty Bordereau",
+ "autoname": "series:BDX-.######",
+ "track_changes": true,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "delete": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Reinsurance Treaties User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Reinsurance Treaties Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Reinsurance Business User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Reinsurance Business Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Reinsurance Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Reinsurance Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ],
+ "description": "Premium or claims bordereau for a treaty period: the risks and losses reported to reinsurers, with the ceded share.",
+ "fields": [
+  {
+   "fieldname": "treaty",
+   "label": "Treaty",
+   "fieldtype": "Link",
+   "options": "Reinsurance Treaty",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "kind",
+   "label": "Kind",
+   "fieldtype": "Select",
+   "options": [
+    "Premium",
+    "Claims"
+   ],
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "period_start",
+   "label": "Period Start",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "period_end",
+   "label": "Period End",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "c1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": [
+    "Draft",
+    "Final"
+   ],
+   "default": "Draft",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "cedant",
+   "label": "Cedant",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "read_only": true,
+   "fetch_from": "treaty.cedant"
+  },
+  {
+   "fieldname": "s_lines",
+   "label": "Lines",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "lines",
+   "label": "Lines",
+   "fieldtype": "Table",
+   "options": "Bordereau Line"
+  },
+  {
+   "fieldname": "s_tot",
+   "label": "Totals",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_premium",
+   "label": "Premium (100%)",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "total_ceded_premium",
+   "label": "Ceded Premium",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "total_ceded_return",
+   "label": "Ceded Returns",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "c2",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_paid",
+   "label": "Claims Paid (100%)",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "total_ceded_paid",
+   "label": "Ceded Claims Paid",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "total_outstanding",
+   "label": "Claims Outstanding (100%)",
+   "fieldtype": "Currency",
+   "read_only": true
+  }
+ ],
+ "module": "Broker"
+}

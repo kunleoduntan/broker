@@ -1,0 +1,289 @@
+{
+ "name": "Reinsurance Recovery",
+ "autoname": "series:RREC-.######",
+ "is_submittable": true,
+ "track_changes": true,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Reinsurance Recoveries And Security User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Reinsurance Recoveries And Security Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  },
+  {
+   "role": "Reinsurance Business User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Reinsurance Business Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  },
+  {
+   "role": "Reinsurance Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Reinsurance Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  }
+ ],
+ "description": "A loss ceded to reinsurers: what the treaty or slip recovers, by layer and by reinsurer, and how it is settled.",
+ "fields": [
+  {
+   "fieldname": "cedant",
+   "label": "Cedant",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "treaty",
+   "label": "Treaty",
+   "fieldtype": "Link",
+   "options": "Reinsurance Treaty",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "fac_placement",
+   "label": "Facultative Placement",
+   "fieldtype": "Link",
+   "options": "Facultative Placement"
+  },
+  {
+   "fieldname": "claim",
+   "label": "Claim (If From The Broker's Own Book)",
+   "fieldtype": "Link",
+   "options": "Claim"
+  },
+  {
+   "fieldname": "c1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "loss_date",
+   "label": "Date Of Loss",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "posting_date",
+   "label": "Posting Date",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "required": true
+  },
+  {
+   "fieldname": "settlement_method",
+   "label": "Settlement",
+   "fieldtype": "Select",
+   "options": [
+    "Cash Call",
+    "Through Account"
+   ],
+   "default": "Cash Call",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "s_loss",
+   "label": "Loss",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "gross_loss",
+   "label": "Gross Loss (100%) Or Aggregate Claims For Stop Loss",
+   "fieldtype": "Currency",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "risk_sum_insured",
+   "label": "Sum Insured Of The Risk (Surplus)",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "s_res",
+   "label": "Result",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "layers",
+   "label": "Layers",
+   "fieldtype": "Table",
+   "options": "Recovery Layer"
+  },
+  {
+   "fieldname": "reinsurers",
+   "label": "Reinsurer Shares",
+   "fieldtype": "Table",
+   "options": "Recovery Reinsurer"
+  },
+  {
+   "fieldname": "recovery_total",
+   "label": "Recoverable From Reinsurers",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "cedant_share",
+   "label": "Kept By Cedant",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "reinstatement_premium",
+   "label": "Reinstatement Premium Now Due",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "s_ctl",
+   "label": "Control",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "approval_status",
+   "label": "Approval Status",
+   "fieldtype": "Select",
+   "options": [
+    "Pending",
+    "Approved",
+    "Rejected"
+   ],
+   "default": "Pending",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "approved_by",
+   "label": "Approved By",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "approved_on",
+   "label": "Approved On",
+   "fieldtype": "Datetime",
+   "read_only": true
+  },
+  {
+   "fieldname": "rejected_by",
+   "label": "Rejected By",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "rejected_on",
+   "label": "Rejected On",
+   "fieldtype": "Datetime",
+   "read_only": true
+  },
+  {
+   "fieldname": "posting_batch",
+   "label": "Posting Batch",
+   "fieldtype": "Link",
+   "options": "Financial Posting Batch",
+   "read_only": true
+  }
+ ],
+ "module": "Broker"
+}

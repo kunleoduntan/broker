@@ -1,0 +1,21 @@
+{
+ "name": "Treaty Register",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Reinsurance Treaty",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Every treaty with its type, period, status and how much of it is placed.",
+ "filters": [
+  {
+   "fieldname": "include_closed",
+   "label": "Include Expired And Cancelled",
+   "fieldtype": "Check",
+   "default": 0
+  }
+ ]
+}

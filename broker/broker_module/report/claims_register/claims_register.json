@@ -1,0 +1,21 @@
+{
+ "name": "Claims Register",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Claim",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Open claims with how long each has been open and what is still to be paid.",
+ "filters": [
+  {
+   "fieldname": "include_closed",
+   "label": "Include Closed Claims",
+   "fieldtype": "Check",
+   "default": 0
+  }
+ ]
+}

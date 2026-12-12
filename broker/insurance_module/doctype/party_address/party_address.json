@@ -1,0 +1,57 @@
+{
+ "name": "Party Address",
+ "istable": true,
+ "module": "Insurance Core",
+ "fields": [
+  {
+   "fieldname": "address_type",
+   "label": "Type",
+   "fieldtype": "Select",
+   "options": [
+    "Registered",
+    "Business",
+    "Residential",
+    "Postal",
+    "Claims"
+   ],
+   "default": "Business",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "line1",
+   "label": "Address Line 1",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "line2",
+   "label": "Address Line 2",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "city",
+   "label": "City",
+   "fieldtype": "Data",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "state",
+   "label": "State / Region",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "country",
+   "label": "Country (2-letter code)",
+   "fieldtype": "Data",
+   "length": 2,
+   "default": "NG"
+  },
+  {
+   "fieldname": "is_primary",
+   "label": "Primary",
+   "fieldtype": "Check",
+   "default": 0
+  }
+ ]
+}

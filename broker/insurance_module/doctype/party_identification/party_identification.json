@@ -1,0 +1,66 @@
+{
+ "name": "Party Identification",
+ "istable": true,
+ "module": "Insurance Core",
+ "fields": [
+  {
+   "fieldname": "id_type",
+   "label": "Type",
+   "fieldtype": "Select",
+   "options": [
+    "National ID",
+    "Passport",
+    "Driver's Licence",
+    "Voter's Card",
+    "Tax ID",
+    "Company Registration",
+    "Other"
+   ],
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "id_number",
+   "label": "Number",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "issuing_country",
+   "label": "Issuing Country",
+   "fieldtype": "Data",
+   "length": 2,
+   "default": "NG"
+  },
+  {
+   "fieldname": "issue_date",
+   "label": "Issued",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "expiry_date",
+   "label": "Expires",
+   "fieldtype": "Date",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "verified",
+   "label": "Verified",
+   "fieldtype": "Check",
+   "default": 0,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "verified_on",
+   "label": "Verified On",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "document_reference",
+   "label": "Document Reference",
+   "fieldtype": "Data",
+   "description": "File name or location of the scanned copy"
+  }
+ ]
+}

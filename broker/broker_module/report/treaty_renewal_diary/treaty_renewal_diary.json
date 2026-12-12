@@ -1,0 +1,21 @@
+{
+ "name": "Treaty Renewal Diary",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Reinsurance Treaty",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Treaties ending soon, with how they are placed, so renewals can be started in time.",
+ "filters": [
+  {
+   "fieldname": "within_days",
+   "label": "Ending Within (Days)",
+   "fieldtype": "Int",
+   "default": 90
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+<div class='pf'>
+<style>.pf{font-size:12.5px;color:#222;line-height:1.55}.pf .ttl{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0 14px}.pf .ttl h1{margin:0;font-size:20px;letter-spacing:.04em}.pf .ref{text-align:right;font-size:12px;line-height:1.6}.pf h3{margin:16px 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--brand);border-left:4px solid var(--brand);padding-left:8px}.pf .g{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.pf .k{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dotted #ccc}.pf .k b{color:#555;font-weight:600}.pf .box{border:1px solid #ddd;border-radius:4px;padding:8px 10px;white-space:pre-wrap;margin:4px 0}.pf .sig{display:flex;gap:28px;margin-top:46px}.pf .sig div{flex:1;border-top:1px solid #333;padding-top:4px;font-size:11px;text-align:center}</style>
+{{ brand.header }}
+<div class='ttl'><h1>ACKNOWLEDGEMENT OF COMPLAINT</h1><div class='ref'><div><b>Ref.</b> {{ doc.name }}</div>{% if doc.acknowledged_on %}<div>{{ formatdate(doc.acknowledged_on) }}</div>{% endif %}</div></div>
+<p>Dear {{ doc.complainant_name or doc.complainant }},</p>
+<p>We acknowledge your complaint received on {{ formatdate(doc.received_on) }} about <b>{{ doc.subject }}</b>. It is being handled under reference <b>{{ doc.name }}</b>; please quote it in any further contact.</p>
+<div class='g'>
+{% if doc.category %}<div class='k'><b>Subject area</b><span>{{ doc.category }}</span></div>{% endif %}
+{% if doc.policy %}<div class='k'><b>Policy</b><span>{{ doc.policy }}</span></div>{% endif %}
+{% if doc.claim %}<div class='k'><b>Claim</b><span>{{ doc.claim }}</span></div>{% endif %}
+{% if doc.assigned_to %}<div class='k'><b>Handled by</b><span>{{ doc.assigned_to }}</span></div>{% endif %}
+{% if doc.resolve_due %}<div class='k'><b>We aim to respond fully by</b><span>{{ formatdate(doc.resolve_due) }}</span></div>{% endif %}
+</div>
+<h3>What we understand your complaint to be</h3>
+<div class='box'>{{ doc.description }}</div>
+<p>If this does not reflect your concern, please tell us and we will correct our record. If you are not satisfied with our final response you may take the matter to the insurance regulator.</p>
+{% if doc.resolution %}<h3>Our response</h3><div class='box'>{{ doc.resolution }}</div>{% endif %}
+<div class='sig'><div>For the firm</div></div>
+{{ brand.footer }}</div>

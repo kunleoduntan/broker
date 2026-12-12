@@ -1,0 +1,32 @@
+{
+ "name": "Renewal Diary",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Renewal",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Policies that expire in the period, with the stage each renewal has reached and what it is worth.",
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "label": "From Date",
+   "fieldtype": "Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "to_date",
+   "label": "To Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "include_closed",
+   "label": "Include Closed Renewals",
+   "fieldtype": "Check",
+   "default": 0
+  }
+ ]
+}

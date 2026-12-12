@@ -1,0 +1,204 @@
+{
+ "name": "AI Intake",
+ "autoname": "series:AIN-.########",
+ "track_changes": true,
+ "module": "Broker",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Clients And Kyc User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Clients And Kyc Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ],
+ "description": "Paste a proposal form, identity document or loss report. The system suggests values; you check and edit them, then apply to create a draft record. Nothing is submitted for you.",
+ "fields": [
+  {
+   "fieldname": "kind",
+   "label": "Document Type",
+   "fieldtype": "Select",
+   "options": [
+    "Proposal Form",
+    "KYC Document",
+    "Claim Report"
+   ],
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "stage",
+   "label": "Stage",
+   "fieldtype": "Select",
+   "options": [
+    "New",
+    "Extracted",
+    "Reviewed",
+    "Applied",
+    "Discarded"
+   ],
+   "default": "New",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "origin",
+   "label": "Came From",
+   "fieldtype": "Select",
+   "options": [
+    "Staff",
+    "Portal",
+    "Public form"
+   ],
+   "default": "Staff",
+   "read_only": true
+  },
+  {
+   "fieldname": "run_ai",
+   "label": "Read It With AI",
+   "fieldtype": "Check",
+   "default": 0,
+   "description": "Tick and save to have AI suggest values from the text. Only when AI is switched on in Broker Settings."
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "party",
+   "label": "Party",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "depends_on": "eval:doc.kind=='KYC Document'",
+   "mandatory_depends_on": "eval:doc.kind=='KYC Document'"
+  },
+  {
+   "fieldname": "policy",
+   "label": "Policy",
+   "fieldtype": "Link",
+   "options": "Policy",
+   "depends_on": "eval:doc.kind=='Claim Report'",
+   "mandatory_depends_on": "eval:doc.kind=='Claim Report' && doc.origin!='Public form'"
+  },
+  {
+   "fieldname": "insurer",
+   "label": "Insurer",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "depends_on": "eval:doc.kind=='Claim Report'",
+   "description": "Leave blank to use the policy's lead insurer"
+  },
+  {
+   "fieldname": "s1",
+   "label": "Pasted Text",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "source_text",
+   "label": "Document Text",
+   "fieldtype": "Text",
+   "required": true,
+   "description": "Paste the text of the document. Emails, phone, account and ID numbers are replaced by placeholders before anything is sent to AI."
+  },
+  {
+   "fieldname": "s2",
+   "label": "Suggested Values",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "fields",
+   "label": "Values",
+   "fieldtype": "Table",
+   "options": "AI Intake Field"
+  },
+  {
+   "fieldname": "extraction_note",
+   "label": "Note",
+   "fieldtype": "Text",
+   "read_only": true
+  },
+  {
+   "fieldname": "s3",
+   "label": "Result",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "applied_doctype",
+   "label": "Created",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "applied_name",
+   "label": "Record",
+   "fieldtype": "Data",
+   "read_only": true
+  }
+ ]
+}

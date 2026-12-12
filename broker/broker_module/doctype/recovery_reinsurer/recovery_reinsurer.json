@@ -1,0 +1,34 @@
+{
+  "name": "Recovery Reinsurer",
+  "istable": true,
+  "fields": [
+    {
+      "fieldname": "reinsurer",
+      "label": "Reinsurer",
+      "fieldtype": "Link",
+      "options": "Insurance Party",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "layer_no",
+      "label": "Layer",
+      "fieldtype": "Int",
+      "read_only": true
+    },
+    {
+      "fieldname": "amount",
+      "label": "Share Of Recovery",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "collected",
+      "label": "Collected",
+      "fieldtype": "Currency",
+      "in_list_view": true
+    }
+  ],
+  "module": "Broker"
+}

@@ -1,0 +1,171 @@
+{
+ "name": "Credit Note",
+ "autoname": "series:CN-.########",
+ "is_submittable": true,
+ "track_changes": true,
+ "description": "Amount owed to an insurer or co-broker (Premium), or recovered from them after a return (Return). Created by the Debit Note or Return Premium.",
+ "fields": [
+  {
+   "fieldname": "kind",
+   "label": "Kind",
+   "fieldtype": "Select",
+   "options": [
+    "Premium",
+    "Return"
+   ],
+   "default": "Premium",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "debit_note",
+   "label": "Debit Note",
+   "fieldtype": "Link",
+   "options": "Debit Note",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "return_premium",
+   "label": "Return Premium",
+   "fieldtype": "Link",
+   "options": "Return Premium",
+   "read_only": true
+  },
+  {
+   "fieldname": "payee",
+   "label": "Payee",
+   "fieldtype": "Link",
+   "options": "Supplier",
+   "required": true,
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "payee_name",
+   "label": "Payee Name",
+   "fieldtype": "Data",
+   "read_only": true,
+   "fetch_from": "payee.supplier_name"
+  },
+  {
+   "fieldname": "clearing_role",
+   "label": "Clearing",
+   "fieldtype": "Select",
+   "options": [
+    "premium_clearing",
+    "due_to_co_brokers"
+   ],
+   "required": true,
+   "read_only": true
+  },
+  {
+   "fieldname": "posting_date",
+   "label": "Posting Date",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "required": true
+  },
+  {
+   "fieldname": "amount",
+   "label": "Amount",
+   "fieldtype": "Currency",
+   "required": true,
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "posting_batch",
+   "label": "Financial Posting Batch",
+   "fieldtype": "Link",
+   "options": "Financial Posting Batch",
+   "read_only": true,
+   "hidden": true
+  }
+ ],
+ "module": "Broker",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Debit Notes Credit Notes And Returns User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Debit Notes Credit Notes And Returns Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  }
+ ]
+}

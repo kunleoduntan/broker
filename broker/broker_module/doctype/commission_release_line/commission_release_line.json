@@ -1,0 +1,46 @@
+{
+ "name": "Commission Release Line",
+ "istable": true,
+ "fields": [
+  {
+   "fieldname": "release_date",
+   "label": "Release Date",
+   "fieldtype": "Date",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "amount",
+   "label": "Amount",
+   "fieldtype": "Currency",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "original_amount",
+   "fieldtype": "Currency",
+   "label": "Original Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": [
+    "Pending",
+    "Posted",
+    "Cancelled"
+   ],
+   "default": "Pending",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "posting_batch",
+   "label": "Financial Posting Batch",
+   "fieldtype": "Link",
+   "options": "Financial Posting Batch",
+   "read_only": true
+  }
+ ],
+ "module": "Broker"
+}

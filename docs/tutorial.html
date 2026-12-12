@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velora Broker: the complete tutorial</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17202e;--muted:#5b6678;--line:#dfe3ea;--brand:#1d4e89;--brand2:#e8f0fb;--ok:#14794f;--okbg:#e6f5ee;--warn:#9a5b00;--warnbg:#fff3dc;--bad:#a42b3a;--badbg:#fdeaec;--code:#0f1b2d;--codeink:#e6edf7}
+@media (prefers-color-scheme:dark){:root{--bg:#10151d;--card:#171e29;--ink:#e6ebf3;--muted:#98a3b5;--line:#2a3445;--brand:#7fb0f0;--brand2:#1b2a40;--ok:#58c79a;--okbg:#14291f;--warn:#f0b35a;--warnbg:#2c2210;--bad:#f08a96;--badbg:#321820;--code:#0a0f17;--codeink:#e6edf7}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;padding:10px 20px}
+header.top b{color:var(--brand);font-size:17px;white-space:nowrap}
+header.top input{flex:1;max-width:420px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+header.top .ver{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+.wrap{display:flex;max-width:1280px;margin:0 auto}
+nav.side{width:280px;flex:none;position:sticky;top:57px;align-self:flex-start;height:calc(100vh - 57px);overflow:auto;padding:18px 10px 40px 20px;border-right:1px solid var(--line);font-size:14px}
+nav.side a{display:block;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:6px;line-height:1.35}
+nav.side a:hover{background:var(--brand2);color:var(--ink)}
+nav.side a.on{background:var(--brand2);color:var(--brand);font-weight:600}
+nav.side .grp{margin:14px 10px 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+main{flex:1;min-width:0;padding:28px 36px 90px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin:0 0 22px}
+section.hide{display:none}
+h1{font-size:34px;line-height:1.2;margin:0 0 6px}
+h2{font-size:25px;margin:0 0 6px;color:var(--brand)}
+h2 .n{display:inline-block;min-width:34px;height:34px;line-height:34px;text-align:center;border-radius:50%;background:var(--brand);color:#fff;font-size:15px;margin-right:10px;vertical-align:2px}
+h3{font-size:18px;margin:26px 0 6px}
+h4{font-size:15px;margin:18px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+p{margin:8px 0}
+.lead{font-size:18px;color:var(--muted)}
+a{color:var(--brand)}
+code{background:var(--brand2);padding:1px 6px;border-radius:5px;font:13.5px ui-monospace,Menlo,Consolas,monospace}
+pre{position:relative;background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:10px;overflow:auto;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre button{position:absolute;top:8px;right:8px;background:#2b3a52;color:#cfe0f7;border:0;border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer}
+pre button:hover{background:#3b5073}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--brand2);font-weight:600}
+.box{border-left:4px solid var(--brand);background:var(--brand2);padding:10px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+.box.ok{border-color:var(--ok);background:var(--okbg)}
+.box.warn{border-color:var(--warn);background:var(--warnbg)}
+.box.bad{border-color:var(--bad);background:var(--badbg)}
+.box b.t{display:block;margin-bottom:2px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:4px 0 10px 46px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;text-align:center;line-height:30px;font-weight:600;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.card b{display:block;color:var(--brand);margin-bottom:2px}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--brand2);color:var(--brand);margin-right:4px}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}
+figure{margin:16px 0}
+figure svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+mark{background:#ffe58a;color:#111}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+@media (max-width:900px){nav.side{display:none}main{padding:16px}section{padding:18px}}
+@media print{header.top,nav.side,pre button{display:none}body{background:#fff}section{break-inside:avoid-page;border:0;padding:0}}
+svg text{font-family:system-ui,Segoe UI,Arial,sans-serif}
+</style>
+</head>
+<body>
+<header class="top">
+  <b>Velora Broker</b>
+  <input id="q" type="search" placeholder="Search the tutorial (try: receipt, KYC, remittance, chart)" aria-label="Search the tutorial">
+  <span class="ver">Tutorial for Broker 0.22.0</span>
+</header>
+<div class="wrap">
+<nav class="side" id="nav"></nav>
+<main id="main">
+
+<section id="welcome" data-t="welcome overview what you get one app">
+  <h1>Velora Broker: the complete tutorial</h1>
+  <p class="lead">An insurance and reinsurance brokerage that runs as one Velora app. You install it once, and everything it needs comes with it: placement and quotes, policies, billing, premium receipts, commission, claims, reinsurance accounts, KYC, regulatory reports, a dashboard and charts.</p>
+  <div class="cards">
+    <div class="card"><b>One app</b>Nothing else to install. The shared insurance masters and rules that used to be a separate app are inside the Broker now.</div>
+    <div class="card"><b>Real accounting</b>Every money document posts through VeloraERP's Financial Posting Engine. The ledger always balances, to the last kobo.</div>
+    <div class="card"><b>Built for the regulator</b>Remittance deadlines, commission caps, licence and indemnity cover, and quarterly figures are reports, not spreadsheets.</div>
+    <div class="card"><b>See it at a glance</b>A dashboard with tiles and charts, a Broker page in the Visualisation centre, and charts on the key reports.</div>
+  </div>
+  <div class="box"><b class="t">How to use this tutorial</b>Read chapters 1 to 3 once, in order: install, set up, understand the money. After that, use the search box (top of the page) to jump to the task you need. Every command can be copied with its Copy button.</div>
+  <h3>What the Broker does, in one picture</h3>
+  <figure>
+  <svg viewBox="0 0 900 250" role="img" aria-label="Broker life cycle from risk to claim">
+    <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5b6678"/></marker></defs>
+    <g font-size="13" text-anchor="middle">
+      <g><rect x="10" y="20" width="120" height="60" rx="10" fill="#e8f0fb" stroke="#1d4e89"/><text x="70" y="46" fill="#1d4e89" font-weight="700">Risk</text><text x="70" y="64" fill="#1d4e89">Submission</text></g>
+      <g><rect x="170" y="20" width="120" height="60" rx="10" fill="#e8f0fb" stroke="#1d4e89"/><text x="230" y="46" fill="#1d4e89" font-weight="700">Quotes</text><text x="230" y="64" fill="#1d4e89">compared</text></g>
+      <g><rect x="330" y="20" width="120" height="60" rx="10" fill="#e8f0fb" stroke="#1d4e89"/><text x="390" y="46" fill="#1d4e89" font-weight="700">Policy</text><text x="390" y="64" fill="#1d4e89">placed</text></g>
+      <g><rect x="490" y="20" width="120" height="60" rx="10" fill="#e6f5ee" stroke="#14794f"/><text x="550" y="46" fill="#14794f" font-weight="700">Debit Note</text><text x="550" y="64" fill="#14794f">bills insured</text></g>
+      <g><rect x="650" y="20" width="120" height="60" rx="10" fill="#e6f5ee" stroke="#14794f"/><text x="710" y="46" fill="#14794f" font-weight="700">Premium</text><text x="710" y="64" fill="#14794f">Receipt</text></g>
+      <g><rect x="790" y="20" width="100" height="60" rx="10" fill="#e6f5ee" stroke="#14794f"/><text x="840" y="46" fill="#14794f" font-weight="700">Remit to</text><text x="840" y="64" fill="#14794f">insurer</text></g>
+      <path d="M130 50H168M290 50H328M450 50H488M610 50H648M770 50H788" stroke="#5b6678" stroke-width="2" marker-end="url(#a)" fill="none"/>
+      <g><rect x="330" y="150" width="120" height="60" rx="10" fill="#fff3dc" stroke="#9a5b00"/><text x="390" y="176" fill="#9a5b00" font-weight="700">Endorsement</text><text x="390" y="194" fill="#9a5b00">changes cover</text></g>
+      <g><rect x="490" y="150" width="120" height="60" rx="10" fill="#fff3dc" stroke="#9a5b00"/><text x="550" y="176" fill="#9a5b00" font-weight="700">Claim</text><text x="550" y="194" fill="#9a5b00">to settlement</text></g>
+      <g><rect x="650" y="150" width="120" height="60" rx="10" fill="#fff3dc" stroke="#9a5b00"/><text x="710" y="176" fill="#9a5b00" font-weight="700">Renewal</text><text x="710" y="194" fill="#9a5b00">next term</text></g>
+      <path d="M390 80V148M550 80V148M710 148V82" stroke="#5b6678" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)" fill="none"/>
+    </g>
+  </svg>
+  <figcaption>Green steps move money and post to the ledger. Blue steps are underwriting work. Amber steps are what happens during the life of cover.</figcaption>
+  </figure>
+</section>
+
+<section id="install" data-t="install installation pip git one command velora install-app company server update uninstall">
+  <h2><span class="n">1</span>Install it (one app, one command)</h2>
+  <p>Before you start you need a working Velora server with <b>VeloraERP</b> installed and at least one company (for example <code>COMP-001</code>). The Broker needs nothing else: no separate "core" app.</p>
+  <h3>A shortcut for the commands in this tutorial</h3>
+  <p>On your server the Velora command runs as the <code>velora</code> user. Define a shortcut once so the commands below stay short:</p>
+<pre><code>alias vl='sudo -u velora VELORA_WORKSPACE=/srv/velora/workspace /srv/velora/venv/bin/velora'
+alias vpy='sudo -u velora VELORA_WORKSPACE=/srv/velora/workspace /srv/velora/venv/bin/python'</code></pre>
+  <p>Add the two lines to <code>~/.bashrc</code> to keep them. In the rest of this tutorial, <code>vl</code> means the Velora command and <code>vpy</code> means the server's Python.</p>
+  <h3>Install on one company</h3>
+<pre><code>vl --company COMP-001 install-app "git+https://github.com/kunleoduntan/broker-suite.git@main#subdirectory=broker"</code></pre>
+  <p>Velora downloads the Broker with pip, registers it, installs it on the company after VeloraERP, creates its tables and its Insurance workspaces, and restarts the server. Leave out <code>--company COMP-001</code> to install on every company. A company that fails is reported on its own and does not stop the others.</p>
+  <div class="box warn"><b class="t">Your Velora is 1.20.0rc6 (before the one-command installer)?</b>
+    Two lines do the same job. The second line only registers and installs; there is still just one app.
+<pre><code>sudo -u velora /srv/velora/venv/bin/pip install --no-deps "git+https://github.com/kunleoduntan/broker-suite.git@main#subdirectory=broker"
+vl --company COMP-001 install-app broker</code></pre></div>
+  <h3>Check that it worked</h3>
+<pre><code>vpy -c "import broker; print(broker.__version__)"</code></pre>
+  <p>It should print <code>0.22.0</code>. Then sign in and look for the <b>Insurance</b> workspace. If it is there, the app is installed on that company.</p>
+  <div class="box"><b class="t">An earlier build left <code>insurance_core</code> on the server?</b>It is not needed any more. Remove it so nothing is confused: <code>sudo -u velora /srv/velora/venv/bin/pip uninstall insurance_core</code>. It was never installed on a company, so no data is touched.</div>
+  <h3>Update to a newer version</h3>
+<pre><code>sudo -u velora /srv/velora/venv/bin/pip install --upgrade --no-deps "git+https://github.com/kunleoduntan/broker-suite.git@main#subdirectory=broker"
+vl migrate --all-companies</code></pre>
+  <p>Then restart the server. Migrating applies any changes to forms and fields; your records are not touched.</p>
+  <h3>Remove it from a company</h3>
+<pre><code>vl --company COMP-001 uninstall-app broker</code></pre>
+  <p>Velora backs up first and keeps the data unless you add <code>--purge</code>.</p>
+</section>
+
+<section id="setup" data-t="setup first day starter accounts setup check broker settings financial year bank classes parties">
+  <h2><span class="n">2</span>Set up your company (first day)</h2>
+  <p>A new broker can go from an empty company to its first Debit Note without help. There are four steps. The <b>Broker Setup Check</b> report tells you what is still missing at any time.</p>
+  <ol class="steps">
+    <li><b>Open the financial year.</b> In Velora, create the financial year and its periods and mark them open. Nothing can post without one.</li>
+    <li><b>Create the posting accounts.</b> Run the starter. It creates Broker Settings with the recommended policies if you have none, makes the 18 accounts the engine needs (receivable and payable control, premium clearing, deferred and earned commission, VAT, levy, claims, producer and opening-balance accounts) and maps each to its role.
+<pre><code>vpy -m broker.starter check --company COMP-001
+vpy -m broker.starter install --company COMP-001</code></pre>
+      Run <code>check</code> first if the company already has a chart of accounts: it prints the setup check, showing what is ready and what is missing. The starter only fills gaps. Anything already mapped is left alone, an existing control account is reused, a code already in use is skipped to the next free one, and nothing is ever changed or deleted. Add <code>--required-only</code> to skip the accounts only needed for producers, opening balances and admin fees. Accountants can rename or renumber the accounts afterwards.</li>
+    <li><b>Add a bank or cash account.</b> It is not created for you because it belongs to the company. Receipts need it.</li>
+    <li><b>Open the report <i>Broker Setup Check</i></b> (first item in the Setup workspace). It lists, with a plain fix for each line: mapped accounts, an open financial year, a bank or cash account, classes of business, insurers and insureds, licence and indemnity details, print formats and the KYC setting. Work down the list until nothing says <span class="pill warn">Missing</span>.</li>
+  </ol>
+  <h3>Broker Settings: the company's policies</h3>
+  <table>
+    <tr><th>Setting</th><th>What it decides</th><th>Default</th></tr>
+    <tr><td>Commission recognition</td><td><code>deferred</code>: commission is earned month by month over the life of cover. <code>at_placement</code>: all at once.</td><td>deferred</td></tr>
+    <tr><td>Admin fee recognition</td><td>The same choice, for the admin fee.</td><td>deferred</td></tr>
+    <tr><td>Reinsurance settlement basis</td><td>Quarterly account, or per placement statement.</td><td>quarterly account</td></tr>
+    <tr><td>VAT treatment</td><td>How VAT on commission is handled.</td><td>retained from premium</td></tr>
+    <tr><td>When KYC is not approved</td><td>Off, Warn (flagged on the Debit Note) or Block (cannot submit).</td><td>Warn</td></tr>
+    <tr><td>Remittance days</td><td>How long you have to pay premium to the insurer.</td><td>30</td></tr>
+    <tr><td>Use AI suggestions</td><td>Switches the optional AI helpers on.</td><td>Off</td></tr>
+    <tr><td>Accept website requests</td><td>Lets public quote and claim forms in.</td><td>Off</td></tr>
+  </table>
+  <p>Also fill the <b>Regulatory Details (NAICOM)</b> section: licence number and expiry, NCRIB membership expiry, indemnity policy expiry and amount, and warning days. The compliance report reads them.</p>
+  <h3>Add your classes and parties</h3>
+  <ul>
+    <li><b>Insurance Classes</b> (Motor, Fire, Marine, Group Life and so on). The class codes <code>motor</code>, <code>workmen_comp</code>, <code>group_life</code> and <code>annuity</code> are checked against their own commission caps; any other class uses the general non-life cap.</li>
+    <li><b>Insurance Parties</b>: one record for every insured, insurer, co-broker, reinsurer, cedant and agent. Tick the roles that apply. Link each to its ERP Customer (insureds) or Supplier (insurers, co-brokers, agents); that is where the ledger entries live. Importing a spreadsheet creates those ERP records for you (chapter 11).</li>
+  </ul>
+  <div class="box ok"><b class="t">You are ready when</b>the Broker Setup Check shows nothing Missing, you have at least one class, one insurer and one insured, and you can open a Policy form.</div>
+</section>
+
+<section id="concepts" data-t="concepts parties debit note credit note receipt claim ledger accounts commission vat levy worked example money flow">
+  <h2><span class="n">3</span>The money, explained once</h2>
+  <p>Almost everything in the Broker is one of seven documents. Know these and the rest follows.</p>
+  <table>
+    <tr><th>Document</th><th>Plain meaning</th><th>Posts to the ledger?</th></tr>
+    <tr><td><b>Policy</b></td><td>The cover held for the insured: period, sum insured, insurers and their shares, premium.</td><td>No</td></tr>
+    <tr><td><b>Debit Note</b></td><td>The bill to the insured. It splits the premium into what the insurer gets, your commission, VAT on commission, levies and any admin fee.</td><td>Yes, when submitted</td></tr>
+    <tr><td><b>Credit Note</b></td><td>What you owe an insurer or co-broker from a Debit Note. One per payee. Made for you.</td><td>Yes</td></tr>
+    <tr><td><b>Premium Receipt</b></td><td>Money received from the insured, shared across their Debit Notes.</td><td>Yes</td></tr>
+    <tr><td><b>Return Premium</b></td><td>A refund to the insured, with the matching recovery from the insurer.</td><td>Yes</td></tr>
+    <tr><td><b>Claim</b> and <b>Claim Settlement Note</b></td><td>The loss, and the amount an insurer has agreed to pay.</td><td>Note: yes</td></tr>
+    <tr><td><b>Producer Statement</b></td><td>Commission due to a sub-agent, with tax withheld.</td><td>Yes</td></tr>
+  </table>
+  <h3>A worked example</h3>
+  <p>Acme Ltd buys motor cover for <b>₦1,000,000</b>. One insurer, commission 12.5%. The engine works it out like this:</p>
+  <table>
+    <tr><th>Line</th><th>Working</th><th>Amount (₦)</th></tr>
+    <tr><td>Gross premium (what Acme pays)</td><td></td><td>1,000,000.00</td></tr>
+    <tr><td>Commission</td><td>12.5% of 1,000,000</td><td>125,000.00</td></tr>
+    <tr><td>VAT on commission</td><td>7.5% of 125,000</td><td>9,375.00</td></tr>
+    <tr><td>Levy on commission</td><td>1% of 125,000 (your cost)</td><td>1,250.00</td></tr>
+    <tr><td><b>Net premium owed to the insurer</b></td><td>1,000,000 − 125,000 − 9,375</td><td><b>865,625.00</b></td></tr>
+  </table>
+  <p>Net premium is always derived by subtraction, never rounded on its own, so it cannot drift. A posting that does not balance to the last unit is refused; there is no rounding plug. With several insurers or co-brokers, rounding is done per party.</p>
+  <figure>
+  <svg viewBox="0 0 900 270" role="img" aria-label="Where a premium of 1,000,000 goes">
+    <defs><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5b6678"/></marker></defs>
+    <g font-size="13" text-anchor="middle">
+      <rect x="20" y="95" width="140" height="70" rx="10" fill="#e8f0fb" stroke="#1d4e89"/><text x="90" y="125" font-weight="700" fill="#1d4e89">Acme Ltd</text><text x="90" y="145" fill="#1d4e89">pays 1,000,000</text>
+      <rect x="260" y="95" width="170" height="70" rx="10" fill="#e6f5ee" stroke="#14794f"/><text x="345" y="122" font-weight="700" fill="#14794f">Broker</text><text x="345" y="142" fill="#14794f">receives 1,000,000</text><text x="345" y="158" font-size="11" fill="#14794f">(held for the insurer)</text>
+      <rect x="560" y="10" width="170" height="64" rx="10" fill="#fff3dc" stroke="#9a5b00"/><text x="645" y="38" font-weight="700" fill="#9a5b00">Insurer</text><text x="645" y="58" fill="#9a5b00">865,625 within the deadline</text>
+      <rect x="560" y="100" width="170" height="64" rx="10" fill="#e6f5ee" stroke="#14794f"/><text x="645" y="128" font-weight="700" fill="#14794f">Broker keeps</text><text x="645" y="148" fill="#14794f">commission 125,000</text>
+      <rect x="560" y="190" width="170" height="64" rx="10" fill="#fdeaec" stroke="#a42b3a"/><text x="645" y="218" font-weight="700" fill="#a42b3a">VAT payable 9,375</text><text x="645" y="238" fill="#a42b3a">levy cost 1,250</text>
+      <path d="M160 130H258M430 118L558 50M430 130H558M430 142L558 215" stroke="#5b6678" stroke-width="2" marker-end="url(#b)" fill="none"/>
+    </g>
+  </svg>
+  <figcaption>Premium is treated as the insurer's money from the day you receive it. You keep your commission, owe the VAT, and must pay the insurer within the remittance period.</figcaption>
+  </figure>
+  <div class="box"><b class="t">Deferred commission</b>With the default setting, the 125,000 is not income on the day of billing. It sits in a deferred account and a daily job releases it month by month over the life of the cover (weighted by days). Return a premium and the unreleased part is taken back, latest month first.</div>
+</section>
+
+<section id="placement" data-t="placement risk submission quotes quote comparison placed policy slip insurer share">
+  <h2><span class="n">4</span>Placement: from risk to policy</h2>
+  <ol class="steps">
+    <li><b>Create a Risk Submission.</b> Choose the insured and class, enter the cover dates and sum insured, add the risk items, and add one line for each insurer you ask.</li>
+    <li><b>Enter the quotes as they arrive.</b> Each line holds the status (Requested, Quoted, Declined, Expired, Accepted), the premium for 100%, commission rate, excess, validity, the insurer's reference and terms. On saving, live quotes are ranked by price and plain notes appear: lowest premium, spread, highest commission (with a reminder to choose on cover and price, not commission), excess differences, quotes about to expire, insurers still to reply and declines.</li>
+    <li><b>Compare.</b> Open the <b>Quote Comparison</b> report for the side-by-side view with the rate on the sum insured. The <b>Quotation Summary</b> print format gives the client the same view without your commission.</li>
+    <li><b>Accept and place.</b> Mark the quotes you accept and give each insurer's share. Setting the status to <b>Placed</b> needs shares adding up to 100% and no expired quote. It creates a <b>draft Policy</b> with the insurers, their proportions, the gross premium and the risk items, plus a placement slip. The Policy links back through <i>Placed From</i>. Saving again never creates a second Policy.</li>
+  </ol>
+  <div class="box">A daily job marks quotes past their validity as Expired on open submissions. The optional AI summary of quotes never chooses an insurer.</div>
+  <h3>The Policy</h3>
+  <p>The Policy holds everything that describes the cover: business type, source of business and source party, payment terms and credit days, territory, interest insured, excess, previous insurer and policy number, <b>risk items</b> (vehicle, property, marine cargo, person, equipment, each with the details that fit it and a sum insured) and <b>clauses</b> (conditions, exclusions, warranties, extensions). Risk items and clauses carry over to the renewal. A Policy moves through Draft, Active, Expired, Cancelled and Renewed. Submitting its Debit Note makes it Active.</p>
+  <h3>Changing cover: Endorsements</h3>
+  <table>
+    <tr><th>Type</th><th>What happens</th></tr>
+    <tr><td>Additional Premium</td><td>Raises a Debit Note.</td></tr>
+    <tr><td>Return Premium</td><td>Raises a Return Premium.</td></tr>
+    <tr><td>Extension of Period</td><td>Moves the end date.</td></tr>
+    <tr><td>Change of Details</td><td>Updates the policy details.</td></tr>
+  </table>
+  <p>Cancelling an endorsement cancels what it created and restores the policy.</p>
+</section>
+
+<section id="billing" data-t="billing debit note credit note approval submit post cancel return premium approval workflow producers commission">
+  <h2><span class="n">5</span>Billing: Debit Notes, Credit Notes and returns</h2>
+  <h3>Raise a Debit Note</h3>
+  <ol class="steps">
+    <li>Open the Policy and create a Debit Note from it. Everything you leave blank comes from the Policy: insured, class, currency, premium, insurers, co-brokers and dates.</li>
+    <li>Check the figures. If the premium rate is unusual for the class, a <b>rate warning</b> compares it with past rates. If the insured's KYC is not approved, the Debit Note is flagged (or blocked, depending on Broker Settings).</li>
+    <li><b>Approve.</b> Debit Notes, Return Premiums, Reinsurance Accounts and Claim Settlement Notes carry an approval status. They cannot be submitted until approved, and the approver's identity is set by the system. Who approves is your company's workflow (Settings, Workflows). Sample workflows are offered switched off, and the person who prepared a document cannot approve it.</li>
+    <li><b>Submit.</b> The Debit Note checks readiness, posts through the Financial Posting Engine, creates and submits one Credit Note for each insurer and co-broker, and creates the commission release schedule. If posting fails, the submit is rolled back. Nothing is half done.</li>
+  </ol>
+  <h3>Cancel safely</h3>
+  <p>Cancelling a Debit Note cancels everything made from it: its Return Premiums, Claim Settlement Notes and Credit Notes (with their ledger entries) and the commission schedule. A Debit Note that has received money cannot be cancelled until its receipts are cancelled, because one receipt can pay several notes.</p>
+  <h3>Return Premium</h3>
+  <p>Refunds premium on a submitted Debit Note, either pro-rata from the date cover ends or as a fixed amount, never beyond what earlier returns left. Commission on the returned premium is given back (<i>full</i>) or kept (<i>none</i>). Submitting refunds the insured and creates a Credit Note of kind <b>Return</b> for each insurer and co-broker, recovering what was credited to them. A full return cancels every account role of the original. Cancelling a Return Premium alone restores the unreleased commission to what it was.</p>
+  <h3>Producers (sub-agents)</h3>
+  <ol class="steps">
+    <li>Mark the party as an <b>agent</b>. Create a <b>Producer Agreement</b>: the producer, an optional class, what the rate applies to (your commission or the gross premium), the rate, tax withheld and the dates it runs. A class agreement beats a general one, and two live agreements for one producer and class cannot overlap.</li>
+    <li>Set the <b>Producer</b> on the Policy, and optionally a rate for that policy only, which beats the agreement.</li>
+    <li>Create a <b>Producer Statement</b> for the period and tick <b>Load Documents</b>. It lists the period's Debit Notes (commission earned) and Return Premiums (taken back) not paid on yet. Anything with no agreement and no rate is listed as left out, never guessed.</li>
+    <li>Submit it. It posts producer commission as a cost, the amount owed (a supplier balance) and the tax withheld as its own liability. A document cannot be paid on twice.</li>
+  </ol>
+</section>
+
+<section id="receipts" data-t="premium receipt allocation outstanding premium ageing remittance unremitted insurer payment bank">
+  <h2><span class="n">6</span>Collecting premium and paying insurers</h2>
+  <h3>Record a Premium Receipt</h3>
+  <ol class="steps">
+    <li>Choose the insured, the amount, the bank or cash account it went into, the method and the bank reference.</li>
+    <li>Tick <b>Suggest Allocation</b> and save. Debit Notes whose number appears in the narration or reference are paid first, then the oldest due. Edit the lines freely. You cannot allocate more than a note still owes, or more than was received.</li>
+    <li>Submit. It posts Dr the bank account, Cr the insured's receivable, and updates each Debit Note: <b>Received So Far</b> and <b>Payment</b> (Unpaid, Part Paid, Paid). Anything not allocated stays as credit on the insured's account.</li>
+  </ol>
+  <div class="box">The same transfer entered twice (same insured, amount and reference) is refused. A receipt is in one currency and only pays Debit Notes in that currency. Cancelling a receipt reverses the posting and reopens the notes.</div>
+  <h3>Chase what is late: Outstanding Premium</h3>
+  <p>This report shows premium billed and not yet received, per insured and currency, as Not due, 1-30, 31-60, 61-90 and over 90 days late, as at any date you choose. <b>Cover Without Premium</b> shows cover in force whose premium is overdue, and active policies never billed.</p>
+  <h3>Pay the insurer: Unremitted Premium</h3>
+  <p>Under the Act, premium you receive for an insurer must reach the insurer within a set period. The <b>Unremitted Premium</b> report shows what you still hold for each insurer, the oldest deadline, days late and the least penalty exposure.</p>
+  <ul>
+    <li>The insurer's share of each receipt is the receipt line, multiplied by that insurer's Credit Note and divided by the Debit Note's receivable.</li>
+    <li>Payments to insurers are the ERP's supplier payments for that insurer, applied oldest deadline first. <b>Pay the insurer through the ERP's normal supplier payment</b>, and this report falls.</li>
+    <li>The deadline is the later of receipt, cover start and due date, plus the days in Broker Settings (default 30).</li>
+  </ul>
+  <div class="box warn"><b class="t">Limits</b>Remittance is only as complete as the supplier payments recorded in the ERP. Return premiums are not netted against remittance. Late-payment interest is not computed. Confirm the period against the gazetted Act and any NAICOM circular.</div>
+</section>
+
+<section id="claims" data-t="claims claim settlement note checklist documents police report repudiated reinsurance account reconciliation statement insurer">
+  <h2><span class="n">7</span>Claims, reinsurance and reconciliation</h2>
+  <h3>Claims</h3>
+  <ol class="steps">
+    <li><b>Notify.</b> Create a Claim under the policy. A loss outside the policy period is refused. A document checklist starts for the class. Captured: cause of loss, where, claimant, third party, injuries, police report number (required for theft and burglary), item affected, adjuster, recovery and salvage.</li>
+    <li><b>Track.</b> Move it through Notified, Documents Pending, With Insurer, Assessed, Part Settled, Settled, Repudiated and Closed. The system raises plain-language things to check: a loss soon after cover started, late notification, a claim above the sum insured, repeated or duplicate claims, third-party recovery.</li>
+    <li><b>Settle.</b> When the insurer agrees to pay, raise a <b>Claim Settlement Note</b> from the Claim. It takes the parties and amount from it and keeps the Claim's settled amount and status in step, including on cancellation. It posts the amount due from the insurer and payable to the insured, with no income or cost. Payments settle it through the ERP's normal cash documents.</li>
+    <li>Print the <b>Claim Acknowledgement</b> for the insured. It states that it is not a decision on cover.</li>
+  </ol>
+  <h3>Reinsurance accounts</h3>
+  <p>A <b>Reinsurance Account</b> is the periodic technical account: cedant balance, one balance per reinsurer, and your brokerage. Under the quarterly setting the period must be one whole calendar quarter; under per-placement statements any period is allowed. Periods for the same cedant and placement cannot overlap.</p>
+  <h3>Insurer Reconciliation</h3>
+  <p>Matches an insurer's statement with your own books for a period. Enter the statement lines and tick <b>Match Now</b>.</p>
+  <ul>
+    <li>A quoted reference that matches one of your documents is <b>Matched</b> when the amount agrees within tolerance, otherwise <b>Amount differs</b>.</li>
+    <li>With no usable reference, one item of the same amount and close in date is only <b>Suggested</b>. Several candidates are never guessed.</li>
+    <li>You decide the rest: Confirmed (with the document) or Disputed (with a reason). Matching again never overwrites your decisions. It cannot be marked Reviewed while any line is Suggested, or differs or is missing without a note from you.</li>
+    <li>Reconciliation never posts or changes anything in the ledger.</li>
+  </ul>
+</section>
+
+<section id="renewals" data-t="renewals diary retention expire lapse notice">
+  <h2><span class="n">8</span>Renewals</h2>
+  <p>A daily job opens a <b>Renewal</b> 90 days before a policy expires, marks expired policies, and lapses their open renewals. Work the <b>Renewal Diary</b> report: policies expiring soon and where each renewal stands, by stage (Upcoming, Notice Sent, Quoted, Awaiting Client, Renewed, Lost, Lapsed).</p>
+  <ol class="steps">
+    <li>On the Renewal, tick <b>Draft the Notice</b> and save. A plain notice is always produced; with AI on, its wording is improved without the model seeing real names.</li>
+    <li>Print the <b>Renewal Notice</b> and send it.</li>
+    <li>Set the stage to <b>Renewed</b>. The next term is created as a draft Policy with the same parties, premium, risk items and clauses, dates moved on by one term.</li>
+  </ol>
+  <p>The <b>Renewal Retention</b> report shows renewals kept and lost, by class, insurer or producer, by count and by premium.</p>
+</section>
+
+<section id="viz" data-t="visualisation visualization dashboard chart tiles graphs hub kpi workspace widgets report charts">
+  <h2><span class="n">9</span>Dashboard and charts</h2>
+  <p>Three places show the business visually. They need no setup: they appear when the Broker is installed and show only what each signed-in person is allowed to see.</p>
+  <div class="cards">
+    <div class="card"><b>1. Insurance - Dashboard</b>A workspace of tiles and charts. Works on every Velora release that has workspaces.</div>
+    <div class="card"><b>2. The Broker page</b>In Velora's Visualisation centre: status charts, counts, 30-day figures and four report panels.</div>
+    <div class="card"><b>3. Charts on reports</b>Eleven money and claims reports draw a chart panel under the table.</div>
+  </div>
+
+  <h3>1. The Dashboard workspace</h3>
+  <p>Open the <b>Insurance</b> workspace, then <b>Insurance - Dashboard</b>.</p>
+  <figure>
+  <svg viewBox="0 0 900 470" role="img" aria-label="Illustration of the Broker dashboard with sample figures">
+    <rect width="900" height="470" fill="#f6f7f9"/>
+    <g font-size="12" fill="#17202e">
+      <g transform="translate(16,14)">
+        <g><rect width="136" height="62" rx="9" fill="#fff" stroke="#dfe3ea"/><text x="12" y="22" fill="#5b6678">Active policies</text><text x="12" y="52" font-size="24" font-weight="700" fill="#1d4e89">128</text></g>
+        <g transform="translate(146,0)"><rect width="136" height="62" rx="9" fill="#fff" stroke="#dfe3ea"/><text x="12" y="22" fill="#5b6678">Open claims</text><text x="12" y="52" font-size="24" font-weight="700" fill="#9a5b00">17</text></g>
+        <g transform="translate(292,0)"><rect width="136" height="62" rx="9" fill="#fff" stroke="#dfe3ea"/><text x="12" y="22" fill="#5b6678">Not fully paid</text><text x="12" y="52" font-size="24" font-weight="700" fill="#a42b3a">23</text></g>
+        <g transform="translate(438,0)"><rect width="136" height="62" rx="9" fill="#fff" stroke="#dfe3ea"/><text x="12" y="22" fill="#5b6678">Renewals to chase</text><text x="12" y="52" font-size="24" font-weight="700" fill="#1d4e89">9</text></g>
+        <g transform="translate(584,0)"><rect width="136" height="62" rx="9" fill="#fff" stroke="#dfe3ea"/><text x="12" y="22" fill="#5b6678">KYC outstanding</text><text x="12" y="52" font-size="24" font-weight="700" fill="#9a5b00">6</text></g>
+        <g transform="translate(730,0)"><rect width="138" height="62" rx="9" fill="#fff" stroke="#dfe3ea"/><text x="12" y="22" fill="#5b6678">High-risk parties</text><text x="12" y="52" font-size="24" font-weight="700" fill="#a42b3a">2</text></g>
+      </g>
+      <g transform="translate(16,92)">
+        <rect width="420" height="170" rx="10" fill="#fff" stroke="#dfe3ea"/><text x="14" y="24" font-weight="700">Policies by class of business</text>
+        <g font-size="11" fill="#5b6678"><text x="14" y="52">Motor</text><text x="14" y="76">Fire</text><text x="14" y="100">Marine</text><text x="14" y="124">Group Life</text><text x="14" y="148">Engineering</text></g>
+        <rect x="90" y="40" width="270" height="16" rx="3" fill="#1d4e89"/><rect x="90" y="64" width="170" height="16" rx="3" fill="#1d4e89"/><rect x="90" y="88" width="120" height="16" rx="3" fill="#1d4e89"/><rect x="90" y="112" width="84" height="16" rx="3" fill="#1d4e89"/><rect x="90" y="136" width="46" height="16" rx="3" fill="#1d4e89"/>
+        <g font-size="11"><text x="368" y="53">54</text><text x="268" y="77">34</text><text x="218" y="101">24</text><text x="182" y="125">17</text><text x="144" y="149">9</text></g>
+      </g>
+      <g transform="translate(448,92)">
+        <rect width="436" height="170" rx="10" fill="#fff" stroke="#dfe3ea"/><text x="14" y="24" font-weight="700">Claims by status</text>
+        <g font-size="11" fill="#5b6678"><text x="14" y="52">Notified</text><text x="14" y="76">Docs pending</text><text x="14" y="100">With insurer</text><text x="14" y="124">Settled</text><text x="14" y="148">Repudiated</text></g>
+        <rect x="104" y="40" width="70" height="16" rx="3" fill="#9a5b00"/><rect x="104" y="64" width="110" height="16" rx="3" fill="#9a5b00"/><rect x="104" y="88" width="160" height="16" rx="3" fill="#9a5b00"/><rect x="104" y="112" width="250" height="16" rx="3" fill="#14794f"/><rect x="104" y="136" width="40" height="16" rx="3" fill="#a42b3a"/>
+      </g>
+      <g transform="translate(16,274)">
+        <rect width="420" height="176" rx="10" fill="#fff" stroke="#dfe3ea"/><text x="14" y="24" font-weight="700">Debit Notes by payment status</text>
+        <circle cx="100" cy="106" r="46" fill="none" stroke="#14794f" stroke-width="22" stroke-dasharray="150 289" transform="rotate(-90 100 106)"/><circle cx="100" cy="106" r="46" fill="none" stroke="#9a5b00" stroke-width="22" stroke-dasharray="70 289" stroke-dashoffset="-150" transform="rotate(-90 100 106)"/><circle cx="100" cy="106" r="46" fill="none" stroke="#a42b3a" stroke-width="22" stroke-dasharray="69 289" stroke-dashoffset="-220" transform="rotate(-90 100 106)"/>
+        <g font-size="12"><rect x="190" y="70" width="12" height="12" fill="#14794f"/><text x="210" y="81">Paid</text><rect x="190" y="94" width="12" height="12" fill="#9a5b00"/><text x="210" y="105">Part paid</text><rect x="190" y="118" width="12" height="12" fill="#a42b3a"/><text x="210" y="129">Unpaid</text></g>
+      </g>
+      <g transform="translate(448,274)">
+        <rect width="436" height="176" rx="10" fill="#fff" stroke="#dfe3ea"/><text x="14" y="24" font-weight="700">Reports on the dashboard</text>
+        <g font-size="12"><text x="16" y="56" fill="#1d4e89">&#9656; Production and Income</text><text x="16" y="80" fill="#1d4e89">&#9656; Outstanding Premium</text><text x="16" y="104" fill="#1d4e89">&#9656; Unremitted Premium</text><text x="16" y="128" fill="#1d4e89">&#9656; Claims Performance</text><text x="16" y="152" fill="#1d4e89">&#9656; Renewal Retention &#183; Broker Scorecard</text></g>
+      </g>
+    </g>
+  </svg>
+  <figcaption>Illustration with sample figures, not real data. Your dashboard shows your own records.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Tile</th><th>Counts</th></tr>
+    <tr><td>Active policies</td><td>Policies with status Active</td></tr>
+    <tr><td>Open claims</td><td>Claims Notified, Documents Pending, With Insurer, Assessed or Part Settled</td></tr>
+    <tr><td>Debit Notes not fully paid</td><td>Submitted Debit Notes that are Unpaid or Part Paid</td></tr>
+    <tr><td>Renewals to chase</td><td>Renewals at the Upcoming stage</td></tr>
+    <tr><td>Parties awaiting KYC</td><td>Parties with KYC Pending or In Review</td></tr>
+    <tr><td>High-risk parties</td><td>Parties rated High</td></tr>
+  </table>
+  <p>The charts group records and count them: policies by class of business, status and business source; claims by status and by cause of loss; Debit Notes by payment status and by currency; renewals by stage; risk submissions by status; parties by KYC status and by risk rating. Below them are shortcuts to Production and Income, Outstanding Premium, Unremitted Premium, Claims Performance, Renewal Retention and the Broker Scorecard, and a recent-activity feed.</p>
+  <div class="box"><b class="t">Why the dashboard counts and does not add money</b>The dashboard never adds amounts across currencies: ₦100 plus $100 is not 200 of anything. Money totals are in the reports, which work one currency at a time. Use the dashboard to see where to look, and the report to see how much.</div>
+
+  <h3>2. The Broker page in the Visualisation centre</h3>
+  <p>Open Velora's <b>Visualisation</b> centre and choose <b>Broker</b>. The page is arranged in groups (Clients and KYC, Placement and policies, Billing and commission, Claims, Regulatory, Setup) and shows these figures at the top:</p>
+  <ul>
+    <li>Policies, claims and risk submissions by status, and the number of parties and Debit Notes.</li>
+    <li>Debit Notes issued, premium receipts and claims notified in the last 30 days.</li>
+    <li>Open claims, Debit Notes not fully paid, parties with KYC outstanding and renewals to chase.</li>
+    <li>Panels for Outstanding Premium, Unremitted Premium, Production and Income and Claims Performance.</li>
+  </ul>
+
+  <h3>3. Charts on reports</h3>
+  <p>Open any of these reports and a <b>Report visualisation</b> panel appears under the table. It charts the first 12 data rows, in report order, and leaves out subtotals and totals so nothing is counted twice. The note under the title says how many rows are charted. Totals stay in the report.</p>
+  <table>
+    <tr><th>Report</th><th>Chart shows</th></tr>
+    <tr><td>Production and Income</td><td>Gross premium and commission by your chosen grouping</td></tr>
+    <tr><td>Premium Register</td><td>Gross premium and net premium written, by month and class</td></tr>
+    <tr><td>Outstanding Premium</td><td>Total owed by insured and currency</td></tr>
+    <tr><td>Unremitted Premium</td><td>Still held and overdue, by insurer and currency</td></tr>
+    <tr><td>Claims Performance</td><td>Notified, settled, open and repudiated</td></tr>
+    <tr><td>Renewal Retention</td><td>Renewed, lost and open</td></tr>
+    <tr><td>Commission Statement</td><td>Opening, added, released and closing</td></tr>
+    <tr><td>Clients Account Movement</td><td>Received from insureds against paid to insurers, by month</td></tr>
+    <tr><td>VAT Schedule</td><td>Output VAT by month, as a line</td></tr>
+    <tr><td>Premium Control</td><td>Amounts held for insurers and owed to co-brokers</td></tr>
+    <tr><td>Claims Register</td><td>Claimed, settled and outstanding by claim</td></tr>
+  </table>
+  <div class="box warn"><b class="t">If the chart panel does not appear</b>Report charts are drawn by Velora's Desk, so they need a Velora release that includes the broker chart entries (1.20.0rc7 or later). The tables, the Dashboard workspace and the Broker page work on every release. Money charts always label the currency with the amount.</div>
+
+  <h3>Make it yours</h3>
+  <ul>
+    <li><b>Add your own tiles and charts.</b> A System Manager can edit a company workspace and add number or group-by widgets on any Broker form. Widgets you add are kept when the app is updated; the ones we ship are refreshed.</li>
+    <li><b>Choose reports for your own dashboard.</b> Velora's module dashboard lets each person pick up to four reports, reorder them and set their width, then run it on demand.</li>
+    <li><b>Permissions apply.</b> A tile or chart a person's role cannot read shows "not available to your role", never someone else's data.</li>
+  </ul>
+</section>
+
+<section id="reports" data-t="reports catalogue regulatory management scorecard production claims commission cap compliance quarterly return vat register">
+  <h2><span class="n">10</span>Every report, and the question it answers</h2>
+  <table>
+    <tr><th>Report</th><th>Who</th><th>What it answers</th></tr>
+    <tr><td>Broker Setup Check</td><td>Admin</td><td>What is ready and what is missing, with a fix for each</td></tr>
+    <tr><td>Regulatory Compliance Status</td><td>Compliance</td><td>Licence, NCRIB and indemnity expiry; indemnity against the minimum; overdue remittances; commission above caps; audited accounts due date</td></tr>
+    <tr><td>Quarterly Return Pack</td><td>Compliance</td><td>Production by insurer and class, premium position by insurer, commission by class</td></tr>
+    <tr><td>Unremitted Premium</td><td>Compliance, finance</td><td>Premium held for insurers, deadline, days late, least penalty exposure</td></tr>
+    <tr><td>Clients Account Movement</td><td>Compliance, finance</td><td>Month by month: received, belonging to insurers, paid to insurers, still held</td></tr>
+    <tr><td>Commission Cap Check</td><td>Compliance</td><td>Each Debit Note's commission rate against its class cap</td></tr>
+    <tr><td>Cover Without Premium</td><td>Compliance, underwriting</td><td>Cover in force whose premium is overdue; policies never billed</td></tr>
+    <tr><td>Broker Scorecard</td><td>Management</td><td>This period against the one before: production, income, collection, remittance, renewals, claims, concentration</td></tr>
+    <tr><td>Production and Income</td><td>Management</td><td>Premium and brokerage income by class, insurer, producer, insured, month or business source, with share and running share</td></tr>
+    <tr><td>Renewal Retention</td><td>Management</td><td>Renewals kept and lost</td></tr>
+    <tr><td>Claims Performance</td><td>Management</td><td>Claims notified, settled, repudiated and open, by age and class</td></tr>
+    <tr><td>Premium Register, VAT Schedule</td><td>Finance</td><td>Premium written, returned, commission, VAT and levies by month and class</td></tr>
+    <tr><td>Outstanding Premium</td><td>Finance</td><td>Premium billed and not received, by lateness</td></tr>
+    <tr><td>Premium Control, Commission Statement</td><td>Finance</td><td>Premium held and owed; deferred and earned commission</td></tr>
+    <tr><td>Claims Register, Renewal Diary, Quote Comparison</td><td>Operations</td><td>Open claims with ageing; policies expiring; quotes side by side</td></tr>
+    <tr><td>KYC Register</td><td>Compliance</td><td>Every party's KYC status, risk and review date, including identification about to expire</td></tr>
+    <tr><td>Insured Statement, Insurer Statement</td><td>Finance</td><td>Account activity for one party, titled in insurance terms</td></tr>
+  </table>
+  <p>Reports can be exported to Excel from the report screen. The Regulatory Compliance Status settings are in Broker Settings, section <i>Regulatory Details (NAICOM)</i>.</p>
+  <div class="box warn"><b class="t">Regulatory limits you should know</b>The rules were built from sections 39 to 62 of the NIIRA 2025 text. The commission caps (group life 9%, motor 12.5%, workmen's compensation 15%, other non-life 20%, annuity 3%) ship in <i>warn</i> mode. The regulator's own return templates were not available, so the Quarterly Return Pack carries the figures asked for, not the regulator's layout. Confirm caps, the remittance period and the penalty rule against the gazetted Act and any later NAICOM circular before relying on them.</div>
+</section>
+
+<section id="import" data-t="import migration excel spreadsheet template dry run legacy opening balance old system">
+  <h2><span class="n">11</span>Bring your existing data in</h2>
+  <p>You can load parties, policies, risk items, claims and opening balances from a spreadsheet, whatever system they came from.</p>
+  <ol class="steps">
+    <li><b>Get the template.</b>
+<pre><code>vpy -m broker.migration.run template broker-import.xlsx</code></pre></li>
+    <li><b>Fill it in.</b> Headings are matched loosely. Dates are day first. Amounts may carry commas, currency signs or brackets. Percentages may be <code>12.5</code>, <code>12.5%</code> or an Excel percentage cell.</li>
+    <li><b>Check without saving.</b>
+<pre><code>vpy -m broker.migration.run load broker-import.xlsx --dry-run --company COMP-001</code></pre>
+      Everything is checked before anything is written, and references between sheets (a policy's insured and insurer, a claim's policy) are verified. Problems are listed by row.</li>
+    <li><b>Load.</b> Run the same line without <code>--dry-run</code>. Add <code>--partial</code> to skip bad rows and load the rest.</li>
+  </ol>
+  <ul>
+    <li>Every imported record keeps a <b>Previous System Reference</b>, so running the file again never duplicates.</li>
+    <li>Imported parties start with KYC <b>Pending</b>. Imported policies count as already billed. Claims load as history and are not re-judged against cover rules.</li>
+    <li>Old Debit Notes are not recreated. Money owed comes in as a draft <b>Opening Balance Entry</b>: positive means the party owes the firm. Review it, then submit.</li>
+    <li>Addresses go into Notes. Contacts, bank accounts and identification documents are not imported.</li>
+  </ul>
+  <h3>Opening unearned commission</h3>
+  <p>Commission and admin fees already received under the old system but not yet earned come in through <b>Opening Commission Balance</b>. Set the cut-over date and currency, paste the list (columns <code>policy_ref</code>, <code>expiry_date</code>, <code>unearned_amount</code>; optional <code>insured</code>, <code>insurer</code>, <code>kind</code>, <code>start_date</code>, <code>original_amount</code>) and tick <b>Load Rows Into Lines</b>. Enter the <b>Total per Old System</b>: submission is refused if the lines do not add up to it. Choose <i>Post the opening balance</i>, or <i>Already in the opening balances</i> if your opening trial balance already holds the deferred commission (otherwise it would be counted twice). On submit the unearned amounts are spread over each policy's unexpired life and the daily job releases each month.</p>
+</section>
+
+<section id="docs" data-t="print formats documents certificates policy schedule debit note print">
+  <h2><span class="n">12</span>Documents you can print</h2>
+  <p>Nine print formats come with the app and appear in each document's Print menu. They are added once. Edit your own copy in Velora's print format designer (letterhead, wording, layout); the app never replaces a format that already exists, even after an upgrade.</p>
+  <table>
+    <tr><th>Document</th><th>Format</th><th>For</th></tr>
+    <tr><td>Policy</td><td>Policy Schedule</td><td>The insured. Marked DRAFT or CANCELLED when not in force</td></tr>
+    <tr><td>Debit Note</td><td>Debit Note</td><td>The insured. Your commission is not shown</td></tr>
+    <tr><td>Credit Note</td><td>Credit Note</td><td>An insurer or co-broker</td></tr>
+    <tr><td>Premium Receipt</td><td>Premium Receipt</td><td>The insured</td></tr>
+    <tr><td>Claim</td><td>Claim Acknowledgement</td><td>The insured. Not a decision on cover</td></tr>
+    <tr><td>Renewal</td><td>Renewal Notice</td><td>The drafted notice text</td></tr>
+    <tr><td>Producer Statement</td><td>Producer Commission Statement</td><td>The producer</td></tr>
+    <tr><td>Insurer Reconciliation</td><td>Statement Reconciliation</td><td>The insurer</td></tr>
+    <tr><td>Risk Submission</td><td>Quotation Summary</td><td>The client, without commission or ranking</td></tr>
+  </table>
+  <div class="box">The Policy Schedule summarises the cover placed and says the insurer's policy document governs. It is not an insurer-issued certificate.</div>
+</section>
+
+<section id="kyc" data-t="kyc know your customer risk rating pep sanctions identification beneficial owner review">
+  <h2><span class="n">13</span>Know your customer</h2>
+  <p>Each <b>Insurance Party</b> holds type, registration and tax numbers, contacts, addresses, identification documents (with expiry and verification), bank accounts (Nigerian accounts must have 10 digits), directors and beneficial owners (ownership cannot exceed 100%), source of funds and relationship manager.</p>
+  <p>A <b>KYC Review</b> records the checks made (identity, address, sanctions, PEP, adverse media, source of funds, beneficial ownership), works out a risk rating from the facts, and lists the evidence still missing.</p>
+  <ul>
+    <li>A politically exposed person or a sanctions match is always rated <b>High</b>. High-risk countries (set in Broker Settings) raise a rating.</li>
+    <li>Approving is refused while evidence is missing (use <i>Approved with Conditions</i>). A sanctions match cannot be approved.</li>
+    <li>The outcome updates the party and sets the next review: 36, 24 or 12 months by risk.</li>
+    <li>With <b>When KYC Is Not Approved</b> set to Block, a Debit Note cannot be submitted for a party whose KYC is not approved.</li>
+  </ul>
+  <p>These intervals, weights and thresholds are defaults for your firm to review. They are not a statement of any regulator's rule.</p>
+</section>
+
+<section id="ai" data-t="ai assistance artificial intelligence intake summary privacy provider gateway">
+  <h2><span class="n">14</span>Optional AI helpers</h2>
+  <div class="box ok"><b class="t">AI is off by default and only suggests.</b>It never submits, posts, approves, cancels or changes KYC status.</div>
+  <p>Switch it on in Broker Settings (<i>Use AI Suggestions</i>) after an administrator has added a provider in Velora's AI gateway. The key is stored in an environment variable, never in the database.</p>
+  <table>
+    <tr><th>Where</th><th>What it does</th></tr>
+    <tr><td>AI Intake</td><td>Paste a proposal form, identity document text or loss report. It suggests values into a table. A person edits, marks it Reviewed, and only then applies it to create a <b>draft</b> Policy or Claim, or to add to a party without overwriting anything.</td></tr>
+    <tr><td>Claim</td><td>Tick <i>Ask AI for a Summary</i> for a short summary and what to check next.</td></tr>
+    <tr><td>Renewal</td><td>Improves the wording of the notice. The model sees placeholders, not names.</td></tr>
+    <tr><td>Risk Submission</td><td>A plain-language comparison of quotes. It never chooses an insurer.</td></tr>
+    <tr><td>Insurer Reconciliation</td><td>Suggests matches only for lines the rules could not match. Each is checked and shown as Suggested.</td></tr>
+  </table>
+  <p><b>Privacy.</b> Before any text leaves the system, emails, phone numbers and long digit sequences are replaced by placeholders and restored afterwards. Document text is treated as untrusted data, never as instructions.</p>
+  <p><b>Rules, not AI,</b> do the work that must be predictable: claim things-to-check, the premium rate warning, KYC risk rating, the cover check and every accounting rule. There is deliberately no AI that decides cover or payment, or approves KYC.</p>
+</section>
+
+<section id="portal" data-t="portal insured website public form quote request claim report api">
+  <h2><span class="n">15</span>Insured portal and website requests</h2>
+  <p>What an insured can see and do is provided as data, for your own website or a Velora portal page.</p>
+  <ul>
+    <li><b>Signed-in insured:</b> overview, policies, Debit Notes, claims, renewals (their own only) and an action to report a loss. A reported loss becomes an AI Intake of kind Claim Report; no Claim exists until your team reviews and applies it.</li>
+    <li><b>Giving access:</b> link the ERP Customer on the Insurance Party, then invite that Customer from the ERP Portal Accounts. A party is never taken from the request.</li>
+    <li><b>Public forms</b> (<code>quote_request</code>, <code>claim_report</code>): switch on <i>Accept website requests</i> in Broker Settings (off by default). An hourly job turns each into an AI Intake. Nothing a stranger types is sent to an AI model, and the policy is left blank for your team to check.</li>
+  </ul>
+</section>
+
+<section id="trouble" data-t="troubleshooting errors problems fix no module named broker needs the app missing roles kyc cannot cancel">
+  <h2><span class="n">16</span>When something goes wrong</h2>
+  <details><summary>"No module named 'broker'"</summary><p>The package was not installed into the server's own Python. Install with that environment's pip (<code>/srv/velora/venv/bin/pip</code>), not <code>pip</code> from your login. Do not hide the output with <code>tail</code>; look for "Successfully installed broker". Confirm with <code>vpy -c "import broker"</code>.</p></details>
+  <details><summary>"broker needs the app velora_erp, which is not available here"</summary><p>VeloraERP must be installed on the server first. Install it, then repeat the Broker install.</p></details>
+  <details><summary>"needs the app insurance_core"</summary><p>You have an older build. Install Broker 0.22.0 or later: it contains everything, and nothing else is required.</p></details>
+  <details><summary>A Debit Note will not submit: accounts missing</summary><p>One or more account roles are not mapped in Broker Settings. Run <code>vpy -m broker.starter install --company COMP-001</code>, or open the Broker Setup Check and map the roles it lists. Submission lists every missing role.</p></details>
+  <details><summary>It says no open financial year or period</summary><p>Create the year and its periods in Velora and mark them open.</p></details>
+  <details><summary>A Debit Note is blocked because of KYC</summary><p>Either complete the party's KYC Review, or set <i>When KYC Is Not Approved</i> to Warn in Broker Settings.</p></details>
+  <details><summary>I cannot cancel a Debit Note</summary><p>It has received money. Cancel its Premium Receipts first. If a Producer Statement has paid on it, cancel the statement first.</p></details>
+  <details><summary>A receipt is refused as a duplicate</summary><p>The same insured, amount and reference was already entered. Change the reference if it really is a second payment.</p></details>
+  <details><summary>An import stops with errors</summary><p>Run it with <code>--dry-run</code> and read the row numbers. Fix the file, or use <code>--partial</code> to load the good rows and leave the rest.</p></details>
+  <details><summary>A tile or chart says "not available to your role"</summary><p>The person's role cannot read that document. Grant access in Velora's People and Access.</p></details>
+  <details><summary>Report charts do not show</summary><p>Use a Velora release that includes the broker chart entries (1.20.0rc7 or later). Tables and the dashboard work without it.</p></details>
+  <details><summary>AI helpers do nothing</summary><p>Switch on <i>Use AI Suggestions</i> in Broker Settings and ask an administrator to add a provider in the AI gateway.</p></details>
+</section>
+
+<section id="golive" data-t="go live checklist limits pilot production readiness known limits">
+  <h2><span class="n">17</span>Before you go live</h2>
+  <ol class="steps">
+    <li>Run <b>Broker Setup Check</b> until nothing is Missing.</li>
+    <li>Confirm with your accountant the account mapping, VAT treatment and levy handling.</li>
+    <li>Confirm the commission caps, remittance days and penalty rule against the gazetted Act and current NAICOM circulars.</li>
+    <li>Load a <b>copy</b> of your real book with the standard import and run every report on it. Compare the figures with what you already trust.</li>
+    <li>Have the people who will use it run a full cycle: placement, Debit Note, receipt, remittance, claim, renewal.</li>
+    <li>Set up approval workflows and roles. Switch KYC enforcement to the level you want.</li>
+    <li>Take a backup, then go live.</li>
+  </ol>
+  <div class="box warn"><b class="t">Known limits, stated plainly</b>
+    <ul>
+      <li>It has been tested with automated tests against a real Velora and VeloraERP (230 tests, including a ledger audit and a new-company walkthrough), but a pilot on a copy of your own book is still essential.</li>
+      <li>The AI helpers have been tested with stand-in models, not a live provider.</li>
+      <li>Reports have not been tried on a very large real book. Print formats should be eyeballed as PDFs for your letterhead.</li>
+      <li>The regulator's own return layout is not built in. Late-payment interest is not computed.</li>
+      <li>Only sections 39 to 62 of the NIIRA 2025 text were read.</li>
+    </ul></div>
+</section>
+
+<section id="glossary" data-t="glossary terms words definitions">
+  <h2><span class="n">18</span>Glossary</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Cedant</td><td>A company that passes part of its risk to a reinsurer.</td></tr>
+    <tr><td>Co-broker</td><td>Another broker sharing a placement and its commission.</td></tr>
+    <tr><td>Co-insurance</td><td>Several insurers each taking a proportion of one risk.</td></tr>
+    <tr><td>Deferred commission</td><td>Commission received but earned gradually over the policy's life.</td></tr>
+    <tr><td>Endorsement</td><td>A change to cover after it was issued.</td></tr>
+    <tr><td>Gross premium</td><td>The full premium the insured pays.</td></tr>
+    <tr><td>KYC</td><td>Know your customer: identity and risk checks.</td></tr>
+    <tr><td>Net premium</td><td>What is owed to the insurer: gross, less commission and VAT on commission.</td></tr>
+    <tr><td>Producer</td><td>A sub-agent who brings business and is paid commission.</td></tr>
+    <tr><td>Remittance</td><td>Paying premium you collected to the insurer.</td></tr>
+    <tr><td>Sum insured</td><td>The most the insurer would pay for a loss.</td></tr>
+    <tr><td>Workspace</td><td>A Velora page of tiles, charts and shortcuts for one area of work.</td></tr>
+  </table>
+  <p class="foot">Velora Broker 0.22.0 · This tutorial describes the app as built and tested. Where a rule depends on law or a regulator's circular, check the current text.</p>
+</section>
+
+</main>
+</div>
+<script>
+(function(){
+  var secs=[].slice.call(document.querySelectorAll("main section"));
+  var nav=document.getElementById("nav");
+  var groups={welcome:"Start",install:"Get going",setup:"Get going",concepts:"Get going",placement:"Everyday work",billing:"Everyday work",receipts:"Everyday work",claims:"Everyday work",renewals:"Everyday work",viz:"See the business",reports:"See the business",import:"Bring data in",docs:"More",kyc:"More",ai:"More",portal:"More",trouble:"Help",golive:"Help",glossary:"Help"};
+  var last="";
+  secs.forEach(function(s){
+    var g=groups[s.id]; if(g&&g!==last){var d=document.createElement("div");d.className="grp";d.textContent=g;nav.appendChild(d);last=g;}
+    var h=s.querySelector("h2")||s.querySelector("h1");
+    var a=document.createElement("a");a.href="#"+s.id;a.textContent=(h.textContent||"").replace(/^\d+/,function(m){return m+". "});
+    if(s.id==="welcome")a.textContent="Welcome";
+    a.dataset.id=s.id;nav.appendChild(a);
+  });
+  document.querySelectorAll("pre").forEach(function(p){
+    var b=document.createElement("button");b.textContent="Copy";
+    b.onclick=function(){var t=p.querySelector("code").innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1400)}).catch(function(){var r=document.createRange();r.selectNodeContents(p.querySelector("code"));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Press Ctrl+C";setTimeout(function(){b.textContent="Copy"},2000)})};
+    p.appendChild(b);
+  });
+  var links=[].slice.call(nav.querySelectorAll("a"));
+  function spy(){var y=scrollY+120,cur=secs[0].id;secs.forEach(function(s){if(s.offsetTop<=y&&!s.classList.contains("hide"))cur=s.id});links.forEach(function(a){a.classList.toggle("on",a.dataset.id===cur)})}
+  addEventListener("scroll",spy,{passive:true});spy();
+  var q=document.getElementById("q");
+  function clearMarks(){document.querySelectorAll("mark").forEach(function(m){m.replaceWith(document.createTextNode(m.textContent));});document.getElementById("main").normalize()}
+  q.addEventListener("input",function(){
+    clearMarks();var v=q.value.trim().toLowerCase();
+    secs.forEach(function(s){
+      if(!v){s.classList.remove("hide");return}
+      var hit=(s.textContent+" "+(s.dataset.t||"")).toLowerCase().indexOf(v)>=0;
+      s.classList.toggle("hide",!hit);
+    });
+    links.forEach(function(a){var s=document.getElementById(a.dataset.id);a.style.display=s.classList.contains("hide")?"none":""});
+    if(v.length>2){
+      var w=document.createTreeWalker(document.getElementById("main"),NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode.closest("pre,script,style,svg")||n.parentNode.closest("section.hide")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+      var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+      nodes.forEach(function(n){var i=n.nodeValue.toLowerCase().indexOf(v);if(i<0)return;var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+v.length);var m=document.createElement("mark");try{r.surroundContents(m)}catch(e){}});
+    }
+  });
+})();
+</script>
+</body>
+</html>

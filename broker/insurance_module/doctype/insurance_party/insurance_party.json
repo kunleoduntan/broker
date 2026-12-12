@@ -1,0 +1,448 @@
+{
+ "name": "Insurance Party",
+ "autoname": "series:IP-.#####",
+ "title_field": "party_name",
+ "description": "The insurance identity of a company or person. The money identity is its ERP Customer (billed) and/or Supplier (paid), created and kept in step automatically. Roles are learned from the transactions.",
+ "fields": [
+  {
+   "fieldname": "party_name",
+   "label": "Name",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "party_type",
+   "label": "Type",
+   "fieldtype": "Select",
+   "options": [
+    "Company",
+    "Individual",
+    "Government",
+    "Non-Profit"
+   ],
+   "default": "Company",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "trading_name",
+   "label": "Trading Name",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "legacy_ref",
+   "label": "Previous System Reference",
+   "fieldtype": "Data",
+   "description": "The reference this record had in the previous system. Set by data import; used to stop the same record being loaded twice.",
+   "in_standard_filter": 0
+  },
+  {
+   "fieldname": "sec_roles",
+   "label": "Roles",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "is_insured",
+   "label": "Insured",
+   "fieldtype": "Check",
+   "default": 0,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "is_insurer",
+   "label": "Insurer",
+   "fieldtype": "Check",
+   "default": 0,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "is_co_broker",
+   "label": "Co-Broker",
+   "fieldtype": "Check",
+   "default": 0
+  },
+  {
+   "fieldname": "is_reinsurer",
+   "label": "Reinsurer",
+   "fieldtype": "Check",
+   "default": 0
+  },
+  {
+   "fieldname": "is_cedant",
+   "label": "Cedant",
+   "fieldtype": "Check",
+   "default": 0
+  },
+  {
+   "fieldname": "is_agent",
+   "label": "Agent",
+   "fieldtype": "Check",
+   "default": 0
+  },
+  {
+   "fieldname": "sec_links",
+   "label": "Accounting Links",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "customer",
+   "label": "ERP Customer",
+   "fieldtype": "Link",
+   "options": "Customer",
+   "description": "Created for you when this party is billed. Name, tax number, email, phone and disabled stay in step with it."
+  },
+  {
+   "fieldname": "customer_group",
+   "label": "Customer Group",
+   "fieldtype": "Link",
+   "options": "Customer Group",
+   "description": "Blank means INSURANCE. Set before the first save to use another group."
+  },
+  {
+   "fieldname": "cb_links",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "supplier",
+   "label": "ERP Supplier",
+   "fieldtype": "Link",
+   "options": "Supplier",
+   "description": "Created for you when this party is paid (insurer, co-broker, reinsurer, agent). Kept in step like the Customer."
+  },
+  {
+   "fieldname": "supplier_group",
+   "label": "Supplier Group",
+   "fieldtype": "Link",
+   "options": "Supplier Group",
+   "description": "Blank means INSURANCE."
+  },
+  {
+   "fieldname": "sec_ident",
+   "label": "Identity",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "registration_no",
+   "label": "Registration No.",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.party_type!='Individual'",
+   "description": "Company registration number"
+  },
+  {
+   "fieldname": "tax_id",
+   "label": "Tax ID (TIN)",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "incorporation_date",
+   "label": "Date of Incorporation",
+   "fieldtype": "Date",
+   "depends_on": "eval:doc.party_type!='Individual'"
+  },
+  {
+   "fieldname": "date_of_birth",
+   "label": "Date of Birth",
+   "fieldtype": "Date",
+   "depends_on": "eval:doc.party_type=='Individual'"
+  },
+  {
+   "fieldname": "gender",
+   "label": "Gender",
+   "fieldtype": "Select",
+   "options": [
+    "",
+    "Female",
+    "Male",
+    "Other"
+   ],
+   "depends_on": "eval:doc.party_type=='Individual'"
+  },
+  {
+   "fieldname": "occupation",
+   "label": "Occupation",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.party_type=='Individual'"
+  },
+  {
+   "fieldname": "industry",
+   "label": "Industry",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.party_type!='Individual'"
+  },
+  {
+   "fieldname": "nationality",
+   "label": "Nationality (2-letter code)",
+   "fieldtype": "Data",
+   "length": 2
+  },
+  {
+   "fieldname": "country_of_residence",
+   "label": "Country of Residence (2-letter code)",
+   "fieldtype": "Data",
+   "length": 2,
+   "default": "NG"
+  },
+  {
+   "fieldname": "sec_contact",
+   "label": "Contact",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "email",
+   "label": "Email",
+   "fieldtype": "Data",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "phone",
+   "label": "Phone",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "website",
+   "label": "Website",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "preferred_channel",
+   "label": "Preferred Channel",
+   "fieldtype": "Select",
+   "options": [
+    "Email",
+    "Phone",
+    "WhatsApp",
+    "SMS"
+   ],
+   "default": "Email"
+  },
+  {
+   "fieldname": "language",
+   "label": "Language",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "contacts",
+   "label": "Contacts",
+   "fieldtype": "Table",
+   "options": "Party Contact"
+  },
+  {
+   "fieldname": "addresses",
+   "label": "Addresses",
+   "fieldtype": "Table",
+   "options": "Party Address"
+  },
+  {
+   "fieldname": "sec_regulatory",
+   "label": "Licence",
+   "fieldtype": "Section Break",
+   "depends_on": "eval:doc.is_insurer||doc.is_co_broker||doc.is_reinsurer||doc.is_agent"
+  },
+  {
+   "fieldname": "licence_no",
+   "label": "Licence No",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "regulator",
+   "label": "Regulator",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "rating",
+   "label": "Rating",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "sec_kyc",
+   "label": "KYC and Compliance",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "kyc_status",
+   "label": "KYC Status",
+   "fieldtype": "Select",
+   "options": [
+    "Pending",
+    "In Review",
+    "Approved",
+    "Approved with Conditions",
+    "Rejected",
+    "Expired"
+   ],
+   "default": "Pending",
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "risk_rating",
+   "label": "Risk Rating",
+   "fieldtype": "Select",
+   "options": [
+    "",
+    "Low",
+    "Medium",
+    "High"
+   ],
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "kyc_review_due",
+   "label": "Next KYC Review",
+   "fieldtype": "Date",
+   "read_only": true
+  },
+  {
+   "fieldname": "is_pep",
+   "label": "Politically Exposed Person",
+   "fieldtype": "Check",
+   "default": 0
+  },
+  {
+   "fieldname": "sanctions_status",
+   "label": "Sanctions Screening",
+   "fieldtype": "Select",
+   "options": [
+    "Not Screened",
+    "Clear",
+    "Potential Match",
+    "Confirmed Match"
+   ],
+   "default": "Not Screened",
+   "read_only": true
+  },
+  {
+   "fieldname": "source_of_funds",
+   "label": "Source of Funds",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "identifications",
+   "label": "Identification",
+   "fieldtype": "Table",
+   "options": "Party Identification"
+  },
+  {
+   "fieldname": "beneficial_owners",
+   "label": "Directors and Beneficial Owners",
+   "fieldtype": "Table",
+   "options": "Party Beneficial Owner",
+   "depends_on": "eval:doc.party_type!='Individual'"
+  },
+  {
+   "fieldname": "sec_bank",
+   "label": "Bank Accounts",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "bank_accounts",
+   "label": "Bank Accounts",
+   "fieldtype": "Table",
+   "options": "Party Bank Account"
+  },
+  {
+   "fieldname": "sec_rel",
+   "label": "Relationship",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "relationship_manager",
+   "label": "Relationship Manager",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "onboarded_on",
+   "label": "Onboarded On",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "referred_by",
+   "label": "Referred By",
+   "fieldtype": "Link",
+   "options": "Insurance Party"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "disabled",
+   "label": "Disabled",
+   "fieldtype": "Check",
+   "default": 0
+  }
+ ],
+ "module": "Insurance Core",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "delete": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Clients And Kyc User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Clients And Kyc Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ]
+}

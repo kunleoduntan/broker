@@ -1,0 +1,36 @@
+{
+  "name": "Reinsurance Account Reinsurer",
+  "istable": true,
+  "fields": [
+    {
+      "fieldname": "reinsurer",
+      "label": "Reinsurer",
+      "fieldtype": "Link",
+      "options": "Insurance Party",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "signed_line",
+      "label": "Signed Line %",
+      "fieldtype": "Float",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "brokerage_rate",
+      "label": "Brokerage %",
+      "fieldtype": "Float",
+      "required": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "net",
+      "label": "Net Balance",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    }
+  ],
+  "module": "Broker"
+}

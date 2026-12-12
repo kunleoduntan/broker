@@ -1,0 +1,27 @@
+{
+ "name": "Reinsurer Account Balances",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Reinsurance Account",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "What each reinsurer owes or is owed across submitted Reinsurance Accounts, by currency.",
+ "filters": [
+  {
+   "fieldname": "from_date",
+   "label": "From",
+   "fieldtype": "Date",
+   "default": "Year Start"
+  },
+  {
+   "fieldname": "to_date",
+   "label": "To",
+   "fieldtype": "Date",
+   "default": "Today"
+  }
+ ]
+}

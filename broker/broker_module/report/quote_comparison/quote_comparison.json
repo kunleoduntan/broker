@@ -1,0 +1,22 @@
+{
+ "name": "Quote Comparison",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Risk Submission",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "The quotes for one risk side by side: premium, rate, commission, excess and validity.",
+ "filters": [
+  {
+   "fieldname": "submission",
+   "label": "Risk Submission",
+   "fieldtype": "Link",
+   "options": "Risk Submission",
+   "required": true
+  }
+ ]
+}

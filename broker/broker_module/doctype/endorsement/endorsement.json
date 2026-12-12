@@ -1,0 +1,175 @@
+{
+ "name": "Endorsement",
+ "autoname": "series:END-.########",
+ "is_submittable": true,
+ "track_changes": true,
+ "module": "Broker",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Placement And Policies User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Placement And Policies Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  }
+ ],
+ "description": "A change to cover after issue. Submitting it updates the Policy and, for premium changes, raises the Debit Note or Return Premium.",
+ "fields": [
+  {
+   "fieldname": "policy",
+   "label": "Policy",
+   "fieldtype": "Link",
+   "options": "Policy",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "endorsement_type",
+   "label": "Type",
+   "fieldtype": "Select",
+   "options": [
+    "Additional Premium",
+    "Return Premium",
+    "Extension of Period",
+    "Change of Details"
+   ],
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "effective_date",
+   "label": "Effective Date",
+   "fieldtype": "Date",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "premium_amount",
+   "label": "Premium Amount (gross)",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "new_end_date",
+   "label": "New End Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "new_sum_insured",
+   "label": "New Sum Insured",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "s1",
+   "label": "Detail",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "reason",
+   "label": "Reason",
+   "fieldtype": "Text"
+  },
+  {
+   "fieldname": "s2",
+   "label": "Result",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "previous_end_date",
+   "label": "Previous End Date",
+   "fieldtype": "Date",
+   "read_only": true
+  },
+  {
+   "fieldname": "previous_sum_insured",
+   "label": "Previous Sum Insured",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "follow_on_doctype",
+   "label": "Created Document Type",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "follow_on_name",
+   "label": "Created Document",
+   "fieldtype": "Data",
+   "read_only": true
+  }
+ ]
+}

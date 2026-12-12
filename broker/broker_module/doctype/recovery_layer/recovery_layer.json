@@ -1,0 +1,35 @@
+{
+  "name": "Recovery Layer",
+  "istable": true,
+  "fields": [
+    {
+      "fieldname": "layer_no",
+      "label": "Layer",
+      "fieldtype": "Int",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "loss_to_layer",
+      "label": "Loss To Layer",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "recovery",
+      "label": "Recovery",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    },
+    {
+      "fieldname": "reinstatement_premium",
+      "label": "Reinstatement Premium",
+      "fieldtype": "Currency",
+      "read_only": true,
+      "in_list_view": true
+    }
+  ],
+  "module": "Broker"
+}

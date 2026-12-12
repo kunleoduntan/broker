@@ -1,0 +1,36 @@
+{
+ "name": "Debit Note Insurer",
+ "istable": true,
+ "fields": [
+  {
+   "fieldname": "insurer",
+   "label": "Insurer",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "insurer_name",
+   "label": "Insurer Name",
+   "fieldtype": "Data",
+   "read_only": true,
+   "fetch_from": "insurer.party_name"
+  },
+  {
+   "fieldname": "proportion",
+   "label": "Share %",
+   "fieldtype": "Float",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "commission_rate",
+   "label": "Commission %",
+   "fieldtype": "Float",
+   "required": true,
+   "in_list_view": true
+  }
+ ],
+ "module": "Broker"
+}

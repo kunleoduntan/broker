@@ -1,0 +1,24 @@
+{
+  "name": "Broker Role Account",
+  "istable": true,
+  "fields": [
+    {
+      "fieldname": "role",
+      "label": "Role",
+      "fieldtype": "Data",
+      "required": true,
+      "in_list_view": true,
+      "description": "What the amount is, for example premium_clearing or levy_payable:NAICOM"
+    },
+    {
+      "fieldname": "account",
+      "label": "ERP Account",
+      "fieldtype": "Link",
+      "options": "Account",
+      "required": true,
+      "in_list_view": true,
+      "description": "The real account it posts to"
+    }
+  ],
+  "module": "Broker"
+}

@@ -1,0 +1,27 @@
+{
+ "name": "AI Intake Field",
+ "istable": true,
+ "module": "Broker",
+ "fields": [
+  {
+   "fieldname": "field_name",
+   "label": "Field",
+   "fieldtype": "Data",
+   "required": true,
+   "read_only": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "value",
+   "label": "Value",
+   "fieldtype": "Data",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "note",
+   "label": "Note",
+   "fieldtype": "Data",
+   "read_only": true
+  }
+ ]
+}

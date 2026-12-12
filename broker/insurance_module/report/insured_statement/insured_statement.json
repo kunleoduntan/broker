@@ -1,0 +1,34 @@
+{
+  "name": "Insured Statement",
+  "module": "Insurance Core",
+  "type": "script",
+  "ref_doctype": "Insurance Party",
+  "roles": [
+    "System Manager",
+    "Finance Manager",
+    "Accountant",
+    "Auditor"
+  ],
+  "description": "Insured account activity: opening balance, premiums, credits, receipts and closing balance, from the ledger.",
+  "filters": [
+    {
+      "fieldname": "insured",
+      "label": "Insured",
+      "fieldtype": "Link",
+      "options": "Insurance Party",
+      "required": true
+    },
+    {
+      "fieldname": "from_date",
+      "label": "From Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "to_date",
+      "label": "To Date",
+      "fieldtype": "Date",
+      "default": "Today",
+      "required": true
+    }
+  ]
+}

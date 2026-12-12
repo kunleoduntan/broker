@@ -1,0 +1,21 @@
+{
+ "name": "Reinsurer Security Expiry",
+ "module": "Broker",
+ "type": "script",
+ "ref_doctype": "Reinsurer Security",
+ "roles": [
+  "System Manager",
+  "Finance Manager",
+  "Accountant",
+  "Auditor"
+ ],
+ "description": "Reinsurer approvals that have expired, are about to, or were never approved.",
+ "filters": [
+  {
+   "fieldname": "within_days",
+   "label": "Expiring Within (Days)",
+   "fieldtype": "Int",
+   "default": 90
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "broker": {
+  "split": {
+   "Billing and commission": [
+    [
+     "Receipts and premium control",
+     [
+      "receipt",
+      "premium control"
+     ]
+    ],
+    [
+     "Commission and producers",
+     [
+      "commission",
+      "producer",
+      "production"
+     ]
+    ],
+    [
+     "Reconciliation and accounts",
+     [
+      "reconciliation",
+      "reinsurance account"
+     ]
+    ],
+    [
+     "Debit notes, credit notes and returns",
+     [
+      "debit",
+      "credit",
+      "return",
+      "premium register",
+      "outstanding",
+      "vat",
+      "cover without"
+     ]
+    ]
+   ],
+   "Reinsurance": [
+    [
+     "Reinsurance placements",
+     [
+      "placement",
+      "facultative"
+     ]
+    ],
+    [
+     "Reinsurance recoveries and security",
+     [
+      "recover",
+      "reinsurer"
+     ]
+    ],
+    [
+     "Reinsurance treaties",
+     [
+      "treaty"
+     ]
+    ]
+   ]
+  },
+  "rest": "More records",
+  "order": [
+   "Clients and KYC",
+   "Placement and policies",
+   "Debit notes, credit notes and returns",
+   "Receipts and premium control",
+   "Commission and producers",
+   "Reconciliation and accounts",
+   "Claims",
+   "Sales pipeline",
+   "Co-insurance and co-brokers",
+   "Reinsurance treaties",
+   "Reinsurance placements",
+   "Reinsurance recoveries and security",
+   "Complaints and service",
+   "Regulatory",
+   "Setup"
+  ]
+ }
+}

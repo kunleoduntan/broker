@@ -1,0 +1,194 @@
+{
+ "name": "Reinsurer Security",
+ "autoname": "series:RSEC-.#####",
+ "track_changes": true,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "delete": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Reinsurance Recoveries And Security User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Reinsurance Recoveries And Security Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Reinsurance Exposure And Security User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Reinsurance Exposure And Security Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Reinsurance Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Reinsurance Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ],
+ "description": "Approval, rating and limits for a reinsurer: the broker's security list for placing reinsurance.",
+ "fields": [
+  {
+   "fieldname": "reinsurer",
+   "label": "Reinsurer",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "status",
+   "label": "Security Status",
+   "fieldtype": "Select",
+   "options": [
+    "Under Review",
+    "Approved",
+    "Suspended",
+    "Rejected"
+   ],
+   "default": "Under Review",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "rating_agency",
+   "label": "Rating Agency",
+   "fieldtype": "Select",
+   "options": [
+    "AM Best",
+    "S&P",
+    "Fitch",
+    "Moody's",
+    "GCR",
+    "Agusto",
+    "Not rated"
+   ],
+   "default": "Not rated"
+  },
+  {
+   "fieldname": "rating",
+   "label": "Rating",
+   "fieldtype": "Data",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "rating_date",
+   "label": "Rating Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "approved_until",
+   "label": "Approved Until",
+   "fieldtype": "Date",
+   "in_list_view": true
+  },
+  {
+   "fieldname": "c1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "maximum_line",
+   "label": "Maximum Line % On One Placement",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "maximum_per_risk",
+   "label": "Maximum For One Risk",
+   "fieldtype": "Currency"
+  },
+  {
+   "fieldname": "country",
+   "label": "Country",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "registration_number",
+   "label": "Registration Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Text"
+  }
+ ],
+ "module": "Broker"
+}

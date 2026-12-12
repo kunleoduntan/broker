@@ -1,0 +1,278 @@
+{
+ "name": "Reinsurance Account",
+ "autoname": "series:RA-.########",
+ "is_submittable": true,
+ "track_changes": true,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Reconciliation And Accounts User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Reconciliation And Accounts Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  },
+  {
+   "role": "Reinsurance Business User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Reinsurance Business Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  },
+  {
+   "role": "Reinsurance Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Reinsurance Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true,
+   "submit": true,
+   "cancel": true
+  }
+ ],
+ "description": "Periodic technical account for a reinsurance placement: premium, returns, ceding commission and claims, split by reinsurer.",
+ "fields": [
+  {
+   "fieldname": "cedant",
+   "label": "Cedant",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "placement_id",
+   "label": "Placement Reference",
+   "fieldtype": "Data",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "treaty",
+   "label": "Treaty",
+   "fieldtype": "Link",
+   "options": "Reinsurance Treaty"
+  },
+  {
+   "fieldname": "layer_no",
+   "label": "Layer (Excess Of Loss)",
+   "fieldtype": "Int",
+   "default": 0
+  },
+  {
+   "fieldname": "fill_from_treaty",
+   "label": "Fill Figures From Treaty",
+   "fieldtype": "Check",
+   "description": "Takes the panel, ceding commission, final bordereaux and recoveries settled through the account for this period."
+  },
+  {
+   "fieldname": "instalment_premium",
+   "label": "Instalment Premium (Excess Of Loss)",
+   "fieldtype": "Currency",
+   "description": "Excess of loss: the layer's premium instalment for this period. Reinstatement premiums are added automatically."
+  },
+  {
+   "fieldname": "period_start",
+   "label": "Period Start",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "period_end",
+   "label": "Period End",
+   "fieldtype": "Date",
+   "required": true
+  },
+  {
+   "fieldname": "posting_date",
+   "label": "Posting Date",
+   "fieldtype": "Date",
+   "required": true,
+   "default": "Today"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "required": true
+  },
+  {
+   "fieldname": "premium",
+   "label": "Premium",
+   "fieldtype": "Currency",
+   "required": true
+  },
+  {
+   "fieldname": "return_premium",
+   "label": "Return Premium",
+   "fieldtype": "Currency",
+   "default": 0
+  },
+  {
+   "fieldname": "claims_paid",
+   "label": "Claims Paid",
+   "fieldtype": "Currency",
+   "default": 0
+  },
+  {
+   "fieldname": "ceding_commission_rate",
+   "label": "Ceding Commission %",
+   "fieldtype": "Float",
+   "default": 0
+  },
+  {
+   "fieldname": "reinsurers",
+   "label": "Reinsurers",
+   "fieldtype": "Table",
+   "options": "Reinsurance Account Reinsurer",
+   "required": true
+  },
+  {
+   "fieldname": "cedant_balance",
+   "label": "Cedant Balance",
+   "fieldtype": "Currency",
+   "read_only": true,
+   "description": "Positive: cedant owes the broker"
+  },
+  {
+   "fieldname": "brokerage_total",
+   "label": "Brokerage",
+   "fieldtype": "Currency",
+   "read_only": true
+  },
+  {
+   "fieldname": "approval_status",
+   "label": "Approval Status",
+   "fieldtype": "Select",
+   "options": [
+    "Pending",
+    "Approved",
+    "Rejected"
+   ],
+   "default": "Pending",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "approved_by",
+   "label": "Approved By",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "approved_on",
+   "label": "Approved On",
+   "fieldtype": "Datetime",
+   "read_only": true
+  },
+  {
+   "fieldname": "rejected_by",
+   "label": "Rejected By",
+   "fieldtype": "Data",
+   "read_only": true
+  },
+  {
+   "fieldname": "rejected_on",
+   "label": "Rejected On",
+   "fieldtype": "Datetime",
+   "read_only": true
+  },
+  {
+   "fieldname": "posting_batch",
+   "label": "Financial Posting Batch",
+   "fieldtype": "Link",
+   "options": "Financial Posting Batch",
+   "read_only": true,
+   "hidden": true
+  }
+ ],
+ "module": "Broker"
+}

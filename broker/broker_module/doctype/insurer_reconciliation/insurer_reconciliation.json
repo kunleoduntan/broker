@@ -1,0 +1,207 @@
+{
+ "name": "Insurer Reconciliation",
+ "autoname": "series:REC-.######",
+ "track_changes": true,
+ "module": "Broker",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Finance Manager",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true,
+   "submit": true,
+   "cancel": true,
+   "amend": true
+  },
+  {
+   "role": "Accountant",
+   "read": true,
+   "write": true,
+   "create": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Auditor",
+   "read": true,
+   "export": true,
+   "print": true,
+   "report": true
+  },
+  {
+   "role": "Broker Reconciliation And Accounts User",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true
+  },
+  {
+   "role": "Broker Reconciliation And Accounts Manager",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  },
+  {
+   "role": "Broker Viewer",
+   "read": true,
+   "report": true,
+   "export": true
+  },
+  {
+   "role": "Broker Administrator",
+   "read": true,
+   "report": true,
+   "export": true,
+   "write": true,
+   "create": true,
+   "delete": true
+  }
+ ],
+ "description": "Match an insurer's statement against our Credit Notes and expected commission. Rules match what they can; you decide the rest.",
+ "fields": [
+  {
+   "fieldname": "insurer",
+   "label": "Insurer",
+   "fieldtype": "Link",
+   "options": "Insurance Party",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "insurer_name",
+   "label": "Insurer Name",
+   "fieldtype": "Data",
+   "read_only": true,
+   "fetch_from": "insurer.party_name"
+  },
+  {
+   "fieldname": "from_date",
+   "label": "From",
+   "fieldtype": "Date",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "to_date",
+   "label": "To",
+   "fieldtype": "Date",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "required": true
+  },
+  {
+   "fieldname": "statement_ref",
+   "label": "Insurer's Statement Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "statement_total",
+   "label": "Statement Premium Total",
+   "fieldtype": "Currency",
+   "description": "Optional. If given, the premium lines are checked against it."
+  },
+  {
+   "fieldname": "tolerance",
+   "label": "Amounts Match Within",
+   "fieldtype": "Float",
+   "default": 0.01
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": [
+    "Draft",
+    "Reviewed"
+   ],
+   "default": "Draft",
+   "required": true,
+   "in_list_view": true
+  },
+  {
+   "fieldname": "s1",
+   "label": "Statement Lines",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "run_matching",
+   "label": "Match Now",
+   "fieldtype": "Check",
+   "default": 0,
+   "description": "Tick and save to match the lines. Lines you confirmed or disputed are left as you set them."
+  },
+  {
+   "fieldname": "lines",
+   "label": "Lines",
+   "fieldtype": "Table",
+   "options": "Reconciliation Line"
+  },
+  {
+   "fieldname": "s2",
+   "label": "In Our Books, Not on the Statement",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "leftovers",
+   "label": "Items",
+   "fieldtype": "Table",
+   "options": "Reconciliation Item",
+   "read_only": true
+  },
+  {
+   "fieldname": "s3",
+   "label": "Result",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "summary",
+   "label": "Summary",
+   "fieldtype": "Text",
+   "read_only": true
+  },
+  {
+   "fieldname": "request_ai_matches",
+   "label": "Ask AI for Suggested Matches",
+   "fieldtype": "Check",
+   "default": 0,
+   "description": "Tick and save. AI only looks at lines the rules could not match and marks what it finds Suggested for you to confirm."
+  },
+  {
+   "fieldname": "ai_note",
+   "label": "AI Note",
+   "fieldtype": "Data",
+   "read_only": true
+  }
+ ]
+}
